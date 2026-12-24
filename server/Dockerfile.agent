@@ -1,0 +1,58 @@
+# The agent image: `opencode serve` + Python + the topic reports, for the study chat's
+# research agent. Build from the REPO ROOT:
+#   docker build -f server/Dockerfile.agent -t <registry>/rabbit-hole-agent:<ver>-<sha> .
+#
+# Runtime contract (your deployment manifests provide it):
+#   OPENCODE_CONFIG_CONTENT   opencode config JSON (provider -> the backend's LLM proxy,
+#                             model, permissions, instructions file below)
+#   OPENCODE_SERVER_PASSWORD  basic-auth password the backend uses
+#   LLM_PROXY_TOKEN           what opencode presents to the backend's LLM proxy as its
+#                             "API key". The real OpenRouter key is NEVER in this image
+#                             or this pod.
+#   /data                     a writable PVC: opencode's database (the threads), the
+#                             shell's scratch workspace and HOME
+#   /tmp                      writable emptyDir; the root filesystem is read-only
+#
+# /study (reports + research notes) and /etc/rabbit-hole are baked in, so they are
+# read-only by construction.
+FROM debian:bookworm-slim
+
+# opencode: upstream's single bun-compiled, glibc-linked release binary, pinned by
+# version and sha256.
+ARG OPENCODE_VERSION=2.3.2
+ARG OPENCODE_SHA256_AMD64=563b5d663637226b6e3bb4bb6803281bc39b0d2cd88db06d674b6420aab009b0
+
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends ca-certificates curl ripgrep python3 python3-numpy python3-pip python3-venv tini; \
+    rm -rf /var/lib/apt/lists/*; \
+    curl -fsSL -o /tmp/opencode.tgz "https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_VERSION}/opencode-linux-x64.tar.gz"; \
+    echo "${OPENCODE_SHA256_AMD64}  /tmp/opencode.tgz" | sha256sum -c -; \
+    tar -xzf /tmp/opencode.tgz -C /usr/local/bin opencode; \
+    rm -f /tmp/opencode.tgz; \
+    chmod 0755 /usr/local/bin/opencode; \
+    /usr/local/bin/opencode --version; \
+    useradd --uid 10001 --home-dir /data/home --no-create-home --shell /bin/bash agent
+
+COPY reports /study/reports
+COPY research_notes /study/research_notes
+COPY server/tutor-instructions.md /etc/rabbit-hole/tutor-instructions.md
+COPY server/agent-entrypoint.sh /usr/local/bin/agent-entrypoint.sh
+
+ENV HOME=/data/home \
+    XDG_DATA_HOME=/data/xdg/data \
+    XDG_STATE_HOME=/data/xdg/state \
+    XDG_CONFIG_HOME=/data/xdg/config \
+    XDG_CACHE_HOME=/data/xdg/cache \
+    TMPDIR=/tmp \
+    OPENCODE_DISABLE_AUTOUPDATE=1 \
+    OPENCODE_DISABLE_MODELS_FETCH=1 \
+    OPENCODE_DISABLE_PROJECT_CONFIG=1 \
+    PIP_USER=1 \
+    PIP_BREAK_SYSTEM_PACKAGES=1 \
+    PIP_CACHE_DIR=/tmp/pip-cache
+
+USER 10001:10001
+WORKDIR /data/workspace
+EXPOSE 4096
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/agent-entrypoint.sh"]

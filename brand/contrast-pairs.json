@@ -1,0 +1,335 @@
+{
+  "_comment": "Every foreground/background token pair the APP renders (styles.css, chat-panel.css), checked in both themes by tests/validate-brand.mjs, whose brand[coverage] test fails if the CSS uses a token as text/background/outline that no pair here covers. min 4.5 = body text (WCAG 1.4.3 AA); min 3 = large text, UI component boundaries, focus rings, chart marks (1.4.3 large, 1.4.11). --rh-line is a decorative divider only: borders that identify a control use --rh-line-strong.",
+  "pairs": [
+    {
+      "fg": "--rh-text",
+      "bg": "--rh-bg",
+      "min": 4.5,
+      "use": "body copy on page"
+    },
+    {
+      "fg": "--rh-text",
+      "bg": "--rh-surface",
+      "min": 4.5,
+      "use": "body copy in cards / lesson panel"
+    },
+    {
+      "fg": "--rh-text",
+      "bg": "--rh-raised",
+      "min": 4.5,
+      "use": "chat messages, popovers"
+    },
+    {
+      "fg": "--rh-text-muted",
+      "bg": "--rh-bg",
+      "min": 4.5,
+      "use": "captions, meta on page"
+    },
+    {
+      "fg": "--rh-text-muted",
+      "bg": "--rh-surface",
+      "min": 4.5,
+      "use": "card meta, lesson segments"
+    },
+    {
+      "fg": "--rh-text-muted",
+      "bg": "--rh-raised",
+      "min": 4.5,
+      "use": "chat meta"
+    },
+    {
+      "fg": "--rh-accent-text",
+      "bg": "--rh-bg",
+      "min": 4.5,
+      "use": "links, kickers on page"
+    },
+    {
+      "fg": "--rh-accent-text",
+      "bg": "--rh-surface",
+      "min": 4.5,
+      "use": "links, kickers in cards"
+    },
+    {
+      "fg": "--rh-accent-text",
+      "bg": "--rh-accent-soft",
+      "min": 4.5,
+      "use": "tab-style kicker label"
+    },
+    {
+      "fg": "--rh-accent-2-text",
+      "bg": "--rh-raised",
+      "min": 4.5,
+      "use": "collection chip"
+    },
+    {
+      "fg": "--rh-accent-2-text",
+      "bg": "--rh-bg",
+      "min": 4.5,
+      "use": "secondary labels on page"
+    },
+    {
+      "fg": "--rh-accent-2-text",
+      "bg": "--rh-surface",
+      "min": 4.5,
+      "use": "secondary labels in cards"
+    },
+    {
+      "fg": "--rh-on-accent",
+      "bg": "--rh-accent",
+      "min": 4.5,
+      "use": "primary button label"
+    },
+    {
+      "fg": "--rh-text",
+      "bg": "--rh-accent-soft",
+      "min": 4.5,
+      "use": "current segment / chosen option"
+    },
+    {
+      "fg": "--rh-success",
+      "bg": "--rh-bg",
+      "min": 4.5,
+      "use": "explored check on page"
+    },
+    {
+      "fg": "--rh-success",
+      "bg": "--rh-surface",
+      "min": 4.5,
+      "use": "correct mark in lesson"
+    },
+    {
+      "fg": "--rh-success",
+      "bg": "--rh-success-bg",
+      "min": 4.5,
+      "use": "'Correct' label in feedback"
+    },
+    {
+      "fg": "--rh-text",
+      "bg": "--rh-success-bg",
+      "min": 4.5,
+      "use": "correct feedback body"
+    },
+    {
+      "fg": "--rh-warning",
+      "bg": "--rh-bg",
+      "min": 4.5,
+      "use": "review-due note on page"
+    },
+    {
+      "fg": "--rh-warning",
+      "bg": "--rh-surface",
+      "min": 4.5,
+      "use": "review-due status on card"
+    },
+    {
+      "fg": "--rh-error",
+      "bg": "--rh-bg",
+      "min": 4.5,
+      "use": "error message on page"
+    },
+    {
+      "fg": "--rh-error",
+      "bg": "--rh-surface",
+      "min": 4.5,
+      "use": "wrong mark in lesson"
+    },
+    {
+      "fg": "--rh-error",
+      "bg": "--rh-error-bg",
+      "min": 4.5,
+      "use": "'Not quite' + trap label in feedback"
+    },
+    {
+      "fg": "--rh-text",
+      "bg": "--rh-error-bg",
+      "min": 4.5,
+      "use": "misconception feedback body"
+    },
+    {
+      "fg": "--rh-narration-text",
+      "bg": "--rh-narration",
+      "min": 4.5,
+      "use": "word being narrated"
+    },
+    {
+      "fg": "--rh-selection-text",
+      "bg": "--rh-selection",
+      "min": 4.5,
+      "use": "selected text / Ask about this"
+    },
+    {
+      "fg": "--rh-line-strong",
+      "bg": "--rh-bg",
+      "min": 3,
+      "use": "control borders on page"
+    },
+    {
+      "fg": "--rh-line-strong",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "MC option / input borders"
+    },
+    {
+      "fg": "--rh-focus",
+      "bg": "--rh-bg",
+      "min": 3,
+      "use": "focus ring on page"
+    },
+    {
+      "fg": "--rh-focus",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "focus ring in cards"
+    },
+    {
+      "fg": "--rh-accent",
+      "bg": "--rh-bg",
+      "min": 3,
+      "use": "button fill / progress vs page"
+    },
+    {
+      "fg": "--rh-accent",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "progress fill vs track"
+    },
+    {
+      "fg": "--rh-error",
+      "bg": "--rh-error-bg",
+      "min": 3,
+      "use": "wrong-option border"
+    },
+    {
+      "fg": "--rh-chart-1",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "chart series 1"
+    },
+    {
+      "fg": "--rh-chart-2",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "chart series 2"
+    },
+    {
+      "fg": "--rh-chart-3",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "chart series 3"
+    },
+    {
+      "fg": "--rh-chart-4",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "chart series 4"
+    },
+    {
+      "fg": "--rh-chart-5",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "chart series 5"
+    },
+    {
+      "fg": "--rh-text",
+      "bg": "--rh-surface-hover",
+      "min": 4.5,
+      "use": "hovered/active nav item, hovered card, table header, user chat message"
+    },
+    {
+      "fg": "--rh-text-muted",
+      "bg": "--rh-surface-hover",
+      "min": 4.5,
+      "use": "card meta on a hovered card"
+    },
+    {
+      "fg": "--rh-accent-text",
+      "bg": "--rh-surface-hover",
+      "min": 4.5,
+      "use": "card arrow / kicker on a hovered card"
+    },
+    {
+      "fg": "--rh-on-accent",
+      "bg": "--rh-accent-text",
+      "min": 4.5,
+      "use": "primary button / chat launcher label on hover"
+    },
+    {
+      "fg": "--rh-on-accent",
+      "bg": "--rh-success",
+      "min": 4.5,
+      "use": "'explored' (disabled primary) button label"
+    },
+    {
+      "fg": "--rh-accent-2-text",
+      "bg": "--rh-accent-soft",
+      "min": 4.5,
+      "use": "Ben's payoff in a highlighted matrix cell"
+    },
+    {
+      "fg": "--rh-success",
+      "bg": "--rh-bg",
+      "min": 3,
+      "use": "reading-progress fill vs page"
+    },
+    {
+      "fg": "--rh-chart-6",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "chart series 6 / Health category accent"
+    },
+    {
+      "fg": "--rh-chart-7",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "chart series 7 / Learning category accent"
+    },
+    {
+      "fg": "--rh-chart-8",
+      "bg": "--rh-surface",
+      "min": 3,
+      "use": "chart series 8 / History category accent"
+    },
+    {
+      "fg": "--rh-focus",
+      "bg": "--rh-raised",
+      "min": 3,
+      "use": "focus ring in chat / popovers"
+    },
+    {
+      "fg": "--rh-text",
+      "bg": "--rh-selection",
+      "min": 4.5,
+      "use": "selected body text keeps --rh-text where ::selection colour is not honoured"
+    },
+    {
+      "fg": "--rh-accent-text",
+      "bg": "--rh-raised",
+      "min": 4.5,
+      "use": "sign-in dialog links: 'Email me a sign-in link', 'Forgot password?'"
+    },
+    {
+      "fg": "--rh-line-strong",
+      "bg": "--rh-raised",
+      "min": 3,
+      "use": "sign-in input borders inside the dialog"
+    },
+    {
+      "fg": "--rh-error",
+      "bg": "--rh-raised",
+      "min": 3,
+      "use": "invalid input border inside the dialog"
+    },
+    {
+      "fg": "--rh-disabled-text",
+      "bg": "--rh-disabled-bg",
+      "min": 4.5,
+      "use": "locked (disabled) answer option: its text and letter mark stay readable (WCAG exempts disabled controls; we don't)"
+    },
+    {
+      "fg": "--rh-line-strong",
+      "bg": "--rh-disabled-bg",
+      "min": 3,
+      "use": "locked answer option's dashed border"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" color="#2b241c" role="img" aria-labelledby="t d">
+  <title id="t">Tangent: every idea has another tangent.</title>
+  <desc id="d">Share card: the Tangent logomark and wordmark with the tagline on notebook paper.</desc>
+  <rect width="1200" height="630" fill="#f5efe3"/>
+  <path d="M96 0V630" stroke="#f3dfd2" stroke-width="4"/>
+  <path d="M150 548H1090" stroke="#968670" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.01 12"/>
+  <g transform="translate(150 120) scale(3.13)">
+  <rect width="64" height="64" rx="14" fill="#b0502c"/>
+  <circle cx="25" cy="39" r="14" fill="#2b241c"/>
+  <path d="M20.93 11.95L50.63 41.65" stroke="#fbf3e6" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="36.49" cy="27.51" r="3.4" fill="#fbf3e6"/>
+  </g>
+  <g transform="translate(400 258) scale(1.9) skewX(-8)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 -56V-9A9 9 0 0 0 17 0H24M0 -40H22M34 -20A20 20 0 1 0 74 -20A20 20 0 1 0 34 -20M74 -40V0M84 0V-40M84 -23A17 17 0 0 1 118 -23V0M128 -20A20 20 0 1 0 168 -20A20 20 0 1 0 128 -20M168 -40V2A19 19 0 0 1 132 12M178 -20H218A20 20 0 1 0 212.14 -5.86M228 0V-40M228 -23A17 17 0 0 1 262 -23V0M280 -56V-9A9 9 0 0 0 289 0H296M272 -40H294" stroke="#2b241c"/>
+  </g>
+  <g transform="translate(160 448) scale(0.7711442786069652) skewX(-8)" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 -20H40A20 20 0 1 0 34.14 -5.86M50 -40L68 0L86 -40M96 -20H136A20 20 0 1 0 130.14 -5.86M146 0V-40M146 -22C148 -34 158 -41 170 -39M180 -40L198 -2M216 -40L191 22M244 -40V0M244 -55v0.01M254 -20A20 20 0 1 0 294 -20A20 20 0 1 0 254 -20M294 -60V0M304 -20H344A20 20 0 1 0 338.14 -5.86M354 -20A20 20 0 1 0 394 -20A20 20 0 1 0 354 -20M394 -40V0M422 -60V0M422 -23A17 17 0 0 1 456 -23V0M466 -20A20 20 0 1 0 506 -20A20 20 0 1 0 466 -20M506 -40V0M547 -33C543 -40 519 -42 518 -30C517 -19 548 -23 548 -10C548 2 522 2 516 -6M576 -20A20 20 0 1 0 616 -20A20 20 0 1 0 576 -20M616 -40V0M626 0V-40M626 -23A17 17 0 0 1 660 -23V0M670 -20A20 20 0 1 0 710 -20A20 20 0 1 0 670 -20M728 -56V-9A9 9 0 0 0 737 0H744M720 -40H742M754 -60V0M754 -23A17 17 0 0 1 788 -23V0M798 -20H838A20 20 0 1 0 832.14 -5.86M848 0V-40M848 -22C850 -34 860 -41 872 -39M908 -56V-9A9 9 0 0 0 917 0H924M900 -40H922M934 -20A20 20 0 1 0 974 -20A20 20 0 1 0 934 -20M974 -40V0M984 0V-40M984 -23A17 17 0 0 1 1018 -23V0M1028 -20A20 20 0 1 0 1068 -20A20 20 0 1 0 1028 -20M1068 -40V2A19 19 0 0 1 1032 12M1078 -20H1118A20 20 0 1 0 1112.14 -5.86M1128 0V-40M1128 -23A17 17 0 0 1 1162 -23V0M1180 -56V-9A9 9 0 0 0 1189 0H1196M1172 -40H1194M1206 0v0.01" stroke="#b0502c"/>
+  </g>
+</svg>

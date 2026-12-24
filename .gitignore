@@ -1,0 +1,8 @@
+__pycache__/
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+
+# sidebar-loop output: the operator's own questions (tools/sidebar-loop.mjs)
+.sidebar-loop/

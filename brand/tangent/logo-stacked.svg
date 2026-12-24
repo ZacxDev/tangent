@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 126" width="164" height="126" color="#2b241c" role="img" aria-labelledby="t d">
+  <title id="t">Tangent</title>
+  <desc id="d">Tangent stacked lockup: logomark above the hand-built wordmark.</desc>
+  <g transform="translate(50 0) scale(1)">
+  <rect width="64" height="64" rx="14" fill="#b0502c"/>
+  <circle cx="25" cy="39" r="14" fill="#2b241c"/>
+  <path d="M20.93 11.95L50.63 41.65" stroke="#fbf3e6" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="36.49" cy="27.51" r="3.4" fill="#fbf3e6"/>
+  </g>
+  <g transform="translate(4 112) scale(0.5) skewX(-8)" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 -56V-9A9 9 0 0 0 17 0H24M0 -40H22M34 -20A20 20 0 1 0 74 -20A20 20 0 1 0 34 -20M74 -40V0M84 0V-40M84 -23A17 17 0 0 1 118 -23V0M128 -20A20 20 0 1 0 168 -20A20 20 0 1 0 128 -20M168 -40V2A19 19 0 0 1 132 12M178 -20H218A20 20 0 1 0 212.14 -5.86M228 0V-40M228 -23A17 17 0 0 1 262 -23V0M280 -56V-9A9 9 0 0 0 289 0H296M272 -40H294" stroke="currentColor"/>
+  </g>
+</svg>

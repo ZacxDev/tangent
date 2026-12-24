@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tangent</title>
+    <meta name="description" content="Every idea has another tangent. Source-led guides and teach-first lessons on how minds, choices and societies work." />
+    <meta name="theme-color" content="#f5efe3" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/icons/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tangent" />
+    <meta property="og:title" content="Tangent" />
+    <meta property="og:description" content="Every idea has another tangent." />
+    <meta property="og:image" content="/assets/icons/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="assets/fonts/source-sans-3-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="chat-panel.css" />
+    <link rel="stylesheet" href="auth.css" />
+    <script src="theme-init.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Topic navigation">
+        <div class="brand-row">
+          <a class="brand" href="#home" aria-label="Tangent home">
+            <img class="brand-mark" src="assets/icons/favicon.svg" width="36" height="36" alt="" />
+            <svg class="brand-word" viewBox="0 0 191.6 45.2" aria-hidden="true" focusable="false"><g transform="translate(4 28) scale(0.6) skewX(-8)" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 -56V-9A9 9 0 0 0 17 0H24M0 -40H22M34 -20A20 20 0 1 0 74 -20A20 20 0 1 0 34 -20M74 -40V0M84 0V-40M84 -23A17 17 0 0 1 118 -23V0M128 -20A20 20 0 1 0 168 -20A20 20 0 1 0 128 -20M168 -40V2A19 19 0 0 1 132 12M178 -20H218A20 20 0 1 0 212.14 -5.86M228 0V-40M228 -23A17 17 0 0 1 262 -23V0M280 -56V-9A9 9 0 0 0 289 0H296M272 -40H294" stroke="currentColor"/></g></svg>
+          </a>
+          <div class="theme-toggle" role="group" aria-label="Colour theme">
+            <button type="button" data-theme-choice="light" aria-pressed="false" title="Light theme"><span aria-hidden="true">☀</span><span class="visually-hidden">Light</span></button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false" title="Dark theme"><span aria-hidden="true">☾</span><span class="visually-hidden">Dark</span></button>
+            <button type="button" data-theme-choice="system" aria-pressed="false" title="Follow the system theme"><span aria-hidden="true">◐</span><span class="visually-hidden">System</span></button>
+          </div>
+        </div>
+
+        <label class="search-wrap" for="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Find a rabbit hole" autocomplete="off" />
+          <kbd>/</kbd>
+        </label>
+
+        <div class="nav-label">EXPLORE</div>
+        <nav id="topic-nav" class="topic-nav"></nav>
+
+        <div class="sidebar-bottom">
+          <div class="progress-copy"><span>Lessons completed</span><strong id="progress-count">0 / 46</strong></div>
+          <div class="progress-track"><span id="progress-bar"></span></div>
+          <button id="reset-progress" class="text-button" type="button">Reset lesson progress</button>
+        </div>
+      </aside>
+
+      <main id="main" class="main-content" tabindex="-1">
+        <section id="home-view" class="home-view">
+          <section id="continue-card" class="continue-card" aria-label="Continue your lesson" hidden></section>
+          <header class="hero">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> <span id="guide-count">46 LESSONS · 2 COLLECTIONS</span></div>
+            <h1>Follow the<br /><em>interesting thread.</em></h1>
+            <p class="hero-copy">Ideas and evidence for understanding your mind, choices, habits, and society. Pick a door. Keep the ones that open.</p>
+            <div class="hero-actions">
+              <button id="surprise-me" class="button button-primary" type="button">Take me somewhere <span aria-hidden="true">↗</span></button>
+              <span class="reading-note">Built for curiosity, not cramming.</span>
+            </div>
+          </header>
+
+          <nav id="collection-tabs" class="collection-tabs" aria-label="Topic collections"></nav>
+          <section id="collection-overview-teaser" class="collection-overview-teaser" hidden>
+            <div><span class="eyebrow">START WITH THE MAP</span><p>See how learning, choices, wellbeing, and social psychology connect.</p></div>
+            <button id="show-collection-overview" class="button button-quiet" type="button">Read the collection map →</button>
+          </section>
+          <section id="collection-overview-panel" class="collection-overview-panel" hidden>
+            <div class="overview-topline"><span class="eyebrow">LIFE CHANGING · COLLECTION MAP</span><button id="close-collection-overview" class="text-button" type="button">Close ×</button></div>
+            <article id="collection-overview-body" class="article-body"></article>
+          </section>
+
+          <section id="review-reminder" class="review-reminder" hidden>
+            <div><span class="eyebrow">REVIEW · SPACED RECALL</span><strong id="review-reminder-copy"></strong></div>
+            <button id="review-due-button" class="button button-quiet" type="button">Review now →</button>
+          </section>
+
+          <section class="pathways" aria-labelledby="pathways-title">
+            <div class="section-heading">
+              <div><span class="eyebrow">A FEW WAYS IN</span><h2 id="pathways-title">Choose a thread</h2></div>
+              <span class="section-aside">Short guided trails through connected ideas</span>
+            </div>
+            <div id="pathway-list" class="pathway-list"></div>
+          </section>
+
+          <section class="library" aria-labelledby="library-title">
+            <div class="section-heading">
+              <div><span class="eyebrow">THE COLLECTION</span><h2 id="library-title">Browse all the doors</h2></div>
+              <span id="result-count" class="section-aside">46 ideas</span>
+            </div>
+            <div id="topic-grid" class="topic-grid"></div>
+            <p id="empty-state" class="empty-state" hidden>No matches. Try another word.</p>
+          </section>
+          <footer class="home-footer">Tangent · every idea has another tangent.</footer>
+        </section>
+
+        <!-- A topic opens straight into its lesson. The research report is one click away from the
+             recap (#report-panel); Review mode (#tutor-panel, formerly "Tutor") from the recap and home. -->
+        <section id="topic-view" class="topic-view lesson-view" aria-labelledby="lesson-topic-title" hidden>
+          <header class="lesson-topbar" data-testid="lesson-topbar">
+            <button id="back-home" class="back-button" type="button"><span aria-hidden="true">←</span> All topics</button>
+            <div class="lesson-topbar-main">
+              <span id="lesson-topic-meta" class="lesson-topbar-meta"></span>
+              <h1 id="lesson-topic-title" class="lesson-topbar-title"></h1>
+            </div>
+            <span id="lesson-topbar-progress" class="lesson-topbar-progress" data-testid="lesson-topbar-progress" aria-live="polite"></span>
+            <button id="lesson-start-over" class="text-button lesson-start-over" type="button" hidden>Start over</button>
+          </header>
+          <section id="lesson" class="visual-lesson lesson" aria-label="Lesson"></section>
+          <section id="tutor-panel" class="tutor-panel" aria-label="Review" hidden></section>
+          <section id="report-panel" class="report-panel" aria-label="Source report" hidden></section>
+        </section>
+      </main>
+    </div>
+    <dialog id="rh-confirm" class="rh-dialog" aria-labelledby="rh-confirm-title" aria-describedby="rh-confirm-body">
+      <form method="dialog">
+        <h2 id="rh-confirm-title"></h2>
+        <p id="rh-confirm-body"></p>
+        <div class="rh-dialog-actions">
+          <button id="rh-confirm-cancel" class="button button-quiet" value="cancel">Cancel</button>
+          <button id="rh-confirm-ok" class="button button-primary" value="confirm">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+    <!-- accounts: before app.js, so an emailed sign-in link is taken out of the URL before app.js routes -->
+    <script src="progress-merge.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="infographic-data.js" defer></script>
+    <script src="lesson-data.js" defer></script>
+    <!-- one file per topic; tests/validate-lessons.mjs checks this list matches app.js topics -->
+    <script src="lessons/mimetic-desire.js" defer></script>
+    <script src="lessons/game-theory.js" defer></script>
+    <script src="lessons/psychology-of-status.js" defer></script>
+    <script src="lessons/how-money-is-created.js" defer></script>
+    <script src="lessons/incentive-design.js" defer></script>
+    <script src="lessons/how-cults-gain-followers.js" defer></script>
+    <script src="lessons/evolution-of-cooperation.js" defer></script>
+    <script src="lessons/economics-of-attention.js" defer></script>
+    <script src="lessons/power-laws.js" defer></script>
+    <script src="lessons/why-civilizations-collapse.js" defer></script>
+    <script src="lessons/how-memory-rewrites-itself.js" defer></script>
+    <script src="lessons/psychology-of-crowds.js" defer></script>
+    <script src="lessons/science-of-expertise.js" defer></script>
+    <script src="lessons/how-cities-shape-behaviour.js" defer></script>
+    <script src="lessons/history-of-propaganda.js" defer></script>
+    <script src="lessons/how-advertising-creates-desire.js" defer></script>
+    <script src="lessons/why-people-obey-authority.js" defer></script>
+    <script src="lessons/psychology-of-risk.js" defer></script>
+    <script src="lessons/how-taste-develops.js" defer></script>
+    <script src="lessons/the-art-of-persuasion.js" defer></script>
+    <script src="lessons/neuroplasticity.js" defer></script>
+    <script src="lessons/behavioral-economics.js" defer></script>
+    <script src="lessons/cognitive-biases.js" defer></script>
+    <script src="lessons/science-of-habits.js" defer></script>
+    <script src="lessons/science-of-sleep.js" defer></script>
+    <script src="lessons/how-exercise-changes-your-brain.js" defer></script>
+    <script src="lessons/compound-interest.js" defer></script>
+    <script src="lessons/spotlight-effect.js" defer></script>
+    <script src="lessons/loss-aversion.js" defer></script>
+    <script src="lessons/hedonic-treadmill.js" defer></script>
+    <script src="lessons/psychology-of-regret.js" defer></script>
+    <script src="lessons/harvard-happiness-study.js" defer></script>
+    <script src="lessons/deliberate-practice.js" defer></script>
+    <script src="lessons/probability.js" defer></script>
+    <script src="lessons/systems-thinking.js" defer></script>
+    <script src="lessons/science-of-motivation.js" defer></script>
+    <script src="lessons/psychology-of-influence.js" defer></script>
+    <script src="lessons/opportunity-cost.js" defer></script>
+    <script src="lessons/science-of-stress.js" defer></script>
+    <script src="lessons/network-effects.js" defer></script>
+    <script src="lessons/why-groups-polarize.js" defer></script>
+    <script src="lessons/regression-to-the-mean.js" defer></script>
+    <script src="lessons/the-placebo-effect.js" defer></script>
+    <script src="lessons/retrieval-and-spacing.js" defer></script>
+    <script src="lessons/evolution-of-tools.js" defer></script>
+    <script src="lessons/history-of-metallurgy.js" defer></script>
+    <script src="lesson-kit.js" defer></script>
+    <script src="lesson-engine.js" defer></script>
+    <script src="narration-player.js" defer></script>
+    <script src="app.js" defer></script>
+    <!-- after app.js: calls its applyStoredProgress() -->
+    <script src="progress-sync.js" defer></script>
+    <script src="theme.js" defer></script>
+    <!-- study chat (server/): after app.js, whose globals study-context.js reads -->
+    <script src="study-context.js" defer></script>
+    <script src="chat-panel.js" defer></script>
+  </body>
+</html>

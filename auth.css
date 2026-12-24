@@ -1,0 +1,70 @@
+/* auth.css: the account bar and the sign-in dialog (auth.js), in Tangent. Colours come only from the
+   Tangent tokens in styles.css (--rh-*), so both themes follow; tests/validate-brand.mjs checks the
+   fg/bg pairs used here for contrast and fails on any colour literal. */
+
+/* ---- account bar (top of the main column) ---- */
+.rh-account {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 14px;
+  padding: 14px 0 8px; border-bottom: 1px dotted var(--rh-line-strong);
+  color: var(--rh-text-muted); font: 500 11px var(--rh-font-mono); letter-spacing: .04em;
+}
+.rh-account-who { color: var(--rh-text); overflow-wrap: anywhere; }
+.rh-account-who:empty { display: none; }
+.rh-account .button { min-height: 32px; padding: 0 12px; border-radius: var(--rh-radius-md); font: 600 12px var(--rh-font-ui); letter-spacing: 0; }
+.rh-account .button-quiet { border-color: var(--rh-line-strong); color: var(--rh-text); }
+.rh-account .button-quiet:hover { background: var(--rh-surface-hover); }
+.rh-account .text-button { color: var(--rh-accent-text); font: 600 12px var(--rh-font-ui); letter-spacing: 0; }
+.rh-account .text-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rh-sync-status:not(:empty)::before { content: '● '; }
+.rh-account[data-sync="offline"] .rh-sync-status { color: var(--rh-warning); }
+.rh-account[data-sync="error"] .rh-sync-status,
+.rh-account[data-sync="refused"] .rh-sync-status { color: var(--rh-error); }
+.rh-account[data-sync="synced"] .rh-sync-status { color: var(--rh-success); }
+
+/* ---- sign-in dialog: a notebook card ---- */
+.rh-auth {
+  width: min(420px, calc(100vw - 32px)); padding: 20px 24px 20px 30px;
+  border: 1px solid var(--rh-line-strong); border-radius: var(--rh-radius-lg);
+  /* the notebook margin rule down the left edge, as on lesson pages */
+  background: linear-gradient(to right, transparent 0 13px, var(--rh-accent-soft) 13px 15px, transparent 15px), var(--rh-raised);
+  color: var(--rh-text); font-family: var(--rh-font-body); box-shadow: var(--rh-shadow-pop);
+}
+.rh-auth::backdrop { background: color-mix(in srgb, var(--rh-bg) 78%, transparent); backdrop-filter: blur(2px); }
+.rh-auth-close-form { display: flex; justify-content: flex-end; margin: 0; }
+.rh-auth-close { color: var(--rh-text-muted); font-size: 12px; }
+.rh-auth-close:hover { color: var(--rh-accent-text); }
+.rh-auth-title { margin: 2px 0 6px; font: 560 26px/1.15 var(--rh-font-heading); letter-spacing: -.02em; }
+.rh-auth-title::before {
+  content: 'Tangent'; display: block; width: max-content; margin-bottom: 8px; padding: 2px 8px;
+  border-radius: 2px 8px 0 0; background: var(--rh-accent-soft); color: var(--rh-accent-text);
+  font: 500 10px var(--rh-font-mono); letter-spacing: .12em; text-transform: uppercase;
+}
+.rh-auth-lede { margin: 0 0 16px; color: var(--rh-text-muted); font-size: 14px; line-height: 1.5; }
+.rh-auth-lede:empty { display: none; }
+.rh-auth-panel { display: grid; gap: 8px; }
+.rh-auth-panel[hidden] { display: none; }
+.rh-auth-panel p { margin: 0; color: var(--rh-text); }
+.rh-auth-panel label { margin-top: 4px; color: var(--rh-text-muted); font: 500 10px var(--rh-font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.rh-auth-panel input {
+  min-height: 42px; padding: 8px 11px; border: 1px solid var(--rh-line-strong); border-radius: var(--rh-radius-md);
+  background: var(--rh-bg); color: var(--rh-text); font: 15px var(--rh-font-body);
+  transition: border-color var(--rh-dur) var(--rh-ease), box-shadow var(--rh-dur) var(--rh-ease);
+}
+.rh-auth-panel input:hover { border-color: var(--rh-text-muted); }
+.rh-auth-panel input:focus-visible { outline: 2px solid var(--rh-focus); outline-offset: 1px; border-color: var(--rh-focus); }
+.rh-auth-panel input[aria-invalid="true"], .rh-auth-panel input:user-invalid { border-color: var(--rh-error); }
+.rh-auth-panel .button { margin-top: 10px; }
+.rh-auth-alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px dotted var(--rh-line-strong); }
+.rh-auth-alt .text-button { color: var(--rh-accent-text); font: 600 13px var(--rh-font-ui); }
+.rh-auth-alt .text-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* status line: plain for info; an error is a misconception-style callout (same look as lesson feedback) */
+.rh-auth-msg { min-height: 1.4em; margin: 14px 0 0; color: var(--rh-text-muted); font-size: 13px; line-height: 1.45; }
+.rh-auth-msg:not(:empty):not([data-kind="error"]) { padding: 9px 12px; border-left: 3px solid var(--rh-success); border-radius: 0 var(--rh-radius-sm) var(--rh-radius-sm) 0; background: var(--rh-success-bg); color: var(--rh-text); }
+.rh-auth-msg[data-kind="error"] { padding: 9px 12px; border-left: 3px solid var(--rh-error); border-radius: 0 var(--rh-radius-sm) var(--rh-radius-sm) 0; background: var(--rh-error-bg); color: var(--rh-error); font-weight: 600; }
+
+.rh-auth :focus-visible, .rh-account :focus-visible { outline: 2px solid var(--rh-focus); outline-offset: 2px; }
+.rh-chat-signin { margin: 0 18px 12px; }
+.rh-chat-signin[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .rh-auth-panel input { transition: none; } }

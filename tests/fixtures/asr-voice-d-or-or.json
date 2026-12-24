@@ -1,0 +1,264 @@
+{
+"model": "faster-whisper small int8 cpu, no prompt",
+"words": [
+{
+"w": "To",
+"start": 0.0,
+"end": 0.36,
+"p": 0.775
+},
+{
+"w": "model",
+"start": 0.36,
+"end": 0.6,
+"p": 0.848
+},
+{
+"w": "one,",
+"start": 0.6,
+"end": 0.94,
+"p": 0.83
+},
+{
+"w": "write",
+"start": 1.26,
+"end": 1.42,
+"p": 0.994
+},
+{
+"w": "down",
+"start": 1.42,
+"end": 1.68,
+"p": 0.999
+},
+{
+"w": "four",
+"start": 1.68,
+"end": 1.94,
+"p": 0.886
+},
+{
+"w": "things.",
+"start": 1.94,
+"end": 2.3,
+"p": 0.999
+},
+{
+"w": "The",
+"start": 2.9,
+"end": 2.98,
+"p": 0.988
+},
+{
+"w": "players,",
+"start": 2.98,
+"end": 3.34,
+"p": 0.963
+},
+{
+"w": "you",
+"start": 3.68,
+"end": 3.8,
+"p": 0.987
+},
+{
+"w": "and",
+"start": 3.8,
+"end": 3.92,
+"p": 0.997
+},
+{
+"w": "Ben,",
+"start": 3.92,
+"end": 4.1,
+"p": 0.993
+},
+{
+"w": "their",
+"start": 4.48,
+"end": 4.6,
+"p": 0.988
+},
+{
+"w": "strategies,",
+"start": 4.6,
+"end": 5.1,
+"p": 0.997
+},
+{
+"w": "keep",
+"start": 5.58,
+"end": 5.8,
+"p": 0.967
+},
+{
+"w": "four",
+"start": 5.8,
+"end": 6.12,
+"p": 0.813
+},
+{
+"w": "or",
+"start": 6.12,
+"end": 6.42,
+"p": 0.938
+},
+{
+"w": "or",
+"start": 6.42,
+"end": 6.72,
+"p": 0.357
+},
+{
+"w": "cut",
+"start": 6.72,
+"end": 6.94,
+"p": 0.994
+},
+{
+"w": "to",
+"start": 6.94,
+"end": 7.14,
+"p": 0.998
+},
+{
+"w": "three",
+"start": 7.14,
+"end": 7.34,
+"p": 0.492
+},
+{
+"w": "dollars,",
+"start": 7.34,
+"end": 7.62,
+"p": 0.998
+},
+{
+"w": "the",
+"start": 8.02,
+"end": 8.12,
+"p": 0.993
+},
+{
+"w": "payoffs,",
+"start": 8.12,
+"end": 8.56,
+"p": 0.963
+},
+{
+"w": "how",
+"start": 8.88,
+"end": 9.04,
+"p": 0.998
+},
+{
+"w": "each",
+"start": 9.04,
+"end": 9.3,
+"p": 0.999
+},
+{
+"w": "of",
+"start": 9.3,
+"end": 9.4,
+"p": 0.998
+},
+{
+"w": "you",
+"start": 9.4,
+"end": 9.54,
+"p": 0.992
+},
+{
+"w": "ranks",
+"start": 9.54,
+"end": 9.76,
+"p": 0.996
+},
+{
+"w": "every",
+"start": 9.76,
+"end": 10.08,
+"p": 0.993
+},
+{
+"w": "outcome.",
+"start": 10.08,
+"end": 10.46,
+"p": 0.997
+},
+{
+"w": "The",
+"start": 11.28,
+"end": 11.42,
+"p": 0.996
+},
+{
+"w": "rules,",
+"start": 11.42,
+"end": 11.68,
+"p": 0.991
+},
+{
+"w": "you",
+"start": 12.1,
+"end": 12.28,
+"p": 0.996
+},
+{
+"w": "both",
+"start": 12.28,
+"end": 12.48,
+"p": 0.994
+},
+{
+"w": "choose",
+"start": 12.48,
+"end": 12.78,
+"p": 0.985
+},
+{
+"w": "at",
+"start": 12.78,
+"end": 13.04,
+"p": 0.997
+},
+{
+"w": "once",
+"start": 13.04,
+"end": 13.34,
+"p": 0.998
+},
+{
+"w": "without",
+"start": 13.34,
+"end": 13.64,
+"p": 0.934
+},
+{
+"w": "seeing",
+"start": 13.64,
+"end": 13.98,
+"p": 0.998
+},
+{
+"w": "the",
+"start": 13.98,
+"end": 14.14,
+"p": 0.996
+},
+{
+"w": "other's",
+"start": 14.14,
+"end": 14.42,
+"p": 0.665
+},
+{
+"w": "board.",
+"start": 14.42,
+"end": 14.64,
+"p": 0.998
+}
+],
+"note": "faster-whisper small (no prompt) of the 2026-12-12 voice-D sample clip for \"To model one, write down four things. ... keep $4 or cut to $3 ...\": the voice said \"keep four or or cut\" (dropped dollars, doubled or)."
+}

@@ -1,0 +1,101 @@
+{
+  "_comment": "Progress merge vectors: LITERAL expected outputs, hand-written, read by BOTH server/progress_test.go (MergeProgress) and tests/progress-unit.mjs (progress-merge.js), so the two implementations of one rule cannot drift apart. Each case is merged both ways round (a+b and b+a) and must give `want` both times.",
+  "cases": [
+    {
+      "name": "explored is a union",
+      "a": {"explored": {"game-theory": 10}, "exploredResetAt": 0, "tutor": {}, "narration": null},
+      "b": {"explored": {"power-laws": 20}, "exploredResetAt": 0, "tutor": {}, "narration": null},
+      "want": {"explored": {"game-theory": 10, "power-laws": 20}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {}}
+    },
+    {
+      "name": "a topic explored on both devices keeps the later time",
+      "a": {"explored": {"game-theory": 10}, "exploredResetAt": 0, "tutor": {}, "narration": null},
+      "b": {"explored": {"game-theory": 30}, "exploredResetAt": 0, "tutor": {}, "narration": null},
+      "want": {"explored": {"game-theory": 30}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {}}
+    },
+    {
+      "name": "a reset drops what was explored before it, keeps what came after",
+      "a": {"explored": {"game-theory": 10, "power-laws": 50}, "exploredResetAt": 0, "tutor": {}, "narration": null},
+      "b": {"explored": {}, "exploredResetAt": 40, "tutor": {}, "narration": null},
+      "want": {"explored": {"power-laws": 50}, "exploredResetAt": 40, "tutor": {}, "narration": null, "lessons": {}}
+    },
+    {
+      "name": "an empty document (a fresh device's first sign-in) erases nothing",
+      "a": {"explored": {"game-theory": 10}, "exploredResetAt": 5, "tutor": {"game-theory": {"checks": {"lesson:payoff": {"rating": "clear", "streak": 2, "reviewedAt": 100, "dueAt": 259200100}}}}, "narration": {"prefs": {"autoplay": true, "rate": 1.25}, "updatedAt": 70}},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null},
+      "want": {"explored": {"game-theory": 10}, "exploredResetAt": 5, "tutor": {"game-theory": {"checks": {"lesson:payoff": {"rating": "clear", "streak": 2, "reviewedAt": 100, "dueAt": 259200100}}}}, "narration": {"prefs": {"autoplay": true, "rate": 1.25}, "updatedAt": 70}, "lessons": {}}
+    },
+    {
+      "name": "a check: the later reviewedAt wins WHOLE (rating, streak, dueAt with it)",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:payoff": {"rating": "clear", "streak": 3, "reviewedAt": 100, "dueAt": 604800100}}}}, "narration": null},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:payoff": {"rating": "revisit", "streak": 0, "reviewedAt": 150, "dueAt": 86400150}}}}, "narration": null},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:payoff": {"rating": "revisit", "streak": 0, "reviewedAt": 150, "dueAt": 86400150}}}}, "narration": null, "lessons": {}}
+    },
+    {
+      "name": "checks of different keys and topics are a union",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:payoff": {"rating": "clear", "streak": 1, "reviewedAt": 100, "dueAt": 86400100}}}}, "narration": null},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:nash": {"rating": "revisit", "streak": 0, "reviewedAt": 90, "dueAt": 86400090}}}, "power-laws": {"checks": {"lesson:tail": {"rating": "clear", "streak": 1, "reviewedAt": 80, "dueAt": 86400080}}}}, "narration": null},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:nash": {"rating": "revisit", "streak": 0, "reviewedAt": 90, "dueAt": 86400090}, "lesson:payoff": {"rating": "clear", "streak": 1, "reviewedAt": 100, "dueAt": 86400100}}}, "power-laws": {"checks": {"lesson:tail": {"rating": "clear", "streak": 1, "reviewedAt": 80, "dueAt": 86400080}}}}, "narration": null, "lessons": {}}
+    },
+    {
+      "name": "legacy per-topic fields are kept (union), never wiped",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"diagnostic": "old free text", "checks": {}}}, "narration": null},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:nash": {"rating": "clear", "streak": 1, "reviewedAt": 9, "dueAt": 86400009}}}}, "narration": null},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:nash": {"rating": "clear", "streak": 1, "reviewedAt": 9, "dueAt": 86400009}}, "diagnostic": "old free text"}}, "narration": null, "lessons": {}}
+    },
+    {
+      "name": "narration prefs: the later write wins",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": {"prefs": {"autoplay": false, "rate": 1}, "updatedAt": 200}},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": {"prefs": {"autoplay": true, "rate": 1.5}, "updatedAt": 100}},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": {"prefs": {"autoplay": false, "rate": 1}, "updatedAt": 200}, "lessons": {}}
+    },
+    {
+      "name": "a tie on reviewedAt is broken by content, the same way both rounds",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:payoff": {"rating": "clear", "streak": 1, "reviewedAt": 100, "dueAt": 86400100}}}}, "narration": null},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:payoff": {"rating": "revisit", "streak": 0, "reviewedAt": 100, "dueAt": 86400100}}}}, "narration": null},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {"game-theory": {"checks": {"lesson:payoff": {"rating": "revisit", "streak": 0, "reviewedAt": 100, "dueAt": 86400100}}}}, "narration": null, "lessons": {}}
+    },
+    {
+      "name": "lessons: the later updatedAt wins the WHOLE place even when the older one is canonically larger",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "check:nash", "index": 9, "updatedAt": 100, "completedAt": null, "firstTry": {"correct": 1, "total": 5}, "state": null}}},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "explain:payoff", "index": 4, "updatedAt": 200, "completedAt": null, "firstTry": null, "state": {"checks": {"payoff": {"done": true, "picks": {"check": [1], "retry": []}, "stage": "check"}}}}}},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "explain:payoff", "index": 4, "updatedAt": 200, "completedAt": null, "firstTry": null, "state": {"checks": {"payoff": {"done": true, "picks": {"check": [1], "retry": []}, "stage": "check"}}}}}}
+    },
+    {
+      "name": "lessons: completedAt is sticky — kept from the OLDER record when the newer one (a Start over) has none",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"power-laws": {"screen": "intro", "index": 0, "updatedAt": 300, "completedAt": null, "firstTry": null, "state": null}}},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"power-laws": {"screen": "recap", "index": 17, "updatedAt": 200, "completedAt": 150, "firstTry": {"correct": 4, "total": 5}, "state": null}}},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"power-laws": {"screen": "intro", "index": 0, "updatedAt": 300, "completedAt": 150, "firstTry": null, "state": null}}}
+    },
+    {
+      "name": "lessons: completed on both devices keeps the EARLIEST completion",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"probability": {"screen": "recap", "index": 20, "updatedAt": 900, "completedAt": 800, "firstTry": {"correct": 5, "total": 6}, "state": null}}},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"probability": {"screen": "recap", "index": 20, "updatedAt": 700, "completedAt": 600, "firstTry": {"correct": 3, "total": 6}, "state": null}}},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"probability": {"screen": "recap", "index": 20, "updatedAt": 900, "completedAt": 600, "firstTry": {"correct": 5, "total": 6}, "state": null}}}
+    },
+    {
+      "name": "lessons: different topics are a union",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "hook:payoff", "index": 1, "updatedAt": 10, "completedAt": null, "firstTry": null, "state": null}}},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"neuroplasticity": {"screen": "example:paths", "index": 3, "updatedAt": 20, "completedAt": null, "firstTry": null, "state": null}}},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "hook:payoff", "index": 1, "updatedAt": 10, "completedAt": null, "firstTry": null, "state": null}, "neuroplasticity": {"screen": "example:paths", "index": 3, "updatedAt": 20, "completedAt": null, "firstTry": null, "state": null}}}
+    },
+    {
+      "name": "lessons: a tie on updatedAt is broken by the place's content, both ways round",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "check:nash", "index": 9, "updatedAt": 500, "completedAt": null, "firstTry": null, "state": null}}},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "explain:payoff", "index": 4, "updatedAt": 500, "completedAt": 400, "firstTry": null, "state": null}}},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "check:nash", "index": 9, "updatedAt": 500, "completedAt": 400, "firstTry": null, "state": null}}}
+    },
+    {
+      "name": "lessons: a reset drops places updated before it and clears completions before it",
+      "a": {"explored": {}, "exploredResetAt": 500, "tutor": {}, "narration": null, "lessons": {}},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "recap", "index": 18, "updatedAt": 400, "completedAt": 300, "firstTry": null, "state": null}, "power-laws": {"screen": "hook:tail", "index": 1, "updatedAt": 600, "completedAt": 450, "firstTry": null, "state": null}, "probability": {"screen": "recap", "index": 20, "updatedAt": 700, "completedAt": 650, "firstTry": null, "state": null}}},
+      "want": {"explored": {}, "exploredResetAt": 500, "tutor": {}, "narration": null, "lessons": {"power-laws": {"screen": "hook:tail", "index": 1, "updatedAt": 600, "completedAt": null, "firstTry": null, "state": null}, "probability": {"screen": "recap", "index": 20, "updatedAt": 700, "completedAt": 650, "firstTry": null, "state": null}}}
+    },
+    {
+      "name": "lessons: a screen key this client does not know (removed from the lesson) is kept verbatim",
+      "a": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "activity:retired-concept", "index": 7, "updatedAt": 50, "completedAt": null, "firstTry": null, "state": null}}},
+      "b": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {}},
+      "want": {"explored": {}, "exploredResetAt": 0, "tutor": {}, "narration": null, "lessons": {"game-theory": {"screen": "activity:retired-concept", "index": 7, "updatedAt": 50, "completedAt": null, "firstTry": null, "state": null}}}
+    }
+  ]
+}

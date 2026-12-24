@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 191.6 45.2" width="191.6" height="45.2" color="#2b241c" role="img" aria-labelledby="t d">
+  <title id="t">Tangent</title>
+  <desc id="d">Tangent wordmark, hand-built monoline lettering.</desc>
+  <g transform="translate(4 28) scale(0.6) skewX(-8)" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 -56V-9A9 9 0 0 0 17 0H24M0 -40H22M34 -20A20 20 0 1 0 74 -20A20 20 0 1 0 34 -20M74 -40V0M84 0V-40M84 -23A17 17 0 0 1 118 -23V0M128 -20A20 20 0 1 0 168 -20A20 20 0 1 0 128 -20M168 -40V2A19 19 0 0 1 132 12M178 -20H218A20 20 0 1 0 212.14 -5.86M228 0V-40M228 -23A17 17 0 0 1 262 -23V0M280 -56V-9A9 9 0 0 0 289 0H296M272 -40H294" stroke="currentColor"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+# Build context for server/Dockerfile and server/Dockerfile.agent (both built from the
+# repo root). The web image serves STATIC files from what is copied, so anything that is
+# not the app (tests, server source, git data, local junk) stays out of the context.
+.git
+.github
+tests
+**/__pycache__
+*.pyc
+start.sh
+README.md
+# sidebar-loop: dev tooling + the operator's personal questions, never in an image.
+# tools/ is excluded EXCEPT the MCP study exporter, which server/Dockerfile's study stage runs.
+tools
+!tools/export-study.mjs
+.sidebar-loop

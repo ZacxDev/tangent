@@ -1,0 +1,41 @@
+{
+  "id": "narrator-d",
+  "provider": "qwen3-designed",
+  "note": "Voice D: the operator's blind pick of five (2026-11-16, 'D is best'). A DESIGNED synthetic voice: Qwen3-TTS VoiceDesign made the reference clip from the text description below, and the Base model clones that synthetic clip for every line so all lines are one voice. No real person's voice was recorded or cloned (hard rule: never clone a real person).",
+  "models": {
+    "design": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "designRevision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "base": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "baseRevision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+    "package": "qwen-tts==0.1.1"
+  },
+  "design": {
+    "text": "A warm, friendly American woman in her thirties, speaking in a relaxed, conversational way, like she is telling a colleague about an app she likes. Natural and gently upbeat, clear, medium pitch, unhurried pace. Not a newsreader, not salesy.",
+    "refText": "Hi, I'm so glad you're here. Let me show you how this works. It's simple, it's quick, and honestly, I think you're going to love it.",
+    "language": "English",
+    "seed": 1234
+  },
+  "refClip": {
+    "path": "narrator-d.ref.wav",
+    "sha256": "f424cebdec5420e9d2ab2d5df3540c38edd165efe68b3af7481f0f64aa020ce9"
+  },
+  "respellings": {},
+  "loudness": {
+    "integratedLufs": -16,
+    "truePeakDbtp": -1.5,
+    "sampleRate": 48000,
+    "trim": "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse",
+    "method": "measure EBU R128 integrated loudness, gain to target, then a 4x-oversampled alimiter holds true peaks under the ceiling (bake.mjs postProcess)",
+    "limiter": {
+      "oversample": 4,
+      "attackMs": 5,
+      "releaseMs": 50,
+      "marginDb": 0.3
+    }
+  },
+  "licence": {
+    "models": "Apache-2.0 (Qwen3-TTS model cards; qwen-tts on PyPI is Apache-2.0)",
+    "refClip": "Synthetic output of Qwen3-TTS VoiceDesign from the text description above; no human voice involved. Generated 2026-11-16 (vetr voice bake-off, seed 1234).",
+    "provenance": "Model revisions pinned 2026-11-17 to Hugging Face main; the 2026-11-16 bake-off loaded main without recording a revision."
+  }
+}

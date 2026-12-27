@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Unit tests for the glossary / term-marker / dig-deeper-trail rules in tests/validate-lessons.mjs
+// Unit tests for the glossary / term-marker / dig-deeper-trail rules in lib/lesson-validator.mjs
 // (depthProblems). Each case breaks ONE thing in an otherwise valid fixture and expects exactly one
 // problem carrying that rule's own message, so a case cannot pass on another rule's error; the first
 // case is the positive control (the fixture itself is clean). Plain node, no deps.
 //
 //   node tests/depth-validator-unit.mjs
-import { depthProblems } from './validate-lessons.mjs';
+import { depthProblems } from '../lib/lesson-validator.mjs';
 
 const src = { label: 'A source', url: 'https://example.org/a' };
 const trail = (id, extra = {}) => ({ id, q: 'Where did it come from?', a: 'From somewhere. Two short sentences.', sources: [src], ...extra });

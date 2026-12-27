@@ -58,7 +58,7 @@ const pathways = [
 ];
 
 // Category accents are chart tokens from styles.css (light + dark), never literals.
-const colors = { Wanting: 'var(--rh-chart-1)', Systems: 'var(--rh-chart-2)', People: 'var(--rh-chart-4)', History: 'var(--rh-chart-8)', Mind: 'var(--rh-chart-5)', Learning: 'var(--rh-chart-7)', Health: 'var(--rh-chart-6)', Finance: 'var(--rh-chart-3)' };
+const colors = { Wanting: 'var(--rh-chart-1)', Systems: 'var(--rh-chart-2)', People: 'var(--rh-chart-4)', History: 'var(--rh-chart-8)', Mind: 'var(--rh-chart-5)', Learning: 'var(--rh-chart-7)', Health: 'var(--rh-chart-6)', Finance: 'var(--rh-chart-3)', Mine: 'var(--rh-accent-2)' }; // Mine: the learner's own modules (modules.js)
 // localStorage keys (unchanged names: devices and the sync bookkeeping already hold them).
 //   readKey    the LEGACY "Mark as explored" set — kept and synced, shown as "explored (legacy)"
 //   tutorKey   spaced-review state of Review mode (formerly "Tutor mode")
@@ -69,6 +69,10 @@ const tutorKey = 'rabbit-hole-field-guide-tutor-v1';
 const tutorState = JSON.parse(localStorage.getItem(tutorKey) || '{}');
 const lessonKey = 'rabbit-hole-lessons-v1';
 const lessonRecords = readLessonRecords();
+// Lessons of the side sections (sections-data.js). They open like any lesson but are not in `topics`,
+// so nothing that lists, counts, searches or recommends topics sees them.
+const sectionLessons = (window.sectionData || []).flatMap(section => section.lessons);
+const findTopic = slug => topics.find(topic => topic.slug === slug) || sectionLessons.find(topic => topic.slug === slug);
 const nav = document.querySelector('#topic-nav');
 const grid = document.querySelector('#topic-grid');
 const search = document.querySelector('#search');
@@ -85,7 +89,7 @@ let activeCollection = 'All';
 let collectionOverviewLoaded = false;
 
 function escapeHTML(value) {
-  return value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+  return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 }
 
 function inlineMarkdown(text) {
@@ -295,8 +299,8 @@ function renderNav() {
         ? '<span class="nav-status is-progress" data-nav-status="in-progress"><span aria-hidden="true">●</span><span class="visually-hidden">In progress</span></span>'
         : '';
     return `
-    <button class="nav-topic ${activeTopic?.slug === topic.slug ? 'active' : ''}" data-topic="${topic.slug}" type="button" ${activeTopic?.slug === topic.slug ? 'aria-current="page"' : ''}>
-      <span class="nav-number">${String(index + 1).padStart(2, '0')}</span><span>${topic.title}</span>${mark}
+    <button class="nav-topic ${activeTopic?.slug === topic.slug ? 'active' : ''}" data-topic="${escapeHTML(topic.slug)}" type="button" ${activeTopic?.slug === topic.slug ? 'aria-current="page"' : ''}>
+      <span class="nav-number">${String(index + 1).padStart(2, '0')}</span><span>${escapeHTML(topic.title)}</span>${mark}
     </button>`;
   }).join('');
 }
@@ -311,10 +315,10 @@ function renderGrid(query = '') {
   grid.innerHTML = shown.map(topic => {
     const { st, due, html } = statusMarkup(topic.slug);
     return `
-    <button class="topic-card ${st.status === 'completed' ? 'is-read' : ''}" style="--card-accent:${colors[topic.category]}" data-topic="${topic.slug}" data-status="${st.status}" data-due="${due}" type="button">
-      <span class="card-meta"><span>${topic.category}</span><span>${String(topics.indexOf(topic) + 1).padStart(2, '0')}</span></span>
-      <span class="card-title">${topic.title}</span>
-      <span class="card-collection">${collectionsFor(topic).join(' · ')}</span>
+    <button class="topic-card ${st.status === 'completed' ? 'is-read' : ''}" style="--card-accent:${colors[topic.category]}" data-topic="${escapeHTML(topic.slug)}" data-status="${st.status}" data-due="${due}" type="button">
+      <span class="card-meta"><span>${escapeHTML(topic.category)}</span><span>${String(topics.indexOf(topic) + 1).padStart(2, '0')}</span></span>
+      <span class="card-title">${escapeHTML(topic.title)}</span>
+      <span class="card-collection">${escapeHTML(collectionsFor(topic).join(' · '))}</span>
       <span class="card-statuses" data-testid="card-status">${html}</span>
       <span class="card-arrow" aria-hidden="true">${st.status === 'completed' ? '✓' : '↗'}</span>
     </button>`;
@@ -342,7 +346,7 @@ function renderContinue() {
   card.hidden = !next;
   if (!next) { card.innerHTML = ''; return; }
   const st = lessonStatus(next.topic.slug);
-  card.innerHTML = `<button class="continue-button" type="button" data-topic="${next.topic.slug}" data-testid="continue-lesson">
+  card.innerHTML = `<button class="continue-button" type="button" data-topic="${escapeHTML(next.topic.slug)}" data-testid="continue-lesson">
       <span class="eyebrow"><span class="eyebrow-dot"></span> PICK UP WHERE YOU LEFT OFF</span>
       <span class="continue-title">Continue: ${escapeHTML(next.topic.title)} — ${escapeHTML(st.place)}</span>
       <span class="continue-meter" aria-hidden="true"><span style="width:${Math.round(st.fraction * 100)}%"></span></span>
@@ -398,8 +402,8 @@ function renderPathways() {
     return `
     <button class="pathway-card" data-path="${pathways.indexOf(path)}" type="button">
       <span class="pathway-index">TRAIL 0${index + 1} · ${path.topics.length} IDEAS${done ? ` · ${done} DONE` : ''}</span>
-      <span class="pathway-title">${path.title}</span>
-      <span class="pathway-description">${path.description}</span>
+      <span class="pathway-title">${escapeHTML(path.title)}</span>
+      <span class="pathway-description">${escapeHTML(path.description)}</span>
     </button>`;
   }).join('');
 }
@@ -509,6 +513,7 @@ function renderLessonHeader(run) {
   if (!activeTopic) return;
   const topic = activeTopic;
   document.querySelector('#lesson-topic-title').textContent = topic.title;
+  document.querySelector('#back-home').lastChild.textContent = topic.section ? ` ${collectionsFor(topic)[0]}` : ' All topics';
   document.querySelector('#lesson-topic-meta').textContent = `${topic.category} · ${collectionsFor(topic).join(' · ')}`;
   const progress = document.querySelector('#lesson-topbar-progress');
   const startOver = document.querySelector('#lesson-start-over');
@@ -552,10 +557,11 @@ function setView(next) {
 //   opts.trail     pathway index the learner came from (keeps "Next lesson" on that trail)
 //   opts.history   'push' (default from home) | 'replace' | 'none' (popstate is already there)
 function openTopic(slug, opts = {}) {
-  const topic = topics.find(item => item.slug === slug);
+  const topic = findTopic(slug);
   if (!topic) return;
+  window.rhSections?.close();
   const trail = Number.isInteger(opts.trail) && pathways[opts.trail]?.topics.includes(slug) ? opts.trail : null;
-  const fromHome = topicView.hidden;
+  const fromHome = topicView.hidden; // home or a side section
   activeTopic = topic;
   activeTrail = trail;
   homeView.hidden = true;
@@ -570,6 +576,8 @@ function openTopic(slug, opts = {}) {
   tutorPanel.hidden = true;
   reportPanel.hidden = true;
   renderNav();
+  window.rhModules?.renderActions(topic); // "Download as base topic" / "Delete module": user modules only
+  window.rhBooks?.renderPanel(topic); // the lesson's Books panel (books.js): signed in only
   window.scrollTo(0, 0);
   startTopicLesson(topic);
 }
@@ -580,6 +588,7 @@ function showHome({ history: mode = 'replace' } = {}) {
   activeTrail = null;
   lessonRun = null;
   view = 'lesson';
+  window.rhSections?.close();
   homeView.hidden = false;
   topicView.hidden = true;
   document.body.classList.remove('is-lesson');
@@ -593,6 +602,7 @@ function showHome({ history: mode = 'replace' } = {}) {
 // [home, lesson] -> [home] rather than growing; a deep-linked lesson has nothing to go back to.
 function leaveLesson() {
   if (history.state?.pushed) history.back();
+  else if (activeTopic?.section) location.hash = activeTopic.section;
   else showHome();
 }
 
@@ -618,20 +628,23 @@ function recapHubHTML(run, { firstRight, answered, total }) {
   const soonest = checks.reduce((min, [, check]) => Math.min(min, Number(check.dueAt) || Infinity), Infinity);
   const days = Number.isFinite(soonest) ? Math.max(1, Math.ceil((soonest - Date.now()) / 86400000)) : null;
   const dueLine = due ? `${due} review${due === 1 ? '' : 's'} due now` : days ? `Next review in ${days} day${days === 1 ? '' : 's'}` : 'No reviews scheduled yet';
-  const next = nextLessonFor(topic.slug, activeTrail);
-  const nextTopic = topics.find(item => item.slug === next.slug);
-  const related = topic.related.map(id => topics.find(item => item.slug === id)).filter(Boolean).filter(item => item.slug !== next.slug).slice(0, 2);
+  const next = topic.section ? null : nextLessonFor(topic.slug, activeTrail);
+  const nextTopic = next && topics.find(item => item.slug === next.slug);
+  const related = topic.related.map(id => topics.find(item => item.slug === id)).filter(Boolean).filter(item => item.slug !== next?.slug).slice(0, 2);
   const status = slug => (isCompleted(slug) ? ' ✓' : '');
+  const onward = next ? `<span class="eyebrow">${escapeHTML(next.why)}</span>
+      <button type="button" class="button button-primary" id="recap-next-lesson" data-topic="${escapeHTML(nextTopic.slug)}" ${next.trail != null ? `data-trail="${next.trail}"` : ''}>Next lesson: ${escapeHTML(nextTopic.title)}${status(nextTopic.slug)} →</button>`
+    : `<span class="eyebrow">THE EVIDENCE</span>
+      <button type="button" class="button button-primary" id="recap-section" data-section="${escapeHTML(topic.section)}">See the claims behind this lesson →</button>`;
   return `<section class="recap-hub" data-testid="recap-hub" aria-label="What next">
     <div class="recap-hub-stats">
       <div class="recap-stat"><span class="eyebrow">RIGHT FIRST TIME</span><strong data-testid="recap-first-try">${score.correct} of ${score.total}</strong></div>
-      <div class="recap-stat"><span class="eyebrow">SPACED REVIEW</span><strong data-testid="recap-due" data-due="${due}">${escapeHTML(dueLine)}</strong><span class="tutor-footnote">Each check comes back for a quick review; due ones show up on the home screen.</span></div>
+      <div class="recap-stat"><span class="eyebrow">SPACED REVIEW</span><strong data-testid="recap-due" data-due="${due}">${escapeHTML(dueLine)}</strong><span class="tutor-footnote">Each check comes back for a quick review; due ones show up on ${topic.section ? 'this lesson’s card' : 'the home screen'}.</span></div>
     </div>
     <div class="recap-next">
-      <span class="eyebrow">${escapeHTML(next.why)}</span>
-      <button type="button" class="button button-primary" id="recap-next-lesson" data-topic="${nextTopic.slug}" ${next.trail != null ? `data-trail="${next.trail}"` : ''}>Next lesson: ${escapeHTML(nextTopic.title)}${status(nextTopic.slug)} →</button>
+      ${onward}
     </div>
-    ${related.length ? `<div class="recap-related"><span class="eyebrow">RELATED</span><div class="related-links">${related.map(item => `<button type="button" class="related-link" data-topic="${item.slug}" data-testid="recap-related">${escapeHTML(item.title)}${status(item.slug)} ↗</button>`).join('')}</div></div>` : ''}
+    ${related.length ? `<div class="recap-related"><span class="eyebrow">RELATED</span><div class="related-links">${related.map(item => `<button type="button" class="related-link" data-topic="${escapeHTML(item.slug)}" data-testid="recap-related">${escapeHTML(item.title)}${status(item.slug)} ↗</button>`).join('')}</div></div>` : ''}
     <div class="tutor-actions recap-actions">
       <button type="button" class="button button-quiet" id="recap-review">Review this topic →</button>
       <button type="button" class="button button-quiet" id="recap-report">Read the source report</button>
@@ -689,7 +702,8 @@ async function openReport() {
   reportPanel.querySelector('#report-heading').focus({ preventScroll: true });
   const body = reportPanel.querySelector('[data-testid="report-body"]');
   try {
-    const response = await fetch(`reports/${topic.slug}.md`);
+    // A user module's report lives on the server (modules.js), not in reports/.
+    const response = topic.userModule ? await window.rhModules.report(topic.slug) : await fetch(topic.report || `reports/${topic.slug}.md`);
     if (!response.ok) throw new Error(`Could not load the report (${response.status})`);
     const markdown = await response.text();
     if (activeTopic !== topic || view !== 'report') return;
@@ -770,7 +784,7 @@ document.addEventListener('keydown', event => {
 });
 window.addEventListener('popstate', () => {
   const slug = location.hash.slice(1);
-  if (topics.some(topic => topic.slug === slug)) {
+  if (findTopic(slug)) {
     if (activeTopic?.slug !== slug) openTopic(slug, { history: 'none', trail: history.state?.trail ?? null });
   } else if (!topicView.hidden) {
     showHome({ history: 'none' });
@@ -804,5 +818,5 @@ document.querySelector('#reset-progress').addEventListener('click', async () => 
 renderCollectionTabs();
 renderProgress();
 const initialSlug = location.hash.slice(1);
-if (topics.some(topic => topic.slug === initialSlug)) openTopic(initialSlug, { history: 'replace', trail: history.state?.trail ?? null });
+if (findTopic(initialSlug)) openTopic(initialSlug, { history: 'replace', trail: history.state?.trail ?? null });
 else history.replaceState({ rhTopic: null }, '', location.hash || '#home');

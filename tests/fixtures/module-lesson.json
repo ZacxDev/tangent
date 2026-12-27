@@ -1,0 +1,473 @@
+{
+  "title": "Tide pools, briefly",
+  "minutes": 6,
+  "scenario": {
+    "name": "Low tide",
+    "setup": "Mara walks the rocks at low tide with a notebook, counting what lives in each pool."
+  },
+  "interactives": {
+    "tp-sort": {
+      "type": "sorter",
+      "prompt": "Put each creature in the zone where it usually lives.",
+      "buckets": [
+        {
+          "id": "high",
+          "label": "High zone"
+        },
+        {
+          "id": "low",
+          "label": "Low zone"
+        }
+      ],
+      "items": [
+        {
+          "id": "barnacle",
+          "text": "Barnacle",
+          "bucket": "high",
+          "why": "Barnacles seal shut and survive hours out of water."
+        },
+        {
+          "id": "anemone",
+          "text": "Sea anemone",
+          "bucket": "low",
+          "why": "Anemones dry out fast, so they stay where water covers them longest."
+        },
+        {
+          "id": "mussel",
+          "text": "Mussel",
+          "bucket": "high",
+          "why": "Mussels close tight and hold water inside at low tide."
+        }
+      ],
+      "observe": "Creatures sort by how long they can last out of water.",
+      "note": "Illustrative, simplified zones."
+    },
+    "tp-step": {
+      "type": "stepper",
+      "prompt": "Follow a hermit crab looking for a new shell.",
+      "start": "s0",
+      "nodes": {
+        "s0": {
+          "text": "The crab finds an empty shell.",
+          "choices": [
+            {
+              "label": "Too small",
+              "to": "s1"
+            },
+            {
+              "label": "Just right",
+              "to": "s2"
+            }
+          ]
+        },
+        "s1": {
+          "text": "It keeps looking."
+        },
+        "s2": {
+          "text": "It moves in."
+        }
+      },
+      "minEndings": 2,
+      "observe": "Every choice depends on fit."
+    },
+    "tp-compare": {
+      "type": "compare",
+      "prompt": "Compare a pool at noon with the same pool at dusk.",
+      "facts": [
+        {
+          "id": "temp",
+          "label": "Water temperature"
+        },
+        {
+          "id": "oxygen",
+          "label": "Oxygen"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "noon",
+          "label": "Noon",
+          "values": {
+            "temp": "Warm",
+            "oxygen": "High"
+          }
+        },
+        {
+          "id": "dusk",
+          "label": "Dusk",
+          "values": {
+            "temp": "Cooler",
+            "oxygen": "Falling"
+          }
+        }
+      ],
+      "observe": "A pool changes through one tide.",
+      "note": "Illustrative values."
+    }
+  },
+  "concepts": [
+    {
+      "id": "tp-zones",
+      "title": "Zones",
+      "takeaway": "Where a creature lives depends on how long it can stay dry.",
+      "hook": "Mara notices each [[barnacle]] high on the rock and anemones low down.",
+      "activity": {
+        "id": "tp-sort"
+      },
+      "explain": [
+        "The [[intertidal zone]] has bands. The higher band dries out for longer at each low tide."
+      ],
+      "example": {
+        "title": "Reading the rock",
+        "steps": [
+          {
+            "text": "Barnacles crowd the top."
+          },
+          {
+            "text": "Anemones stay near the bottom."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Why do anemones live low?",
+        "options": [
+          {
+            "text": "They dry out fast",
+            "correct": true,
+            "feedback": "Right: they need water cover."
+          },
+          {
+            "text": "They like the sun (a common guess)",
+            "misconception": "Sun-seeking",
+            "feedback": "No: the low zone is covered by water longest."
+          },
+          {
+            "text": "By chance (a common guess)",
+            "misconception": "Randomness",
+            "feedback": "No: the pattern repeats along every shore."
+          }
+        ]
+      },
+      "retry": {
+        "prompt": "Which creature survives longest out of water?",
+        "options": [
+          {
+            "text": "Barnacle",
+            "correct": true,
+            "feedback": "Yes: it seals shut."
+          },
+          {
+            "text": "Anemone (a common guess)",
+            "misconception": "Size",
+            "feedback": "No: anemones dry out quickly."
+          },
+          {
+            "text": "Neither (a common guess)",
+            "misconception": "Uniformity",
+            "feedback": "No: they differ a lot."
+          }
+        ]
+      },
+      "predict": {
+        "prompt": "What do you expect?",
+        "options": [
+          "Something changes",
+          "Nothing changes"
+        ],
+        "reveal": "Something changes, as the next screens show."
+      },
+      "trails": [
+        {
+          "id": "tr-0-a",
+          "q": "Where can I read more about this?",
+          "a": "The guide covers it in detail. It is a short read.",
+          "sources": [
+            {
+              "label": "Tide pool guide, part 1",
+              "url": "https://example.org/tide-pools/1"
+            }
+          ]
+        },
+        {
+          "id": "tr-0-b",
+          "q": "Is this the same on every coast?",
+          "a": "Mostly, though tides differ by place. The pattern holds.",
+          "sources": [
+            {
+              "label": "Tide pool guide, part 2",
+              "url": "https://example.org/tide-pools/2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tp-shells",
+      "title": "Shells",
+      "takeaway": "A hermit crab's home is borrowed and must fit.",
+      "hook": "A [[hermit crab]] tries on shells in Mara's pool.",
+      "activity": {
+        "id": "tp-step"
+      },
+      "explain": [
+        "Hermit crabs do not grow shells. They borrow empty ones and swap as they grow."
+      ],
+      "example": {
+        "title": "A swap",
+        "steps": [
+          {
+            "text": "The crab outgrows its shell."
+          },
+          {
+            "text": "It finds a bigger one and moves."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Where does a hermit crab's shell come from?",
+        "options": [
+          {
+            "text": "It borrows an empty one",
+            "correct": true,
+            "feedback": "Right."
+          },
+          {
+            "text": "It grows it (a common guess)",
+            "misconception": "Like a snail",
+            "feedback": "No: that is a snail."
+          },
+          {
+            "text": "It builds it from sand (a common guess)",
+            "misconception": "Construction",
+            "feedback": "No: it finds one."
+          }
+        ]
+      },
+      "retry": {
+        "prompt": "What makes a crab change shells?",
+        "options": [
+          {
+            "text": "Growing too big",
+            "correct": true,
+            "feedback": "Yes."
+          },
+          {
+            "text": "Boredom (a common guess)",
+            "misconception": "Mood",
+            "feedback": "No: it is about fit."
+          },
+          {
+            "text": "The colour (a common guess)",
+            "misconception": "Looks",
+            "feedback": "No: fit matters."
+          }
+        ]
+      },
+      "predict": {
+        "prompt": "What do you expect?",
+        "options": [
+          "Something changes",
+          "Nothing changes"
+        ],
+        "reveal": "Something changes, as the next screens show."
+      },
+      "trails": [
+        {
+          "id": "tr-1-a",
+          "q": "Where can I read more about this?",
+          "a": "The guide covers it in detail. It is a short read.",
+          "sources": [
+            {
+              "label": "Tide pool guide, part 1",
+              "url": "https://example.org/tide-pools/1"
+            }
+          ]
+        },
+        {
+          "id": "tr-1-b",
+          "q": "Is this the same on every coast?",
+          "a": "Mostly, though tides differ by place. The pattern holds.",
+          "sources": [
+            {
+              "label": "Tide pool guide, part 2",
+              "url": "https://example.org/tide-pools/2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tp-change",
+      "title": "Change",
+      "takeaway": "A pool's conditions swing within a single day.",
+      "hook": "Mara returns at dusk and the same pool feels different.",
+      "activity": {
+        "id": "tp-compare"
+      },
+      "explain": [
+        "Cut off from the sea, a pool warms in the sun and loses [[dissolved oxygen]] as the day ends."
+      ],
+      "example": {
+        "title": "Two visits",
+        "steps": [
+          {
+            "text": "Noon: warm and bright."
+          },
+          {
+            "text": "Dusk: cooler, less oxygen."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "What falls in a pool by dusk?",
+        "options": [
+          {
+            "text": "Oxygen",
+            "correct": true,
+            "feedback": "Right."
+          },
+          {
+            "text": "Salt (a common guess)",
+            "misconception": "Dilution",
+            "feedback": "No: salt rises as water evaporates."
+          },
+          {
+            "text": "Nothing (a common guess)",
+            "misconception": "Stability",
+            "feedback": "No: pools change a lot."
+          }
+        ]
+      },
+      "retry": {
+        "prompt": "Why does a pool warm at noon?",
+        "options": [
+          {
+            "text": "Sun on shallow, still water",
+            "correct": true,
+            "feedback": "Yes."
+          },
+          {
+            "text": "Waves (a common guess)",
+            "misconception": "Mixing",
+            "feedback": "No: it is cut off from waves."
+          },
+          {
+            "text": "Crabs (a common guess)",
+            "misconception": "Animals",
+            "feedback": "No."
+          }
+        ]
+      },
+      "predict": {
+        "prompt": "What do you expect?",
+        "options": [
+          "Something changes",
+          "Nothing changes"
+        ],
+        "reveal": "Something changes, as the next screens show."
+      },
+      "trails": [
+        {
+          "id": "tr-2-a",
+          "q": "Where can I read more about this?",
+          "a": "The guide covers it in detail. It is a short read.",
+          "sources": [
+            {
+              "label": "Tide pool guide, part 1",
+              "url": "https://example.org/tide-pools/1"
+            }
+          ]
+        },
+        {
+          "id": "tr-2-b",
+          "q": "Is this the same on every coast?",
+          "a": "Mostly, though tides differ by place. The pattern holds.",
+          "sources": [
+            {
+              "label": "Tide pool guide, part 2",
+              "url": "https://example.org/tide-pools/2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "transfer": {
+    "intro": "Mara visits a new beach with a steeper shore.",
+    "check": {
+      "prompt": "On a steeper shore, the zones are...",
+      "options": [
+        {
+          "text": "Narrower",
+          "correct": true,
+          "feedback": "Right: the same drop happens over less rock."
+        },
+        {
+          "text": "Gone (a common guess)",
+          "misconception": "Absence",
+          "feedback": "No: they still exist."
+        },
+        {
+          "text": "Wider (a common guess)",
+          "misconception": "Inversion",
+          "feedback": "No: steeper squeezes them."
+        }
+      ]
+    },
+    "retry": {
+      "prompt": "On a gentle shore, the zones are...",
+      "options": [
+        {
+          "text": "Wider",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Narrower (a common guess)",
+          "misconception": "Inversion",
+          "feedback": "No."
+        },
+        {
+          "text": "Mixed (a common guess)",
+          "misconception": "Chaos",
+          "feedback": "No."
+        }
+      ]
+    }
+  },
+  "recap": "Tide pools sort life by how long it can stay dry, and change through a single day.",
+  "glossary": {
+    "intertidal-zone": {
+      "term": "intertidal zone",
+      "def": "The strip of shore covered by water at high tide and exposed at low tide.",
+      "source": {
+        "label": "Tide pool guide, part 1",
+        "url": "https://example.org/tide-pools/1"
+      }
+    },
+    "barnacle": {
+      "term": "barnacle",
+      "def": "A small crustacean that cements itself to rock and closes its shell when the tide goes out.",
+      "source": {
+        "label": "Tide pool guide, part 2",
+        "url": "https://example.org/tide-pools/2"
+      }
+    },
+    "hermit-crab": {
+      "term": "hermit crab",
+      "def": "A crab with a soft abdomen that lives inside shells left behind by other animals.",
+      "source": {
+        "label": "Tide pool guide, part 3",
+        "url": "https://example.org/tide-pools/3"
+      }
+    },
+    "dissolved-oxygen": {
+      "term": "dissolved oxygen",
+      "def": "Oxygen gas mixed into water, which animals in the pool breathe.",
+      "source": {
+        "label": "Tide pool guide, part 4",
+        "url": "https://example.org/tide-pools/4"
+      }
+    }
+  }
+}

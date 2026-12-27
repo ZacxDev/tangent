@@ -1,0 +1,193 @@
+# Muse Ember cross-check: disagreements only
+
+Run 2026-12-26: model `meta/muse-ember-1.1`, spent $0.0208 of the $0.50 cap in 24 call(s).
+Checked 138 item(s); 178 disagreement(s); 1 item(s) unchecked (malformed answer, failed call or cap reached).
+Each line: the draft label, Muse Ember's label, and its one-line reason. Entries where both agree are not listed.
+
+## Crosswalk (58)
+
+- `mimetic-desire` sh85064501 "Imitation": draft **anchor**, Muse **does not fit** — Imitation covers copying behaviour generally, not Girardian mediated desire and rivalry.
+- `mimetic-desire` sh85037214 "Desire": draft **anchor**, Muse **does not fit** — Desire is far broader and not specifically mimetic or model-mediated.
+- `mimetic-desire` sh85044217 "Envy": draft **anchor**, Muse **does not fit** — Envy books focus on the emotion itself, not desire formed through a model.
+- `game-theory` sh85106969 "Prisoner's dilemma game": draft **anchor**, Muse **does not fit** — Covers one specific game, not general best-response and equilibrium theory.
+- `psychology-of-status` sh85106567 "Prestige": draft **anchor**, Muse **does not fit** — Prestige is only one status form distinguished in the topic.
+- `psychology-of-status` sh85038960 "Dominance (Psychology)": draft **anchor**, Muse **does not fit** — Dominance is a separate route to rank, not status psychology generally.
+- `how-money-is-created` sh85086787 "Monetary policy": draft **anchor**, Muse **does not fit** — Monetary policy concerns central-bank control, not loan-created deposits per se.
+- `incentive-design` sh85064737 "Incentive (Psychology)": draft **anchor**, Muse **does not fit** — Psychological incentive books focus on motivation, not designing rules and equilibria.
+- `how-cults-gain-followers` sh85016371 "Brainwashing": draft **anchor**, Muse **does not fit** — Topic explicitly rejects brainwashing as sufficient explanation for joining.
+- `evolution-of-cooperation` sh85032227 "Cooperativeness": draft **anchor**, Muse **does not fit** — Cooperativeness is a personality trait, not evolutionary models of cooperation.
+- `economics-of-attention` sh85009391 "Attention": draft **anchor**, Muse **does not fit** — Attention books usually treat cognitive attention, not its economics.
+- `power-laws` sh85149894 "Zipf's law": draft **anchor**, Muse **does not fit** — Zipf's law is one specific power-law example, not power laws generally.
+- `power-laws` sh85038545 "Distribution (Probability theory)": draft **anchor**, Muse **does not fit** — Probability distribution is far broader than power-law distributions.
+- `why-civilizations-collapse` sh85026423 "Civilization": draft **anchor**, Muse **does not fit** — Civilization covers cultures generally, not specifically why they collapse.
+- `why-civilizations-collapse` sh85123918 "Social change": draft **anchor**, Muse **does not fit** — Social change is broader and not usually focused on civilizational collapse.
+- `why-civilizations-collapse` sh92006466 "Environmental degradation": draft **anchor**, Muse **does not fit** — Environmental degradation is only one possible factor in collapse.
+- `how-memory-rewrites-itself` sh93005727 "False memory syndrome": draft **anchor**, Muse **does not fit** — False memory syndrome is a narrow clinical controversy, not normal reconstructive memory.
+- `psychology-of-crowds` sh85081906 "Mass society": draft **anchor**, Muse **does not fit** — Mass society concerns large-scale society, not crowd psychology specifically.
+- `science-of-expertise` sh85000155 "Ability": draft **anchor**, Muse **does not fit** — Ability is broader innate capacity, not learned expertise specifically.
+- `how-cities-shape-behaviour` sh85026130 "Cities and towns": draft **anchor**, Muse **does not fit** — Cities and towns is a general heading, not specifically behavioural effects.
+- `how-cities-shape-behaviour` sh85026282 "City planning": draft **anchor**, Muse **does not fit** — City planning focuses on planning practice rather than behavioural effects.
+- `history-of-propaganda` sh85038430 "Disinformation": draft **anchor**, Muse **does not fit** — Disinformation is narrower false-information activity within broader propaganda.
+- `history-of-propaganda` sh85108451 "Psychological warfare": draft **anchor**, Muse **does not fit** — Psychological warfare is military-specific, not propaganda history generally.
+- `why-people-obey-authority` sh85031062 "Conformity": draft **anchor**, Muse **does not fit** — Conformity is peer-norm following, distinct from obedience to authority.
+- `psychology-of-risk` sh85114203 "Risk-taking (Psychology)": draft **anchor**, Muse **does not fit** — Risk-taking covers propensity to take risks, not risk perception.
+- `how-taste-develops` sh85001441 "Aesthetics": draft **anchor**, Muse **does not fit** — Aesthetics is philosophy of beauty and art, not development of taste.
+- `how-taste-develops` sh85088894 "Music appreciation": draft **anchor**, Muse **does not fit** — Music appreciation is instructional listening, not general taste development.
+- `why-groups-polarize` sh85036201 "Group decision making": draft **anchor**, Muse **does not fit** — Group decision making covers decision processes generally, not polarization specifically.
+- `cognitive-biases` sh85036199 "Decision making": draft **anchor**, Muse **does not fit** — Decision making is broader, covering organizational and rational choice topics beyond biases.
+- `science-of-habits` sh86001396 "Habit breaking": draft **anchor**, Muse **does not fit** — Habit breaking is narrower, focused on quitting habits rather than habit science generally.
+- `science-of-habits` sh85012897 "Behavior modification": draft **anchor**, Muse **does not fit** — Behavior modification is a broader therapeutic approach, not usually about habit formation science.
+- `science-of-sleep` sh85026049 "Circadian rhythms": draft **anchor**, Muse **does not fit** — Circadian rhythms cover biological timing broadly, not specifically sleep science.
+- `how-exercise-changes-your-brain` sh85046328 "Exercise": draft **anchor**, Muse **does not fit** — Exercise books are generally about exercise itself, not its effects on the brain.
+- `how-exercise-changes-your-brain` sh85016319 "Brain": draft **anchor**, Muse **does not fit** — Brain books are generally about anatomy and function, not exercise-induced changes.
+- `compound-interest` sh85067234 "Interest": draft **anchor**, Muse **does not fit** — Interest covers simple and other interest types, not specifically compounding.
+- `compound-interest` sh85117754 "Saving and investment": draft **anchor**, Muse **does not fit** — Saving and investment is broader personal finance, not usually substantially about compound interest.
+- `spotlight-effect` sh85042668 "Embarrassment": draft **anchor**, Muse **does not fit** — Embarrassment is a broader emotion, not usually specifically about the spotlight effect.
+- `spotlight-effect` sh85123982 "Social perception": draft **anchor**, Muse **does not fit** — Social perception is a broad field, not usually substantially about this one effect.
+- `loss-aversion` sh85036199 "Decision making": draft **anchor**, Muse **does not fit** — Decision making is broader and not usually specifically about loss aversion.
+- `hedonic-treadmill` sh85000799 "Adaptability (Psychology)": draft **anchor**, Muse **does not fit** — Adaptability covers general adjustment, not specifically happiness adaptation.
+- `hedonic-treadmill` sh2006001941 "Well-being": draft **anchor**, Muse **does not fit** — Well-being is broader than the hedonic treadmill mechanism.
+- `psychology-of-regret` sh85036199 "Decision making": draft **anchor**, Muse **does not fit** — Decision making is broader and not usually about regret psychology.
+- `harvard-happiness-study` sh85078296 "Longitudinal method": draft **anchor**, Muse **does not fit** — Longitudinal method is a method aspect, not the study's subject.
+- `harvard-happiness-study` sh85001056 "Adulthood": draft **anchor**, Muse **does not fit** — Adulthood is only the life stage studied, not the topic itself.
+- `deliberate-practice` sh85099805 "Performance": draft **anchor**, Muse **does not fit** — Performance is a broad outcome, not specifically deliberate practice.
+- `deliberate-practice` sh85000155 "Ability": draft **anchor**, Muse **does not fit** — Ability is a broad trait, not the practice process described.
+- `systems-thinking` sh85131733 "System analysis": draft **anchor**, Muse **does not fit** — System analysis is mainly formal analysis methods, not systems thinking concepts.
+- `science-of-stress` sh88004681 "Stress management": draft **anchor**, Muse **does not fit** — About coping techniques, not the science of stress itself.
+- `regression-to-the-mean` (marked none): draft **none (No LCSH heading for regression toward the mean: 'Regression toward the mean' and 'Regression (Statistics)' are not headings on id.loc.gov (404, 2026-12-26), and 'Regression analysis' (sh85112392) is the curve-fitting method, which would anc)**, Muse **heading "Regression toward the mean"** — LCSH has this exact heading for the statistical fall-back phenomenon.
+- `the-placebo-effect` sh85046420 "Expectation (Psychology)": draft **anchor**, Muse **does not fit** — General expectation psychology, not usually specifically about placebos.
+- `the-placebo-effect` sh85085488 "Mind and body": draft **anchor**, Muse **does not fit** — Broad mind-body topic, not usually substantially about the placebo effect.
+- `retrieval-and-spacing` sh85086353 "Mnemonics": draft **anchor**, Muse **does not fit** — Mnemonic devices are a different technique from retrieval and spacing.
+- `evolution-of-tools` sh85062868 "Human evolution": draft **anchor**, Muse **does not fit** — Human evolution is broader and not usually focused on tool evolution.
+- `evolution-of-tools` sh85080302 "Prehistoric peoples": draft **anchor**, Muse **does not fit** — Prehistoric peoples covers life broadly, not specifically tool evolution.
+- `history-of-metallurgy` sh85084093 "Metal-work": draft **anchor**, Muse **does not fit** — Metal-work is craft fabrication, not the history of metallurgical processes.
+- `history-of-metallurgy` sh85017095 "Bronze age": draft **anchor**, Muse **does not fit** — Bronze Age period books are not usually histories of metallurgy.
+- `history-of-metallurgy` sh85068153 "Iron age": draft **anchor**, Muse **does not fit** — Iron Age period books are not usually histories of metallurgy.
+- `history-of-metallurgy` sh85127749 "Steel": draft **anchor**, Muse **does not fit** — Steel is only one later alloy, not the whole history of mastering metal.
+
+## Gold set: topics (1)
+
+- `cialdini-1993` → `the-art-of-persuasion`: draft **expected**, Muse **not about it** — not among its 0-3 topics
+
+## Gold set: cells (119)
+
+- `axelrod-2006` / `evolution-of-cooperation` / "The Problem of Cooperation" × `eoc-reciprocity`: draft **mentions**, Muse **none** — not listed (none)
+- `axelrod-2006` / `evolution-of-cooperation` / "The Success of TIT FOR TAT in Computer Tournaments" × `eoc-puzzle`: draft **none**, Muse **mentions** — Success of a cooperative strategy touches why costly cooperation can succeed.
+- `axelrod-2006` / `evolution-of-cooperation` / "The Success of TIT FOR TAT in Computer Tournaments" × `eoc-routes`: draft **none**, Muse **mentions** — It focuses on direct reciprocity as one route to cooperation.
+- `axelrod-2006` / `evolution-of-cooperation` / "The Chronology of Cooperation" × `eoc-reciprocity`: draft **partial**, Muse **none** — not listed (none)
+- `axelrod-2006` / `evolution-of-cooperation` / "The Chronology of Cooperation" × `eoc-models`: draft **partial**, Muse **none** — not listed (none)
+- `axelrod-2006` / `evolution-of-cooperation` / "The Live-and-Let-Live System in Trench Warfare in World War I" × `eoc-routes`: draft **none**, Muse **mentions** — It presents a concrete reciprocal route distinct from kin or institutional routes.
+- `axelrod-2006` / `evolution-of-cooperation` / "The Evolution of Cooperation in Biological Systems (with William D. Hamilton)" × `eoc-puzzle`: draft **mentions**, Muse **partial** — Evolution of cooperation in biological systems addresses why costly helping evolves.
+- `axelrod-2006` / `evolution-of-cooperation` / "How to Choose Effectively" × `eoc-models`: draft **none**, Muse **mentions** — Choosing effectively implies selecting strategies conditional on circumstances.
+- `axelrod-2006` / `evolution-of-cooperation` / "How to Promote Cooperation" × `eoc-reciprocity`: draft **partial**, Muse **none** — not listed (none)
+- `axelrod-2006` / `evolution-of-cooperation` / "How to Promote Cooperation" × `eoc-routes`: draft **partial**, Muse **mentions** — Promoting cooperation touches institutional or social routes for fostering it.
+- `axelrod-2006` / `evolution-of-cooperation` / "How to Promote Cooperation" × `eoc-models`: draft **none**, Muse **mentions** — How to promote implies conditions under which cooperation can be fostered.
+- `axelrod-2006` / `evolution-of-cooperation` / "The Social Structure of Cooperation" × `eoc-reciprocity`: draft **none**, Muse **mentions** — Social structure shapes who meets again, a condition for direct reciprocity.
+- `axelrod-2006` / `evolution-of-cooperation` / "The Robustness of Reciprocity" × `eoc-reciprocity`: draft **partial**, Muse **covers** — Title is directly about reciprocity and its robustness to conditions such as mistakes.
+- `axelrod-2006` / `evolution-of-cooperation` / "The Robustness of Reciprocity" × `eoc-routes`: draft **none**, Muse **mentions** — It examines direct reciprocity as one route among others.
+- `axelrod-2006` / `evolution-of-cooperation` / "The Robustness of Reciprocity" × `eoc-models`: draft **partial**, Muse **mentions** — Robustness testing asks under what conditions reciprocity holds.
+- `axelrod-2006` / `game-theory` / "The Problem of Cooperation" × `gt-not-fair`: draft **partial**, Muse **mentions** — A cooperation problem implies a stable outcome can leave everyone worse off.
+- `axelrod-2006` / `game-theory` / "The Success of TIT FOR TAT in Computer Tournaments" × `gt-ingredients`: draft **none**, Muse **mentions** — A computer tournament implies players, strategies, and payoffs.
+- `axelrod-2006` / `game-theory` / "The Success of TIT FOR TAT in Computer Tournaments" × `gt-not-fair`: draft **mentions**, Muse **none** — not listed (none)
+- `axelrod-2006` / `game-theory` / "The Live-and-Let-Live System in Trench Warfare in World War I" × `gt-nash`: draft **none**, Muse **mentions** — A live-and-let-live system suggests a stable outcome no side gains by switching alone.
+- `axelrod-2006` / `game-theory` / "The Robustness of Reciprocity" × `gt-nash`: draft **none**, Muse **mentions** — Robustness of reciprocity suggests stability resistant to solo deviation.
+- `doidge-2007` / `neuroplasticity` / "Building herself a better brain : a woman labeled "retarded" discovers how to heal herself" × `np-what-changes`: draft **none**, Muse **mentions** — Title about building herself a better brain touches experience-driven brain change.
+- `doidge-2007` / `neuroplasticity` / "Building herself a better brain : a woman labeled "retarded" discovers how to heal herself" × `np-specific`: draft **partial**, Muse **none** — not listed (none)
+- `doidge-2007` / `neuroplasticity` / "Redesigning the brain : a scientist changes brains to sharpen perception and memory, increase speed of thought, and heal learning problems" × `np-what-changes`: draft **mentions**, Muse **partial** — Title about redesigning and changing brains directly touches what can change.
+- `doidge-2007` / `neuroplasticity` / "Redesigning the brain : a scientist changes brains to sharpen perception and memory, increase speed of thought, and heal learning problems" × `np-evidence`: draft **none**, Muse **mentions** — Title lists claimed improvements, touching the need to ask improved at what.
+- `doidge-2007` / `neuroplasticity` / "Acquiring tastes and loves : what neuroplasticity teaches about sexual attraction and love" × `np-what-changes`: draft **none**, Muse **mentions** — Title invokes neuroplasticity teaching about attraction and love, touching learned changes.
+- `doidge-2007` / `neuroplasticity` / "Acquiring tastes and loves : what neuroplasticity teaches about sexual attraction and love" × `np-both-ways`: draft **none**, Muse **mentions** — Acquiring tastes and loves touches learned preferences being strengthened through experience.
+- `doidge-2007` / `neuroplasticity` / "Midnight resurrections : stroke victims learn to move and speak again" × `np-specific`: draft **none**, Muse **mentions** — Title about stroke victims learning to move and speak again touches retraining specific functions.
+- `doidge-2007` / `neuroplasticity` / "Brain lock unlocked : using plasticity to stop worries, obsessions, compulsions, and bad habits" × `np-what-changes`: draft **none**, Muse **mentions** — Title about using plasticity to stop symptoms touches deliberate brain change.
+- `doidge-2007` / `neuroplasticity` / "Imagination : how thinking makes it so" × `np-what-changes`: draft **none**, Muse **mentions** — Title about thinking making it so touches mental activity producing brain change.
+- `doidge-2007` / `neuroplasticity` / "Imagination : how thinking makes it so" × `np-specific`: draft **partial**, Muse **none** — not listed (none)
+- `doidge-2007` / `neuroplasticity` / "Turning our ghosts into ancestors : psychoanalysis as a neuroplastic therapy" × `np-what-changes`: draft **none**, Muse **mentions** — Title frames psychoanalysis as a neuroplastic therapy, touching therapy-driven change.
+- `doidge-2007` / `neuroplasticity` / "Rejuvenation : the discovery of the neuronal stem cell and lessons for preserving our brains" × `np-what-changes`: draft **partial**, Muse **mentions** — Title about discovery of the neuronal stem cell touches adding new cells as a form of change.
+- `doidge-2007` / `neuroplasticity` / "Plasticity and the idea of progress" × `np-what-changes`: draft **none**, Muse **mentions** — Title about plasticity in general touches the umbrella concept of brain change.
+- `doidge-2007` / `neuroplasticity` / "Plasticity and the idea of progress" × `np-evidence`: draft **none**, Muse **mentions** — Title linking plasticity to the idea of progress touches evaluating claims of improvement.
+- `kahneman-2011` / `cognitive-biases` / "The Characters of the Story" × `cb-shortcuts`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `cognitive-biases` / "The Lazy Controller" × `cb-shortcuts`: draft **mentions**, Muse **partial** — A lazy controller favors effort-saving mental shortcuts.
+- `kahneman-2011` / `cognitive-biases` / "The Associative Machine" × `cb-shortcuts`: draft **none**, Muse **mentions** — The associative machine is a mechanism underlying heuristic judgments.
+- `kahneman-2011` / `cognitive-biases` / "Cognitive Ease" × `cb-shortcuts`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `cognitive-biases` / "Cognitive Ease" × `cb-labels`: draft **none**, Muse **mentions** — Cognitive ease is a vividness-like cue that can stand in for judgment quality.
+- `kahneman-2011` / `cognitive-biases` / "Anchors" × `cb-shortcuts`: draft **partial**, Muse **covers** — Anchoring is a named heuristic shortcut.
+- `kahneman-2011` / `cognitive-biases` / "The Science of Availability" × `cb-shortcuts`: draft **partial**, Muse **covers** — Availability is a named heuristic shortcut for judging probability.
+- `kahneman-2011` / `cognitive-biases` / "Availability, Emotion, and Risk" × `cb-shortcuts`: draft **mentions**, Muse **partial** — Availability under emotion and risk is a heuristic shortcut in action.
+- `kahneman-2011` / `cognitive-biases` / "Availability, Emotion, and Risk" × `cb-labels`: draft **none**, Muse **partial** — Emotion and risk vividness standing in for probability matches this concept.
+- `kahneman-2011` / `cognitive-biases` / "Tom W's Specialty" × `cb-base-rates`: draft **covers**, Muse **none** — not listed (none)
+- `kahneman-2011` / `cognitive-biases` / "Linda: Less is More" × `cb-shortcuts`: draft **none**, Muse **mentions** — Linda is a specific fallacy example produced by a heuristic shortcut.
+- `kahneman-2011` / `cognitive-biases` / "Linda: Less is More" × `cb-base-rates`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `cognitive-biases` / "Causes Trump Statistics" × `cb-base-rates`: draft **covers**, Muse **partial** — Causes trumping statistics implies neglecting base-rate statistics.
+- `kahneman-2011` / `cognitive-biases` / "Taming Intuitive Predictions" × `cb-base-rates`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `cognitive-biases` / "The Illusion of Understanding" × `cb-labels`: draft **none**, Muse **partial** — Examining an illusion of understanding prompts checking what a bias label leaves out.
+- `kahneman-2011` / `cognitive-biases` / "The Illusion of Validity" × `cb-labels`: draft **none**, Muse **mentions** — The illusion of validity label prompts checking confidence cues behind judgment.
+- `kahneman-2011` / `cognitive-biases` / "Expert Intuition: When Can We Trust It?" × `cb-labels`: draft **none**, Muse **mentions** — Questioning when expert intuition can be trusted treats the label as a question.
+- `kahneman-2011` / `cognitive-biases` / "Prospect Theory" × `cb-framing`: draft **none**, Muse **partial** — Prospect theory centers on gain and loss framing of outcomes.
+- `kahneman-2011` / `cognitive-biases` / "The Fourfold Pattern" × `cb-framing`: draft **none**, Muse **mentions** — The fourfold pattern concerns reactions across framed gains and losses.
+- `kahneman-2011` / `cognitive-biases` / "Rare Events" × `cb-shortcuts`: draft **mentions**, Muse **none** — not listed (none)
+- `kahneman-2011` / `cognitive-biases` / "Rare Events" × `cb-base-rates`: draft **none**, Muse **partial** — Rare events make the base rate and false alarms central.
+- `kahneman-2011` / `cognitive-biases` / "Risk Policies" × `cb-framing`: draft **mentions**, Muse **none** — not listed (none)
+- `kahneman-2011` / `cognitive-biases` / "Reversals" × `cb-framing`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `cognitive-biases` / "Judgment Under Uncertainty" × `cb-base-rates`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `cognitive-biases` / "Choices, Values, and Frames" × `cb-framing`: draft **partial**, Muse **covers** — The title directly links choices and values to framing.
+- `kahneman-2011` / `loss-aversion` / "Bernoulli's Errors" × `la-reference`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `loss-aversion` / "Bernoulli's Errors" × `la-not-same`: draft **none**, Muse **mentions** — Bernoulli's errors title points to the final-wealth risk-aversion model contrasted with loss aversion.
+- `kahneman-2011` / `loss-aversion` / "Prospect Theory" × `la-loom`: draft **covers**, Muse **partial** — Prospect theory is the framework in which losses loom larger than equal gains.
+- `kahneman-2011` / `loss-aversion` / "Prospect Theory" × `la-not-same`: draft **none**, Muse **mentions** — Prospect theory distinguishes reference-dependent loss aversion from risk aversion over final wealth.
+- `kahneman-2011` / `loss-aversion` / "The Endowment Effect" × `la-not-same`: draft **partial**, Muse **mentions** — The endowment effect touches status-quo-related choices that are distinct from pure loss aversion.
+- `kahneman-2011` / `loss-aversion` / "Bad Events" × `la-loom`: draft **covers**, Muse **partial** — Bad events directly matches losses looming larger than comparable gains.
+- `kahneman-2011` / `loss-aversion` / "The Fourfold Pattern" × `la-not-same`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `loss-aversion` / "Keeping Score" × `la-reference`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `loss-aversion` / "Frames and Reality" × `la-reference`: draft **none**, Muse **partial** — Frames imply outcomes are judged from a reference perspective rather than as final totals.
+- `kahneman-2011` / `loss-aversion` / "Choices, Values, and Frames" × `la-reference`: draft **none**, Muse **mentions** — Frames in the title touch reference-dependent valuation of choices and values.
+- `kahneman-2011` / `loss-aversion` / "Choices, Values, and Frames" × `la-loom`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `behavioral-economics` / "Attention and Effort" × `be-bounded`: draft **none**, Muse **covers** — Title directly names attention and effort limits central to satisficing under limited attention.
+- `kahneman-2011` / `behavioral-economics` / "The Lazy Controller" × `be-bounded`: draft **none**, Muse **partial** — A lazy controller implies limited effort and reliance on shortcuts.
+- `kahneman-2011` / `behavioral-economics` / "A Machine for Jumping to Conclusions" × `be-bounded`: draft **none**, Muse **mentions** — Jumping to conclusions suggests heuristic shortcuts rather than full deliberation.
+- `kahneman-2011` / `behavioral-economics` / "Answering an Easier Question" × `be-bounded`: draft **none**, Muse **partial** — Answering an easier question is a shortcut substitution under cognitive limits.
+- `kahneman-2011` / `behavioral-economics` / "The Law of Small Numbers" × `be-evidence`: draft **none**, Muse **partial** — Small numbers warns against treating sample averages as reliable effects.
+- `kahneman-2011` / `behavioral-economics` / "Regression to the Mean" × `be-evidence`: draft **none**, Muse **partial** — Regression to the mean signals average effects can mislead without statistical checks.
+- `kahneman-2011` / `behavioral-economics` / "Taming Intuitive Predictions" × `be-evidence`: draft **none**, Muse **mentions** — Taming predictions touches checking intuitive judgments against evidence.
+- `kahneman-2011` / `behavioral-economics` / "Intuitions vs. Formulas" × `be-evidence`: draft **none**, Muse **partial** — Formulas versus intuitions directly concerns evaluating evidence for judgments.
+- `kahneman-2011` / `behavioral-economics` / "Expert Intuition: When Can We Trust It?" × `be-evidence`: draft **none**, Muse **partial** — Title asks when expert intuitive evidence can be trusted.
+- `kahneman-2011` / `behavioral-economics` / "The Outside View" × `be-evidence`: draft **none**, Muse **partial** — Outside view emphasizes base rates and average outcomes over single cases.
+- `kahneman-2011` / `behavioral-economics` / "The Engine of Capitalism" × `be-bounded`: draft **mentions**, Muse **none** — not listed (none)
+- `kahneman-2011` / `behavioral-economics` / "Bernoulli's Errors" × `be-bounded`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `behavioral-economics` / "Bernoulli's Errors" × `be-incentives`: draft **none**, Muse **mentions** — Bernoulli's errors imply payoffs are not processed in a purely rational way.
+- `kahneman-2011` / `behavioral-economics` / "Prospect Theory" × `be-bounded`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `behavioral-economics` / "Prospect Theory" × `be-incentives`: draft **none**, Muse **partial** — Prospect theory signals outcomes and values shaped by framing and reference points.
+- `kahneman-2011` / `behavioral-economics` / "The Endowment Effect" × `be-incentives`: draft **none**, Muse **mentions** — Endowment implies a reference-point effect on valuation and choice.
+- `kahneman-2011` / `behavioral-economics` / "Frames and Reality" × `be-defaults`: draft **partial**, Muse **none** — not listed (none)
+- `kahneman-2011` / `behavioral-economics` / "Frames and Reality" × `be-incentives`: draft **none**, Muse **partial** — Frames directly match framing effects on how payoffs are noticed and acted on.
+- `kahneman-2011` / `behavioral-economics` / "Conclusions" × `be-bounded`: draft **mentions**, Muse **none** — not listed (none)
+- `kahneman-2011` / `behavioral-economics` / "Conclusions" × `be-defaults`: draft **mentions**, Muse **none** — not listed (none)
+- `kahneman-2011` / `behavioral-economics` / "Choices, Values, and Frames" × `be-incentives`: draft **none**, Muse **covers** — Title combines choices, values, and frames, the core elements of the concept.
+- `duhigg-2012` / `science-of-habits` / "Prologue: The Habit Cure" × `hb-what`: draft **mentions**, Muse **none** — not listed (none)
+- `duhigg-2012` / `science-of-habits` / "The Habit Loop: How Habits Work" × `hb-context`: draft **none**, Muse **mentions** — Loop terminology implies cue dependence, touching context-tied habits without naming context change.
+- `duhigg-2012` / `science-of-habits` / "The Craving Brain: How to Create New Habits" × `hb-what`: draft **none**, Muse **partial** — 'Craving Brain' addresses the craving/reward component of what makes a habit.
+- `duhigg-2012` / `science-of-habits` / "The Craving Brain: How to Create New Habits" × `hb-context`: draft **none**, Muse **mentions** — Creating new habits touches building new cue links, though context change is not named.
+- `duhigg-2012` / `science-of-habits` / "The Golden Rule of Habit Change: Why Transformation Occurs" × `hb-form`: draft **none**, Muse **partial** — Habit change substantially involves forming a replacement habit.
+- `duhigg-2012` / `science-of-habits` / "The Golden Rule of Habit Change: Why Transformation Occurs" × `hb-context`: draft **partial**, Muse **mentions** — Habit change touches altering cues or context, without explicitly specifying context change.
+- `duhigg-2012` / `science-of-habits` / "Starbucks and the Habit of Success: When Willpower Becomes Automatic" × `hb-what`: draft **none**, Muse **mentions** — Becoming automatic touches habitual action, without defining the cue-action link.
+- `duhigg-2012` / `science-of-habits` / "The Power of a Crisis: How Leaders Create Habits Through Accident and Design" × `hb-form`: draft **none**, Muse **partial** — 'How Leaders Create Habits' substantially addresses habit creation, via crisis rather than repetition.
+- `duhigg-2012` / `science-of-habits` / "The Power of a Crisis: How Leaders Create Habits Through Accident and Design" × `hb-context`: draft **mentions**, Muse **partial** — A crisis implies major context change that can disrupt old habits and enable new ones.
+- `duhigg-2012` / `science-of-habits` / "How Target Knows What You Want Before You Do: When Companies Predict (and Manipulate) Habits" × `hb-what`: draft **none**, Muse **partial** — Predicting habits from behavior touches recurring cue-triggered action patterns.
+- `duhigg-2012` / `science-of-habits` / "How Target Knows What You Want Before You Do: When Companies Predict (and Manipulate) Habits" × `hb-context`: draft **mentions**, Muse **none** — not listed (none)
+- `duhigg-2012` / `science-of-habits` / "The Neurology of Free Will: Are We Responsible for Our Habits?" × `hb-what`: draft **partial**, Muse **mentions** — Neurology of habits touches the brain basis of habits without defining the cue-action link.
+- `diamond-2005` / `why-civilizations-collapse` / "Chapter 1: Under Montana's Big Sky" × `cc-today`: draft **partial**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Stan Falkow's story - Montana and me � Why begin with Montana? � Montana's economic history . Mining � Forests " Soil * Water * Native and non-native species * Differing visions * Attitudes towards regulation " Rick Laible's story" × `cc-today`: draft **mentions**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Chip Pigman's story " Tim Huls's story * John Cook's story " Montana, model of the world -" × `cc-today`: draft **mentions**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Chapter 2: Twilight at Easter" × `cc-causes`: draft **mentions**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "The quarry's mysteries m Easter's geography and history People and food * Chiefs, clans, and commoners " Platforms and statues * Carving, transporting, erecting * The vanished forest � Consequences for society * Europeans and explanations � Why was Easter fragile? " Easter as metaphor * Chapter 3: The Last People Alive: Pitcairn and Henderson Islands" × `cc-today`: draft **none**, Muse **mentions** — 'Easter as metaphor' touches using the past as a prompt for today.
+- `diamond-2005` / `why-civilizations-collapse` / "Pitcairn before the Bounty " Three dissimilar islands * Trade - The movie's ending * Chapter 4: The Ancient Ones: The Anasazi and Their Neighbors" × `cc-causes`: draft **mentions**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Desert farmers a Tree rings a Agricultural strategies * Chaco's problems and packrats * Regional integration a Chaco's decline and end * Chaco's message Chapter 5: The Maya Collapses" × `cc-causes`: draft **partial**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Experiments in the Atlantic " The Viking explosion a Autocatalysis a Viking agriculture - Iron a Viking chiefs a Viking religion X Orkneys, Shetlands, Faeroes � Iceland's environment * Iceland's history * Iceland in context " Vinland s Chapter 7: Norse Greenland's Flowering" × `cc-compare`: draft **mentions**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Europe's outpost a Greenland's climate today a Climate in the past � Native plants and animals a Norse settlement " Farming a Hunting and fishing � An integrated economy " Society a Trade with Europe a Self-image " Chapter 8: Norse Greenland's End" × `cc-causes`: draft **mentions**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Bottom up, top down * New Guinea highlands * Tilknnia Chapter 12: China, Lurching Giant" × `cc-today`: draft **mentions**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "China's significance � Background * Air, water, soil a Habitat, species, megaprojects � Consequences a Connections � The future " Chapter 13: "Mining"Australia" × `cc-today`: draft **partial**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Australia's significance a Soils * Water a Distance * Early history � Imported values a Trade and immigration � Land degradation " Other environmental problems " Signs of hope and change "" × `cc-today`: draft **partial**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Road map for success , Failure to anticipate � Failure to perceive � Rational bad behavior * Disastrous values * Other irrational failures * Unsuccessful solutions * Signs of hope � Chapter 15: Big Businesses and the Environment: Different Conditions, Different Outcomes" × `cc-causes`: draft **partial**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Road map for success , Failure to anticipate � Failure to perceive � Rational bad behavior * Disastrous values * Other irrational failures * Unsuccessful solutions * Signs of hope � Chapter 15: Big Businesses and the Environment: Different Conditions, Different Outcomes" × `cc-today`: draft **mentions**, Muse **none** — not listed (none)
+- `diamond-2005` / `why-civilizations-collapse` / "Resource extraction * Two oil fields � Oil company motives " Hardrock mining operations " Mining company motives � Differences among mining companies " The logging industry " Forest Stewardship Council , The seafood industry � Businesses and the public a Chapter 16: The World as a Polder: What Does It All Mean to Us Today?" × `cc-today`: draft **partial**, Muse **covers** — 'What Does It All Mean to Us Today?' is mainly about applying past collapses to the present.
+- `diamond-2005` / `why-civilizations-collapse` / "Introduction * The most serious problems " If we don't solve them... a Life in Los Angeles " One-liner objections " The past and the present * Reasons for hope " Acknowledgments" × `cc-today`: draft **covers**, Muse **none** — not listed (none)
+

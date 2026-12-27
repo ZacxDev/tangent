@@ -51,7 +51,7 @@ func TestMCPListenCollisionIsByPortNotString(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			cfg := config{Listen: c.listen, LLMListen: c.llm, MCPListen: c.mcpAddr, MCPToken: mcpTestToken, StudyIndex: path}
-			s, err := mcpServerFor(cfg, nil)
+			s, err := mcpServerFor(cfg, nil, tutorGuards{}, nil, nil, nil)
 			if c.wantErr && (err == nil || s != nil) {
 				t.Fatalf("LISTEN=%q LLM_LISTEN=%q MCP_LISTEN=%q: want a collision error, got server %v", c.listen, c.llm, c.mcpAddr, s)
 			}

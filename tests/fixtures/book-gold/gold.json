@@ -1,0 +1,2269 @@
+{
+ "schema": 1,
+ "about": "Gold set for book -> topic mapping (claudedocs/book-mapping-design.md section 4 'Gold set'). 10 real books; their catalogue responses are recorded in server/testdata/books (manifest.json) and replayed offline by server/books_gold_test.go, which also checks that the pipeline still derives exactly these chapters and LCSH headings. Labels: an agent's draft (2026-12-26), from the chapter titles and the lesson text; expected_topics lists the 1-3 topics the book is substantially about, the first being the primary one; cells list only covers/partial/mentions (absent = none) and judge the chapter string as stored, from its words only (a title that does not name or directly evoke a concept's idea is none for it, whatever the book is known to contain). Cross-checked by tools/crosscheck-books.mjs (Muse Ember, DISAGREEMENTS.md); every one of its 119 cell disagreements was re-labelled on 2026-12-26 and the decision is recorded per book in relabel_2026_12_26 (took_muse | kept_draft with a reason | redrafted to a third label with a reason). Operator review 2026-12-26: the 10 two-grade cell disagreements of DISAGREEMENTS-cells.md were settled by the operator's title rule (keep the gold label unless the chapter title names or clearly evokes the concept), applied per cell by an agent and recorded in book.operator_review_2026_12_26 (8 kept, 2 took Muse's label); Cialdini -> the-art-of-persuasion stays expected (book.topic_decisions). The other cell disagreements are one grade apart and count as agreement under the three-band scoring (operator_decisions_2026_12_26.bands); they are not individually reviewed.",
+ "books": [
+  {
+   "id": "axelrod-2006",
+   "add": {
+    "isbn": "9780465005642"
+   },
+   "title": "The Evolution of Cooperation",
+   "authors": [
+    "Robert M. Axelrod"
+   ],
+   "year": 2006,
+   "kind": "positive",
+   "metaphorical_titles": false,
+   "expected_topics": [
+    "evolution-of-cooperation",
+    "game-theory"
+   ],
+   "chapters": [
+    "The Problem of Cooperation",
+    "The Success of TIT FOR TAT in Computer Tournaments",
+    "The Chronology of Cooperation",
+    "The Live-and-Let-Live System in Trench Warfare in World War I",
+    "The Evolution of Cooperation in Biological Systems (with William D. Hamilton)",
+    "How to Choose Effectively",
+    "How to Promote Cooperation",
+    "The Social Structure of Cooperation",
+    "The Robustness of Reciprocity"
+   ],
+   "lcsh": [
+    "Cooperativeness",
+    "Social groups",
+    "Social psychology",
+    "Prisoner's dilemma game",
+    "Games of strategy (Mathematics)",
+    "Conflict management",
+    "Egoism",
+    "Consensus (Social sciences)",
+    "Social interaction"
+   ],
+   "cells": {
+    "evolution-of-cooperation": [
+     {
+      "section": "The Problem of Cooperation",
+      "concept": "eoc-puzzle",
+      "verdict": "covers"
+     },
+     {
+      "section": "The Success of TIT FOR TAT in Computer Tournaments",
+      "concept": "eoc-models",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Success of TIT FOR TAT in Computer Tournaments",
+      "concept": "eoc-reciprocity",
+      "verdict": "covers"
+     },
+     {
+      "section": "The Live-and-Let-Live System in Trench Warfare in World War I",
+      "concept": "eoc-reciprocity",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Evolution of Cooperation in Biological Systems (with William D. Hamilton)",
+      "concept": "eoc-puzzle",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Evolution of Cooperation in Biological Systems (with William D. Hamilton)",
+      "concept": "eoc-routes",
+      "verdict": "partial"
+     },
+     {
+      "section": "How to Promote Cooperation",
+      "concept": "eoc-routes",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Social Structure of Cooperation",
+      "concept": "eoc-routes",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Robustness of Reciprocity",
+      "concept": "eoc-models",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Robustness of Reciprocity",
+      "concept": "eoc-reciprocity",
+      "verdict": "covers"
+     }
+    ],
+    "game-theory": [
+     {
+      "section": "The Problem of Cooperation",
+      "concept": "gt-ingredients",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Problem of Cooperation",
+      "concept": "gt-not-fair",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Success of TIT FOR TAT in Computer Tournaments",
+      "concept": "gt-ingredients",
+      "verdict": "mentions"
+     },
+     {
+      "section": "How to Choose Effectively",
+      "concept": "gt-best-response",
+      "verdict": "partial"
+     },
+     {
+      "section": "How to Promote Cooperation",
+      "concept": "gt-not-fair",
+      "verdict": "partial"
+     }
+    ]
+   },
+   "relabel_2026_12_26": [
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Problem of Cooperation",
+     "concept": "eoc-reciprocity",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Success of TIT FOR TAT in Computer Tournaments",
+     "concept": "eoc-puzzle",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title names a winning strategy (reciprocity), not why costly helping needs explaining"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Success of TIT FOR TAT in Computer Tournaments",
+     "concept": "eoc-routes",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title is about one route (direct reciprocity); eoc-routes is about there being several routes and telling them apart"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Chronology of Cooperation",
+     "concept": "eoc-reciprocity",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Chronology of Cooperation",
+     "concept": "eoc-models",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Live-and-Let-Live System in Trench Warfare in World War I",
+     "concept": "eoc-routes",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title is about one route (direct reciprocity); eoc-routes is about there being several routes and telling them apart"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Evolution of Cooperation in Biological Systems (with William D. Hamilton)",
+     "concept": "eoc-puzzle",
+     "draft": "mentions",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "How to Choose Effectively",
+     "concept": "eoc-models",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "advice on choosing a strategy; nothing about what cooperation models can and cannot claim"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "How to Promote Cooperation",
+     "concept": "eoc-reciprocity",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "How to Promote Cooperation",
+     "concept": "eoc-routes",
+     "draft": "partial",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "How to Promote Cooperation",
+     "concept": "eoc-models",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "practical advice on fostering cooperation, not about models isolating one mechanism"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Social Structure of Cooperation",
+     "concept": "eoc-reciprocity",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title names social structure, not meeting again, memory or mistakes"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Robustness of Reciprocity",
+     "concept": "eoc-reciprocity",
+     "draft": "partial",
+     "muse": "covers",
+     "final": "covers",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Robustness of Reciprocity",
+     "concept": "eoc-routes",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title is about one route (direct reciprocity); eoc-routes is about there being several routes and telling them apart"
+    },
+    {
+     "topic": "evolution-of-cooperation",
+     "section": "The Robustness of Reciprocity",
+     "concept": "eoc-models",
+     "draft": "partial",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "game-theory",
+     "section": "The Problem of Cooperation",
+     "concept": "gt-not-fair",
+     "draft": "partial",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "game-theory",
+     "section": "The Success of TIT FOR TAT in Computer Tournaments",
+     "concept": "gt-ingredients",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "game-theory",
+     "section": "The Success of TIT FOR TAT in Computer Tournaments",
+     "concept": "gt-not-fair",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "game-theory",
+     "section": "The Live-and-Let-Live System in Trench Warfare in World War I",
+     "concept": "gt-nash",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "'live-and-let-live' names a truce, not the no-solo-switch test; reading it as an equilibrium is an inference"
+    },
+    {
+     "topic": "game-theory",
+     "section": "The Robustness of Reciprocity",
+     "concept": "gt-nash",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "'robustness' does not name equilibrium or solo deviation; whether collective stability counts as Nash material is a judge question (design §9.1)"
+    }
+   ],
+   "operator_review_2026_12_26": [
+    {
+     "topic": "game-theory",
+     "section": "The Success of TIT FOR TAT in Computer Tournaments",
+     "concept": "gt-best-response",
+     "gold": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_gold",
+     "rule": "title",
+     "reason": "the title names a strategy's tournament success; it does not name or evoke the best-response idea (what pays given the other's move)"
+    },
+    {
+     "topic": "game-theory",
+     "section": "The Live-and-Let-Live System in Trench Warfare in World War I",
+     "concept": "gt-nash",
+     "gold": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_gold",
+     "rule": "title",
+     "reason": "'live-and-let-live' names a truce, not the no-solo-switch test; reading it as an equilibrium is an inference"
+    }
+   ]
+  },
+  {
+   "id": "doidge-2007",
+   "add": {
+    "isbn": "9780670038305"
+   },
+   "title": "The Brain That Changes Itself",
+   "authors": [
+    "Norman Doidge"
+   ],
+   "year": 2007,
+   "kind": "positive",
+   "metaphorical_titles": true,
+   "expected_topics": [
+    "neuroplasticity"
+   ],
+   "chapters": [
+    "A woman perpetually falling : rescued by the man who discovered the plasticity of our senses",
+    "Building herself a better brain : a woman labeled \"retarded\" discovers how to heal herself",
+    "Redesigning the brain : a scientist changes brains to sharpen perception and memory, increase speed of thought, and heal learning problems",
+    "Acquiring tastes and loves : what neuroplasticity teaches about sexual attraction and love",
+    "Midnight resurrections : stroke victims learn to move and speak again",
+    "Brain lock unlocked : using plasticity to stop worries, obsessions, compulsions, and bad habits",
+    "Pain : the dark side of plasticity",
+    "Imagination : how thinking makes it so",
+    "Turning our ghosts into ancestors : psychoanalysis as a neuroplastic therapy",
+    "Rejuvenation : the discovery of the neuronal stem cell and lessons for preserving our brains",
+    "More than the sum of her parts : a woman shows us how radically plastic the brain can be",
+    "The culturally modified brain",
+    "Plasticity and the idea of progress"
+   ],
+   "lcsh": [
+    "Neuroplasticity",
+    "Brain damage -- Patients -- Rehabilitation"
+   ],
+   "cells": {
+    "neuroplasticity": [
+     {
+      "section": "A woman perpetually falling : rescued by the man who discovered the plasticity of our senses",
+      "concept": "np-what-changes",
+      "verdict": "partial"
+     },
+     {
+      "section": "Building herself a better brain : a woman labeled \"retarded\" discovers how to heal herself",
+      "concept": "np-what-changes",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Redesigning the brain : a scientist changes brains to sharpen perception and memory, increase speed of thought, and heal learning problems",
+      "concept": "np-specific",
+      "verdict": "partial"
+     },
+     {
+      "section": "Redesigning the brain : a scientist changes brains to sharpen perception and memory, increase speed of thought, and heal learning problems",
+      "concept": "np-what-changes",
+      "verdict": "partial"
+     },
+     {
+      "section": "Acquiring tastes and loves : what neuroplasticity teaches about sexual attraction and love",
+      "concept": "np-what-changes",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Midnight resurrections : stroke victims learn to move and speak again",
+      "concept": "np-specific",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Midnight resurrections : stroke victims learn to move and speak again",
+      "concept": "np-what-changes",
+      "verdict": "partial"
+     },
+     {
+      "section": "Brain lock unlocked : using plasticity to stop worries, obsessions, compulsions, and bad habits",
+      "concept": "np-both-ways",
+      "verdict": "partial"
+     },
+     {
+      "section": "Brain lock unlocked : using plasticity to stop worries, obsessions, compulsions, and bad habits",
+      "concept": "np-what-changes",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Pain : the dark side of plasticity",
+      "concept": "np-both-ways",
+      "verdict": "covers"
+     },
+     {
+      "section": "Imagination : how thinking makes it so",
+      "concept": "np-what-changes",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Turning our ghosts into ancestors : psychoanalysis as a neuroplastic therapy",
+      "concept": "np-what-changes",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Rejuvenation : the discovery of the neuronal stem cell and lessons for preserving our brains",
+      "concept": "np-what-changes",
+      "verdict": "partial"
+     },
+     {
+      "section": "More than the sum of her parts : a woman shows us how radically plastic the brain can be",
+      "concept": "np-what-changes",
+      "verdict": "partial"
+     },
+     {
+      "section": "The culturally modified brain",
+      "concept": "np-what-changes",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Plasticity and the idea of progress",
+      "concept": "np-what-changes",
+      "verdict": "mentions"
+     }
+    ]
+   },
+   "relabel_2026_12_26": [
+    {
+     "topic": "neuroplasticity",
+     "section": "Building herself a better brain : a woman labeled \"retarded\" discovers how to heal herself",
+     "concept": "np-what-changes",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Building herself a better brain : a woman labeled \"retarded\" discovers how to heal herself",
+     "concept": "np-specific",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Redesigning the brain : a scientist changes brains to sharpen perception and memory, increase speed of thought, and heal learning problems",
+     "concept": "np-what-changes",
+     "draft": "mentions",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Redesigning the brain : a scientist changes brains to sharpen perception and memory, increase speed of thought, and heal learning problems",
+     "concept": "np-evidence",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title states the claimed improvements; it does not question them, which is what np-evidence is about"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Acquiring tastes and loves : what neuroplasticity teaches about sexual attraction and love",
+     "concept": "np-what-changes",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Acquiring tastes and loves : what neuroplasticity teaches about sexual attraction and love",
+     "concept": "np-both-ways",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "nothing in the title about change strengthening unhelpful routines or fading"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Midnight resurrections : stroke victims learn to move and speak again",
+     "concept": "np-specific",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Brain lock unlocked : using plasticity to stop worries, obsessions, compulsions, and bad habits",
+     "concept": "np-what-changes",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Imagination : how thinking makes it so",
+     "concept": "np-what-changes",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Imagination : how thinking makes it so",
+     "concept": "np-specific",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Turning our ghosts into ancestors : psychoanalysis as a neuroplastic therapy",
+     "concept": "np-what-changes",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Rejuvenation : the discovery of the neuronal stem cell and lessons for preserving our brains",
+     "concept": "np-what-changes",
+     "draft": "partial",
+     "muse": "mentions",
+     "final": "partial",
+     "decision": "kept_draft",
+     "reason": "neurogenesis in adults is one of the changes the concept describes (change that continues in adulthood) and is the chapter's subject"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Plasticity and the idea of progress",
+     "concept": "np-what-changes",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "neuroplasticity",
+     "section": "Plasticity and the idea of progress",
+     "concept": "np-evidence",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "'the idea of progress' is about progress as an idea, not about checking evidence for improvement claims"
+    }
+   ],
+   "operator_review_2026_12_26": [
+    {
+     "topic": "neuroplasticity",
+     "section": "Midnight resurrections : stroke victims learn to move and speak again",
+     "concept": "np-what-changes",
+     "gold": "none",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse",
+     "rule": "title",
+     "reason": "stroke victims re-learning to move and speak clearly evokes the concept: the adult nervous system changing with experience"
+    }
+   ]
+  },
+  {
+   "id": "kahneman-2011",
+   "add": {
+    "ol": "OL15992072W"
+   },
+   "title": "Thinking, Fast and Slow",
+   "authors": [
+    "Daniel Kahneman"
+   ],
+   "year": 2011,
+   "kind": "positive",
+   "metaphorical_titles": false,
+   "expected_topics": [
+    "cognitive-biases",
+    "loss-aversion",
+    "behavioral-economics"
+   ],
+   "chapters": [
+    "Introduction",
+    "The Characters of the Story",
+    "Attention and Effort",
+    "The Lazy Controller",
+    "The Associative Machine",
+    "Cognitive Ease",
+    "Norms, Surprises, and Causes",
+    "A Machine for Jumping to Conclusions",
+    "How Judgments Happen",
+    "Answering an Easier Question",
+    "The Law of Small Numbers",
+    "Anchors",
+    "The Science of Availability",
+    "Availability, Emotion, and Risk",
+    "Tom W's Specialty",
+    "Linda: Less is More",
+    "Causes Trump Statistics",
+    "Regression to the Mean",
+    "Taming Intuitive Predictions",
+    "The Illusion of Understanding",
+    "The Illusion of Validity",
+    "Intuitions vs. Formulas",
+    "Expert Intuition: When Can We Trust It?",
+    "The Outside View",
+    "The Engine of Capitalism",
+    "Bernoulli's Errors",
+    "Prospect Theory",
+    "The Endowment Effect",
+    "Bad Events",
+    "The Fourfold Pattern",
+    "Rare Events",
+    "Risk Policies",
+    "Keeping Score",
+    "Reversals",
+    "Frames and Reality",
+    "Two Selves",
+    "Life as a Story",
+    "Experienced Well-Being",
+    "Thinking About Life",
+    "Conclusions",
+    "Judgment Under Uncertainty",
+    "Choices, Values, and Frames"
+   ],
+   "lcsh": [
+    "Thought and thinking",
+    "Decision making",
+    "Intuition",
+    "Reasoning"
+   ],
+   "cells": {
+    "cognitive-biases": [
+     {
+      "section": "The Lazy Controller",
+      "concept": "cb-shortcuts",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Cognitive Ease",
+      "concept": "cb-shortcuts",
+      "verdict": "mentions"
+     },
+     {
+      "section": "A Machine for Jumping to Conclusions",
+      "concept": "cb-shortcuts",
+      "verdict": "partial"
+     },
+     {
+      "section": "How Judgments Happen",
+      "concept": "cb-shortcuts",
+      "verdict": "partial"
+     },
+     {
+      "section": "Answering an Easier Question",
+      "concept": "cb-shortcuts",
+      "verdict": "covers"
+     },
+     {
+      "section": "The Law of Small Numbers",
+      "concept": "cb-base-rates",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Anchors",
+      "concept": "cb-shortcuts",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Science of Availability",
+      "concept": "cb-shortcuts",
+      "verdict": "partial"
+     },
+     {
+      "section": "Availability, Emotion, and Risk",
+      "concept": "cb-labels",
+      "verdict": "partial"
+     },
+     {
+      "section": "Availability, Emotion, and Risk",
+      "concept": "cb-shortcuts",
+      "verdict": "partial"
+     },
+     {
+      "section": "Causes Trump Statistics",
+      "concept": "cb-base-rates",
+      "verdict": "partial"
+     },
+     {
+      "section": "Expert Intuition: When Can We Trust It?",
+      "concept": "cb-labels",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Expert Intuition: When Can We Trust It?",
+      "concept": "cb-shortcuts",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Outside View",
+      "concept": "cb-base-rates",
+      "verdict": "partial"
+     },
+     {
+      "section": "Prospect Theory",
+      "concept": "cb-framing",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Rare Events",
+      "concept": "cb-base-rates",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Frames and Reality",
+      "concept": "cb-framing",
+      "verdict": "covers"
+     },
+     {
+      "section": "Judgment Under Uncertainty",
+      "concept": "cb-shortcuts",
+      "verdict": "partial"
+     },
+     {
+      "section": "Choices, Values, and Frames",
+      "concept": "cb-framing",
+      "verdict": "partial"
+     }
+    ],
+    "loss-aversion": [
+     {
+      "section": "Prospect Theory",
+      "concept": "la-loom",
+      "verdict": "partial"
+     },
+     {
+      "section": "Prospect Theory",
+      "concept": "la-reference",
+      "verdict": "covers"
+     },
+     {
+      "section": "The Endowment Effect",
+      "concept": "la-loom",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Endowment Effect",
+      "concept": "la-not-same",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Bad Events",
+      "concept": "la-loom",
+      "verdict": "partial"
+     },
+     {
+      "section": "Risk Policies",
+      "concept": "la-not-same",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Frames and Reality",
+      "concept": "la-reference",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Choices, Values, and Frames",
+      "concept": "la-reference",
+      "verdict": "mentions"
+     }
+    ],
+    "behavioral-economics": [
+     {
+      "section": "Attention and Effort",
+      "concept": "be-bounded",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Lazy Controller",
+      "concept": "be-bounded",
+      "verdict": "mentions"
+     },
+     {
+      "section": "A Machine for Jumping to Conclusions",
+      "concept": "be-bounded",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Answering an Easier Question",
+      "concept": "be-bounded",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Law of Small Numbers",
+      "concept": "be-evidence",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Regression to the Mean",
+      "concept": "be-evidence",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Prospect Theory",
+      "concept": "be-incentives",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Endowment Effect",
+      "concept": "be-incentives",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Frames and Reality",
+      "concept": "be-incentives",
+      "verdict": "partial"
+     },
+     {
+      "section": "Choices, Values, and Frames",
+      "concept": "be-incentives",
+      "verdict": "partial"
+     }
+    ]
+   },
+   "relabel_2026_12_26": [
+    {
+     "topic": "cognitive-biases",
+     "section": "The Characters of the Story",
+     "concept": "cb-shortcuts",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "The Lazy Controller",
+     "concept": "cb-shortcuts",
+     "draft": "mentions",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "kept_draft",
+     "reason": "a lazy overseer lets System 1's shortcuts through: it touches shortcuts, but the shortcuts are not its subject"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "The Associative Machine",
+     "concept": "cb-shortcuts",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the associative machine is a mechanism; the title names no shortcut or bias"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Cognitive Ease",
+     "concept": "cb-shortcuts",
+     "draft": "partial",
+     "muse": "none",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "ease (fluency) is a cue judgements lean on, so the title touches shortcuts; partial overstated it, none misses it"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Cognitive Ease",
+     "concept": "cb-labels",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "cognitive ease is fluency, not vividness or dread standing in for probability"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Anchors",
+     "concept": "cb-shortcuts",
+     "draft": "partial",
+     "muse": "covers",
+     "final": "partial",
+     "decision": "kept_draft",
+     "reason": "a chapter on one named heuristic is an instance of the concept (what heuristics and biases are), so a substantial part, not mainly about it"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "The Science of Availability",
+     "concept": "cb-shortcuts",
+     "draft": "partial",
+     "muse": "covers",
+     "final": "partial",
+     "decision": "kept_draft",
+     "reason": "a chapter on one named heuristic is an instance of the concept (what heuristics and biases are), so a substantial part, not mainly about it"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Availability, Emotion, and Risk",
+     "concept": "cb-shortcuts",
+     "draft": "mentions",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Availability, Emotion, and Risk",
+     "concept": "cb-labels",
+     "draft": "none",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Tom W's Specialty",
+     "concept": "cb-base-rates",
+     "draft": "covers",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Linda: Less is More",
+     "concept": "cb-shortcuts",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title names none of the concept's ideas; that the chapter discusses it is knowledge of the book, not visible in the title"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Linda: Less is More",
+     "concept": "cb-base-rates",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Causes Trump Statistics",
+     "concept": "cb-base-rates",
+     "draft": "covers",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Taming Intuitive Predictions",
+     "concept": "cb-base-rates",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "The Illusion of Understanding",
+     "concept": "cb-labels",
+     "draft": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "names one illusion; nothing about treating a bias label as a question rather than a verdict"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "The Illusion of Validity",
+     "concept": "cb-labels",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "names one illusion; nothing about treating a bias label as a question rather than a verdict"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Expert Intuition: When Can We Trust It?",
+     "concept": "cb-labels",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Prospect Theory",
+     "concept": "cb-framing",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "prospect theory is the gains/losses account framing effects come from; the chapter is the theory, not framing"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "The Fourfold Pattern",
+     "concept": "cb-framing",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title names none of the concept's ideas; that the chapter discusses it is knowledge of the book, not visible in the title"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Rare Events",
+     "concept": "cb-shortcuts",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Rare Events",
+     "concept": "cb-base-rates",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "'rare events' meets the concept's condition (when something is rare) but the chapter is about weighting rare events, not base rates"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Risk Policies",
+     "concept": "cb-framing",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Reversals",
+     "concept": "cb-framing",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Judgment Under Uncertainty",
+     "concept": "cb-base-rates",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Choices, Values, and Frames",
+     "concept": "cb-framing",
+     "draft": "partial",
+     "muse": "covers",
+     "final": "partial",
+     "decision": "kept_draft",
+     "reason": "'Frames' is one of the three subjects the title names: a substantial part, not mainly about it"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Bernoulli's Errors",
+     "concept": "la-reference",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Bernoulli's Errors",
+     "concept": "la-not-same",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title names none of the concept's ideas; that the chapter discusses it is knowledge of the book, not visible in the title"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Prospect Theory",
+     "concept": "la-loom",
+     "draft": "covers",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Prospect Theory",
+     "concept": "la-not-same",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title names none of the concept's ideas; that the chapter discusses it is knowledge of the book, not visible in the title"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "The Endowment Effect",
+     "concept": "la-not-same",
+     "draft": "partial",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Bad Events",
+     "concept": "la-loom",
+     "draft": "covers",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "The Fourfold Pattern",
+     "concept": "la-not-same",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Keeping Score",
+     "concept": "la-reference",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Frames and Reality",
+     "concept": "la-reference",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "frames touch judging outcomes from a reference point; the chapter is framing (cognitive-biases), not reference dependence"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Choices, Values, and Frames",
+     "concept": "la-reference",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Choices, Values, and Frames",
+     "concept": "la-loom",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Attention and Effort",
+     "concept": "be-bounded",
+     "draft": "none",
+     "muse": "covers",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "names attention and effort, the limits be-bounded rests on, but nothing about choices or economic models"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "The Lazy Controller",
+     "concept": "be-bounded",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "a lazy controller touches effort-saving under limits; partial would make a psychology chapter a substantial part of an economics concept"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "A Machine for Jumping to Conclusions",
+     "concept": "be-bounded",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Answering an Easier Question",
+     "concept": "be-bounded",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "substitution is a judgement heuristic (cognitive-biases' subject); it only touches be-bounded's 'a shortcut isn't automatically a mistake'"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "The Law of Small Numbers",
+     "concept": "be-evidence",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "small samples are one pitfall in reading average effects; the chapter is about sampling, not about behavioural findings"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Regression to the Mean",
+     "concept": "be-evidence",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "regression to the mean is one pitfall in reading effects; the chapter is not about behavioural findings"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Taming Intuitive Predictions",
+     "concept": "be-evidence",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "about correcting one's own forecasts, not about judging behavioural findings as average effects"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Intuitions vs. Formulas",
+     "concept": "be-evidence",
+     "draft": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "about clinical judgement against formulas, not about behavioural findings as average effects"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Expert Intuition: When Can We Trust It?",
+     "concept": "be-evidence",
+     "draft": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "about when expert intuition is trustworthy, not about behavioural findings as average effects"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "The Outside View",
+     "concept": "be-evidence",
+     "draft": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "about reference-class forecasting, not about heterogeneity in behavioural findings"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "The Engine of Capitalism",
+     "concept": "be-bounded",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Bernoulli's Errors",
+     "concept": "be-bounded",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Bernoulli's Errors",
+     "concept": "be-incentives",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "the title names none of the concept's ideas; that the chapter discusses it is knowledge of the book, not visible in the title"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Prospect Theory",
+     "concept": "be-bounded",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Prospect Theory",
+     "concept": "be-incentives",
+     "draft": "none",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "The Endowment Effect",
+     "concept": "be-incentives",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Frames and Reality",
+     "concept": "be-defaults",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Frames and Reality",
+     "concept": "be-incentives",
+     "draft": "none",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Conclusions",
+     "concept": "be-bounded",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Conclusions",
+     "concept": "be-defaults",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Choices, Values, and Frames",
+     "concept": "be-incentives",
+     "draft": "none",
+     "muse": "covers",
+     "final": "partial",
+     "decision": "redrafted",
+     "reason": "the title names choices, values and frames, the framing half of the concept; prices and payoffs are not named, so not mainly about it"
+    }
+   ],
+   "operator_review_2026_12_26": [
+    {
+     "topic": "cognitive-biases",
+     "section": "Availability, Emotion, and Risk",
+     "concept": "cb-shortcuts",
+     "gold": "partial",
+     "muse": "none",
+     "final": "partial",
+     "decision": "kept_gold",
+     "rule": "title",
+     "reason": "'Availability' names the availability heuristic, a mental shortcut: the title evokes the concept, and the gold is the higher label"
+    },
+    {
+     "topic": "cognitive-biases",
+     "section": "Expert Intuition: When Can We Trust It?",
+     "concept": "cb-shortcuts",
+     "gold": "none",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse",
+     "rule": "title",
+     "reason": "asking when intuition can be trusted clearly evokes the concept: shortcuts that usually help and mislead under identifiable conditions"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Bernoulli's Errors",
+     "concept": "la-reference",
+     "gold": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_gold",
+     "rule": "title",
+     "reason": "the title names Bernoulli, not gains and losses from a reference point; that the chapter argues it is knowledge of the book"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Bernoulli's Errors",
+     "concept": "la-not-same",
+     "gold": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_gold",
+     "rule": "title",
+     "reason": "the title names none of the concept's ideas (loss vs risk aversion, status quo bias, regret)"
+    },
+    {
+     "topic": "loss-aversion",
+     "section": "Prospect Theory",
+     "concept": "la-not-same",
+     "gold": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_gold",
+     "rule": "title",
+     "reason": "'Prospect Theory' names la-reference's theory, not the distinction between loss aversion and risk aversion"
+    },
+    {
+     "topic": "behavioral-economics",
+     "section": "Bernoulli's Errors",
+     "concept": "be-incentives",
+     "gold": "none",
+     "muse": "partial",
+     "final": "none",
+     "decision": "kept_gold",
+     "rule": "title",
+     "reason": "the title names none of the concept's ideas (prices and payoffs through framing and reference points)"
+    }
+   ]
+  },
+  {
+   "id": "duhigg-2012",
+   "add": {
+    "ol": "OL16015154W"
+   },
+   "title": "The Power of Habit",
+   "authors": [
+    "Charles Duhigg"
+   ],
+   "year": 2012,
+   "kind": "positive",
+   "metaphorical_titles": true,
+   "expected_topics": [
+    "science-of-habits"
+   ],
+   "chapters": [
+    "Prologue: The Habit Cure",
+    "The Habit Loop: How Habits Work",
+    "The Craving Brain: How to Create New Habits",
+    "The Golden Rule of Habit Change: Why Transformation Occurs",
+    "Keystone Habits, or the Ballad of Paul O'Neill: Which Habits Matter Most",
+    "Starbucks and the Habit of Success: When Willpower Becomes Automatic",
+    "The Power of a Crisis: How Leaders Create Habits Through Accident and Design",
+    "How Target Knows What You Want Before You Do: When Companies Predict (and Manipulate) Habits",
+    "Saddleback Church and the Montgomery Bus Boycott: How Movements Happen",
+    "The Neurology of Free Will: Are We Responsible for Our Habits?",
+    "A Reader's Guide to Using These Ideas",
+    "A Note on Sources"
+   ],
+   "lcsh": [
+    "Habit",
+    "Habit -- Social aspects",
+    "Change (Psychology)"
+   ],
+   "cells": {
+    "science-of-habits": [
+     {
+      "section": "Prologue: The Habit Cure",
+      "concept": "hb-what",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Habit Loop: How Habits Work",
+      "concept": "hb-form",
+      "verdict": "partial"
+     },
+     {
+      "section": "The Habit Loop: How Habits Work",
+      "concept": "hb-what",
+      "verdict": "covers"
+     },
+     {
+      "section": "The Craving Brain: How to Create New Habits",
+      "concept": "hb-context",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Craving Brain: How to Create New Habits",
+      "concept": "hb-form",
+      "verdict": "covers"
+     },
+     {
+      "section": "The Craving Brain: How to Create New Habits",
+      "concept": "hb-what",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Golden Rule of Habit Change: Why Transformation Occurs",
+      "concept": "hb-context",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Golden Rule of Habit Change: Why Transformation Occurs",
+      "concept": "hb-form",
+      "verdict": "partial"
+     },
+     {
+      "section": "Keystone Habits, or the Ballad of Paul O'Neill: Which Habits Matter Most",
+      "concept": "hb-what",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Starbucks and the Habit of Success: When Willpower Becomes Automatic",
+      "concept": "hb-form",
+      "verdict": "partial"
+     },
+     {
+      "section": "Starbucks and the Habit of Success: When Willpower Becomes Automatic",
+      "concept": "hb-what",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Power of a Crisis: How Leaders Create Habits Through Accident and Design",
+      "concept": "hb-context",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Power of a Crisis: How Leaders Create Habits Through Accident and Design",
+      "concept": "hb-form",
+      "verdict": "mentions"
+     },
+     {
+      "section": "How Target Knows What You Want Before You Do: When Companies Predict (and Manipulate) Habits",
+      "concept": "hb-what",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The Neurology of Free Will: Are We Responsible for Our Habits?",
+      "concept": "hb-what",
+      "verdict": "mentions"
+     }
+    ]
+   },
+   "relabel_2026_12_26": [
+    {
+     "topic": "science-of-habits",
+     "section": "Prologue: The Habit Cure",
+     "concept": "hb-what",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "mentions",
+     "decision": "kept_draft",
+     "reason": "the prologue names habits as its subject; a title that names the thing touches what it is"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "The Habit Loop: How Habits Work",
+     "concept": "hb-context",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "none",
+     "decision": "kept_draft",
+     "reason": "'how habits work' names the loop; nothing about what happens when the context changes"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "The Craving Brain: How to Create New Habits",
+     "concept": "hb-what",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "craving is the reward side of a habit, which touches what makes one; the chapter is about forming habits (hb-form covers)"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "The Craving Brain: How to Create New Habits",
+     "concept": "hb-context",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "The Golden Rule of Habit Change: Why Transformation Occurs",
+     "concept": "hb-form",
+     "draft": "none",
+     "muse": "partial",
+     "final": "partial",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "The Golden Rule of Habit Change: Why Transformation Occurs",
+     "concept": "hb-context",
+     "draft": "partial",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "Starbucks and the Habit of Success: When Willpower Becomes Automatic",
+     "concept": "hb-what",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "The Power of a Crisis: How Leaders Create Habits Through Accident and Design",
+     "concept": "hb-form",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "leaders creating habits in organisations touches habit formation, but organisational routines are not repetition after a cue in a stable context"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "The Power of a Crisis: How Leaders Create Habits Through Accident and Design",
+     "concept": "hb-context",
+     "draft": "mentions",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "kept_draft",
+     "reason": "a crisis can be a context change, but the title is about leaders using it, not about habits being tied to their cues"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "How Target Knows What You Want Before You Do: When Companies Predict (and Manipulate) Habits",
+     "concept": "hb-what",
+     "draft": "none",
+     "muse": "partial",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "predicting habits from behaviour touches recurring cue-triggered action; it is not mainly about what a habit is"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "How Target Knows What You Want Before You Do: When Companies Predict (and Manipulate) Habits",
+     "concept": "hb-context",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "science-of-habits",
+     "section": "The Neurology of Free Will: Are We Responsible for Our Habits?",
+     "concept": "hb-what",
+     "draft": "partial",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    }
+   ]
+  },
+  {
+   "id": "kernighan-ritchie-c",
+   "add": {
+    "ol": "OL4617640W"
+   },
+   "title": "The C Programming Language",
+   "authors": [
+    "Brian W. Kernighan",
+    "Dennis M. Ritchie"
+   ],
+   "year": 1978,
+   "kind": "negative",
+   "metaphorical_titles": false,
+   "expected_topics": [],
+   "chapters": [
+    "Introduction",
+    "Getting Started",
+    "Variables and Arithmetic",
+    "The For Statement",
+    "Symbolic Constants",
+    "A Collection of Useful Programs",
+    "Arrays",
+    "Functions",
+    "Arguments - Call by Value",
+    "Character Arrays",
+    "Scope; External Variables",
+    "Summary",
+    "Variable Names",
+    "Data Types and Sizes",
+    "Constants",
+    "Declarations",
+    "Arithmetic Operators",
+    "Relational and Logical Operators",
+    "Type Conversions",
+    "Increment and Decrement Operators",
+    "Bitwise Logical Operators",
+    "Assignment Operators and Expressions",
+    "Conditional Expressions",
+    "Precedence and Order of Evaluation",
+    "Statements and Blocks",
+    "If-Else",
+    "Else-If",
+    "Switch",
+    "Loops - While and For",
+    "Loops - Do-while",
+    "Break",
+    "Continue",
+    "Goto's and Labels",
+    "Basics",
+    "Functions Returning Non-Integers",
+    "More on Function Arguments",
+    "External Variables",
+    "Scope Rules",
+    "Static Variables",
+    "Register Variables",
+    "Block Structure",
+    "Initialization",
+    "Recursion",
+    "The C Preprocessor",
+    "Pointers and Addresses",
+    "Pointers and Function Arguments",
+    "Pointers and Arrays",
+    "Address Arithmetic",
+    "Character Pointers and Functions",
+    "Pointers are not Integers",
+    "Multi-Dimensional Arrays",
+    "Pointer Arrays; Pointers to Pointers",
+    "Initialization of Pointer Arrays",
+    "Pointers vs. Multi-dimensional Arrays",
+    "Command-line Arguments",
+    "Pointers to Functions",
+    "Basics",
+    "Structures and Functions",
+    "Arrays of Structures",
+    "Pointers to Structures",
+    "Self-referential Structures",
+    "Table Lookup",
+    "Fields",
+    "Unions",
+    "Typedef",
+    "Access to the Standard Library",
+    "Standard Input and Output - Getchar and Putchar",
+    "Formatted Output - Printf",
+    "Formatted Input - Scanf",
+    "In-memory Format Conversion",
+    "File Access",
+    "Error Handling - Stderr and Exit",
+    "Line Input and Output",
+    "Some Miscellaneous Functions",
+    "File Descriptors",
+    "Low Level I/O - Read and Write",
+    "Open, Creat, Close, Unlink",
+    "Random Access - Seek and Lseek",
+    "Example - An Implementation of Fopen and Getc",
+    "Example - Listing Directories",
+    "Example - A Storage Allocator",
+    "Introduction",
+    "Lexical conventions",
+    "Syntax notation",
+    "What's in a name?",
+    "Objects and Lvalues",
+    "Conversions",
+    "Expressions",
+    "Declarations",
+    "Statements",
+    "External definitions",
+    "Scope rules",
+    "Compiler control lines",
+    "Implicit declarations",
+    "Types revisited",
+    "Constant expressions",
+    "Portability considerations",
+    "Anachronisms",
+    "Syntax Summary"
+   ],
+   "lcsh": [
+    "C (Computer program language)"
+   ],
+   "cells": {}
+  },
+  {
+   "id": "cialdini-1993",
+   "add": {
+    "ol": "OL3902892W"
+   },
+   "title": "Influence",
+   "authors": [
+    "Robert B. Cialdini"
+   ],
+   "year": 1993,
+   "kind": "positive",
+   "metaphorical_titles": false,
+   "expected_topics": [
+    "psychology-of-influence",
+    "the-art-of-persuasion"
+   ],
+   "chapters": [],
+   "lcsh": [
+    "Influence (Psychology)",
+    "Persuasion (Psychology)",
+    "Compliance"
+   ],
+   "cells": {},
+   "topic_decisions": [
+    {
+     "topic": "the-art-of-persuasion",
+     "draft": "expected",
+     "muse": "not expected",
+     "final": "expected",
+     "decision": "operator_kept",
+     "date": "2026-12-26",
+     "reason": "the operator's call against Muse Ember (DISAGREEMENTS.md)"
+    }
+   ]
+  },
+  {
+   "id": "diamond-2005",
+   "add": {
+    "ol": "OL276557W"
+   },
+   "title": "Collapse",
+   "authors": [
+    "Jared Diamond"
+   ],
+   "year": 2005,
+   "kind": "positive",
+   "metaphorical_titles": true,
+   "expected_topics": [
+    "why-civilizations-collapse"
+   ],
+   "chapters": [
+    "List of Maps",
+    "Prologue: A Tale of Two Farms Two farms * Collapses, past and present � Vanished Edens? � A five-point framework . Businesses and the environment \" The comparative method � Plan of the book �",
+    "Chapter 1: Under Montana's Big Sky",
+    "Stan Falkow's story - Montana and me � Why begin with Montana? � Montana's economic history . Mining � Forests \" Soil * Water * Native and non-native species * Differing visions * Attitudes towards regulation \" Rick Laible's story",
+    "Chip Pigman's story \" Tim Huls's story * John Cook's story \" Montana, model of the world -",
+    "Chapter 2: Twilight at Easter",
+    "The quarry's mysteries m Easter's geography and history People and food * Chiefs, clans, and commoners \" Platforms and statues * Carving, transporting, erecting * The vanished forest � Consequences for society * Europeans and explanations � Why was Easter fragile? \" Easter as metaphor * Chapter 3: The Last People Alive: Pitcairn and Henderson Islands",
+    "Pitcairn before the Bounty \" Three dissimilar islands * Trade - The movie's ending * Chapter 4: The Ancient Ones: The Anasazi and Their Neighbors",
+    "Desert farmers a Tree rings a Agricultural strategies * Chaco's problems and packrats * Regional integration a Chaco's decline and end * Chaco's message Chapter 5: The Maya Collapses",
+    "Mysteries of lost cities \" The Maya environment a Maya agriculture � Maya history \" Copan a Complexities of collapses a Wars and droughts a Collapse in the southern lowlands a The Maya message X Chapter 6: The Viking Prelude and Fugues",
+    "Experiments in the Atlantic \" The Viking explosion a Autocatalysis a Viking agriculture - Iron a Viking chiefs a Viking religion X Orkneys, Shetlands, Faeroes � Iceland's environment * Iceland's history * Iceland in context \" Vinland s Chapter 7: Norse Greenland's Flowering",
+    "Europe's outpost a Greenland's climate today a Climate in the past � Native plants and animals a Norse settlement \" Farming a Hunting and fishing � An integrated economy \" Society a Trade with Europe a Self-image \" Chapter 8: Norse Greenland's End",
+    "Introduction to the end * Deforestation � Soil and turf damage � The Inuit's predecessors � Inuit subsistence a Inuit/Norse relations * The end a Ultimate causes of the end � Chapter 9: Opposite Paths to Success",
+    "Bottom up, top down * New Guinea highlands * Tilknnia Chapter 12: China, Lurching Giant",
+    "China's significance � Background * Air, water, soil a Habitat, species, megaprojects � Consequences a Connections � The future \" Chapter 13: \"Mining\"Australia",
+    "Australia's significance a Soils * Water a Distance * Early history � Imported values a Trade and immigration � Land degradation \" Other environmental problems \" Signs of hope and change \"",
+    "Chapter 14: Why Do Some Societies Make Disastrous Decisions?",
+    "Road map for success , Failure to anticipate � Failure to perceive � Rational bad behavior * Disastrous values * Other irrational failures * Unsuccessful solutions * Signs of hope � Chapter 15: Big Businesses and the Environment: Different Conditions, Different Outcomes",
+    "Resource extraction * Two oil fields � Oil company motives \" Hardrock mining operations \" Mining company motives � Differences among mining companies \" The logging industry \" Forest Stewardship Council , The seafood industry � Businesses and the public a Chapter 16: The World as a Polder: What Does It All Mean to Us Today?",
+    "Introduction * The most serious problems \" If we don't solve them... a Life in Los Angeles \" One-liner objections \" The past and the present * Reasons for hope \" Acknowledgments",
+    "Further Readings",
+    "Illustration Credits"
+   ],
+   "lcsh": [
+    "Social history -- Case studies",
+    "Social change -- Case studies",
+    "Environmental policy -- Case studies"
+   ],
+   "cells": {
+    "why-civilizations-collapse": [
+     {
+      "section": "Prologue: A Tale of Two Farms Two farms * Collapses, past and present � Vanished Edens? � A five-point framework . Businesses and the environment \" The comparative method � Plan of the book �",
+      "concept": "cc-causes",
+      "verdict": "partial"
+     },
+     {
+      "section": "Prologue: A Tale of Two Farms Two farms * Collapses, past and present � Vanished Edens? � A five-point framework . Businesses and the environment \" The comparative method � Plan of the book �",
+      "concept": "cc-compare",
+      "verdict": "partial"
+     },
+     {
+      "section": "Prologue: A Tale of Two Farms Two farms * Collapses, past and present � Vanished Edens? � A five-point framework . Businesses and the environment \" The comparative method � Plan of the book �",
+      "concept": "cc-what",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Chip Pigman's story \" Tim Huls's story * John Cook's story \" Montana, model of the world -",
+      "concept": "cc-today",
+      "verdict": "mentions"
+     },
+     {
+      "section": "The quarry's mysteries m Easter's geography and history People and food * Chiefs, clans, and commoners \" Platforms and statues * Carving, transporting, erecting * The vanished forest � Consequences for society * Europeans and explanations � Why was Easter fragile? \" Easter as metaphor * Chapter 3: The Last People Alive: Pitcairn and Henderson Islands",
+      "concept": "cc-causes",
+      "verdict": "partial"
+     },
+     {
+      "section": "The quarry's mysteries m Easter's geography and history People and food * Chiefs, clans, and commoners \" Platforms and statues * Carving, transporting, erecting * The vanished forest � Consequences for society * Europeans and explanations � Why was Easter fragile? \" Easter as metaphor * Chapter 3: The Last People Alive: Pitcairn and Henderson Islands",
+      "concept": "cc-today",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Pitcairn before the Bounty \" Three dissimilar islands * Trade - The movie's ending * Chapter 4: The Ancient Ones: The Anasazi and Their Neighbors",
+      "concept": "cc-causes",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Desert farmers a Tree rings a Agricultural strategies * Chaco's problems and packrats * Regional integration a Chaco's decline and end * Chaco's message Chapter 5: The Maya Collapses",
+      "concept": "cc-causes",
+      "verdict": "partial"
+     },
+     {
+      "section": "Mysteries of lost cities \" The Maya environment a Maya agriculture � Maya history \" Copan a Complexities of collapses a Wars and droughts a Collapse in the southern lowlands a The Maya message X Chapter 6: The Viking Prelude and Fugues",
+      "concept": "cc-causes",
+      "verdict": "partial"
+     },
+     {
+      "section": "Mysteries of lost cities \" The Maya environment a Maya agriculture � Maya history \" Copan a Complexities of collapses a Wars and droughts a Collapse in the southern lowlands a The Maya message X Chapter 6: The Viking Prelude and Fugues",
+      "concept": "cc-what",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Experiments in the Atlantic \" The Viking explosion a Autocatalysis a Viking agriculture - Iron a Viking chiefs a Viking religion X Orkneys, Shetlands, Faeroes � Iceland's environment * Iceland's history * Iceland in context \" Vinland s Chapter 7: Norse Greenland's Flowering",
+      "concept": "cc-compare",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Europe's outpost a Greenland's climate today a Climate in the past � Native plants and animals a Norse settlement \" Farming a Hunting and fishing � An integrated economy \" Society a Trade with Europe a Self-image \" Chapter 8: Norse Greenland's End",
+      "concept": "cc-causes",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Introduction to the end * Deforestation � Soil and turf damage � The Inuit's predecessors � Inuit subsistence a Inuit/Norse relations * The end a Ultimate causes of the end � Chapter 9: Opposite Paths to Success",
+      "concept": "cc-causes",
+      "verdict": "partial"
+     },
+     {
+      "section": "Introduction to the end * Deforestation � Soil and turf damage � The Inuit's predecessors � Inuit subsistence a Inuit/Norse relations * The end a Ultimate causes of the end � Chapter 9: Opposite Paths to Success",
+      "concept": "cc-compare",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Bottom up, top down * New Guinea highlands * Tilknnia Chapter 12: China, Lurching Giant",
+      "concept": "cc-compare",
+      "verdict": "mentions"
+     },
+     {
+      "section": "China's significance � Background * Air, water, soil a Habitat, species, megaprojects � Consequences a Connections � The future \" Chapter 13: \"Mining\"Australia",
+      "concept": "cc-today",
+      "verdict": "mentions"
+     },
+     {
+      "section": "Chapter 14: Why Do Some Societies Make Disastrous Decisions?",
+      "concept": "cc-causes",
+      "verdict": "partial"
+     },
+     {
+      "section": "Road map for success , Failure to anticipate � Failure to perceive � Rational bad behavior * Disastrous values * Other irrational failures * Unsuccessful solutions * Signs of hope � Chapter 15: Big Businesses and the Environment: Different Conditions, Different Outcomes",
+      "concept": "cc-causes",
+      "verdict": "partial"
+     },
+     {
+      "section": "Resource extraction * Two oil fields � Oil company motives \" Hardrock mining operations \" Mining company motives � Differences among mining companies \" The logging industry \" Forest Stewardship Council , The seafood industry � Businesses and the public a Chapter 16: The World as a Polder: What Does It All Mean to Us Today?",
+      "concept": "cc-today",
+      "verdict": "partial"
+     },
+     {
+      "section": "Introduction * The most serious problems \" If we don't solve them... a Life in Los Angeles \" One-liner objections \" The past and the present * Reasons for hope \" Acknowledgments",
+      "concept": "cc-today",
+      "verdict": "partial"
+     }
+    ]
+   },
+   "relabel_2026_12_26": [
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Chapter 1: Under Montana's Big Sky",
+     "concept": "cc-today",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Stan Falkow's story - Montana and me � Why begin with Montana? � Montana's economic history . Mining � Forests \" Soil * Water * Native and non-native species * Differing visions * Attitudes towards regulation \" Rick Laible's story",
+     "concept": "cc-today",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Chip Pigman's story \" Tim Huls's story * John Cook's story \" Montana, model of the world -",
+     "concept": "cc-today",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "mentions",
+     "decision": "kept_draft",
+     "reason": "'Montana, model of the world' generalises one case to the present world, which touches using cases for today"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Chapter 2: Twilight at Easter",
+     "concept": "cc-causes",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "The quarry's mysteries m Easter's geography and history People and food * Chiefs, clans, and commoners \" Platforms and statues * Carving, transporting, erecting * The vanished forest � Consequences for society * Europeans and explanations � Why was Easter fragile? \" Easter as metaphor * Chapter 3: The Last People Alive: Pitcairn and Henderson Islands",
+     "concept": "cc-today",
+     "draft": "none",
+     "muse": "mentions",
+     "final": "mentions",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Pitcairn before the Bounty \" Three dissimilar islands * Trade - The movie's ending * Chapter 4: The Ancient Ones: The Anasazi and Their Neighbors",
+     "concept": "cc-causes",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "mentions",
+     "decision": "kept_draft",
+     "reason": "the row names trade between three dissimilar islands, one of the interacting causes the concept lists"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Desert farmers a Tree rings a Agricultural strategies * Chaco's problems and packrats * Regional integration a Chaco's decline and end * Chaco's message Chapter 5: The Maya Collapses",
+     "concept": "cc-causes",
+     "draft": "partial",
+     "muse": "none",
+     "final": "partial",
+     "decision": "kept_draft",
+     "reason": "the row names Chaco's problems, regional integration and its decline and end: the causes of one collapse (Muse labelled the like Maya row partial)"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Experiments in the Atlantic \" The Viking explosion a Autocatalysis a Viking agriculture - Iron a Viking chiefs a Viking religion X Orkneys, Shetlands, Faeroes � Iceland's environment * Iceland's history * Iceland in context \" Vinland s Chapter 7: Norse Greenland's Flowering",
+     "concept": "cc-compare",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "mentions",
+     "decision": "kept_draft",
+     "reason": "the row sets Norse colonies side by side ('Iceland in context'), a comparison of cases"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Europe's outpost a Greenland's climate today a Climate in the past � Native plants and animals a Norse settlement \" Farming a Hunting and fishing � An integrated economy \" Society a Trade with Europe a Self-image \" Chapter 8: Norse Greenland's End",
+     "concept": "cc-causes",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "mentions",
+     "decision": "kept_draft",
+     "reason": "the row lists the factors (climate then and now, trade with Europe, self-image) that the end of Norse Greenland turns on"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Bottom up, top down * New Guinea highlands * Tilknnia Chapter 12: China, Lurching Giant",
+     "concept": "cc-today",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "China's significance � Background * Air, water, soil a Habitat, species, megaprojects � Consequences a Connections � The future \" Chapter 13: \"Mining\"Australia",
+     "concept": "cc-today",
+     "draft": "partial",
+     "muse": "none",
+     "final": "mentions",
+     "decision": "redrafted",
+     "reason": "'The future' of a present-day society touches using cases for today; the row is a China case study, not the concept"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Australia's significance a Soils * Water a Distance * Early history � Imported values a Trade and immigration � Land degradation \" Other environmental problems \" Signs of hope and change \"",
+     "concept": "cc-today",
+     "draft": "partial",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Road map for success , Failure to anticipate � Failure to perceive � Rational bad behavior * Disastrous values * Other irrational failures * Unsuccessful solutions * Signs of hope � Chapter 15: Big Businesses and the Environment: Different Conditions, Different Outcomes",
+     "concept": "cc-causes",
+     "draft": "partial",
+     "muse": "none",
+     "final": "partial",
+     "decision": "kept_draft",
+     "reason": "the row lists why societies fail (failure to anticipate, to perceive, rational bad behaviour, disastrous values): causes of collapse"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Road map for success , Failure to anticipate � Failure to perceive � Rational bad behavior * Disastrous values * Other irrational failures * Unsuccessful solutions * Signs of hope � Chapter 15: Big Businesses and the Environment: Different Conditions, Different Outcomes",
+     "concept": "cc-today",
+     "draft": "mentions",
+     "muse": "none",
+     "final": "none",
+     "decision": "took_muse"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Resource extraction * Two oil fields � Oil company motives \" Hardrock mining operations \" Mining company motives � Differences among mining companies \" The logging industry \" Forest Stewardship Council , The seafood industry � Businesses and the public a Chapter 16: The World as a Polder: What Does It All Mean to Us Today?",
+     "concept": "cc-today",
+     "draft": "partial",
+     "muse": "covers",
+     "final": "partial",
+     "decision": "kept_draft",
+     "reason": "the row is chapter 15's contents (businesses) with chapter 16's 'today' title appended: a part of it, not mainly"
+    },
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Introduction * The most serious problems \" If we don't solve them... a Life in Los Angeles \" One-liner objections \" The past and the present * Reasons for hope \" Acknowledgments",
+     "concept": "cc-today",
+     "draft": "covers",
+     "muse": "none",
+     "final": "partial",
+     "decision": "redrafted",
+     "reason": "chapter 16's contents: today's problems and 'The past and the present'; the concept's caution (not a timetable) is not visible"
+    }
+   ],
+   "operator_review_2026_12_26": [
+    {
+     "topic": "why-civilizations-collapse",
+     "section": "Chapter 14: Why Do Some Societies Make Disastrous Decisions?",
+     "concept": "cc-causes",
+     "gold": "partial",
+     "muse": "none",
+     "final": "partial",
+     "decision": "kept_gold",
+     "rule": "title",
+     "reason": "the title asks why societies fail, naming decisions as one cause; it evokes the concept, and the gold is the higher label"
+    }
+   ]
+  },
+  {
+   "id": "sapolsky-2004",
+   "add": {
+    "ol": "OL1816385W"
+   },
+   "title": "Why Zebras Don't Get Ulcers",
+   "authors": [
+    "Robert M. Sapolsky"
+   ],
+   "year": 2004,
+   "kind": "positive",
+   "metaphorical_titles": false,
+   "expected_topics": [
+    "science-of-stress"
+   ],
+   "chapters": [],
+   "lcsh": [
+    "Stress (Physiology)",
+    "Stress (Psychology)",
+    "Stress management"
+   ],
+   "cells": {}
+  },
+  {
+   "id": "gilbert-2006",
+   "add": {
+    "ol": "OL15840192W"
+   },
+   "title": "Stumbling on Happiness",
+   "authors": [
+    "Daniel Gilbert"
+   ],
+   "year": 2006,
+   "kind": "positive",
+   "metaphorical_titles": false,
+   "expected_topics": [
+    "hedonic-treadmill",
+    "cognitive-biases"
+   ],
+   "chapters": [],
+   "lcsh": [
+    "Happiness"
+   ],
+   "cells": {}
+  },
+  {
+   "id": "peterson-birds",
+   "add": {
+    "ol": "OL257480W"
+   },
+   "title": "A Field Guide to the Birds",
+   "authors": [
+    "Roger Tory Peterson"
+   ],
+   "year": 1984,
+   "kind": "negative",
+   "metaphorical_titles": false,
+   "expected_topics": [],
+   "chapters": [],
+   "lcsh": [],
+   "cells": {}
+  }
+ ],
+ "operator_decisions_2026_12_26": {
+  "two_grade_cells": {
+   "rule": "title rule (operator, 2026-12-26): keep the gold label unless the chapter title names or clearly evokes the concept",
+   "cells": 10,
+   "kept_gold": 8,
+   "took_muse": 2,
+   "where": "book.operator_review_2026_12_26"
+  },
+  "cialdini_persuasion": {
+   "decision": "cialdini-1993 -> the-art-of-persuasion stays expected (against Muse Ember)",
+   "where": "book.topic_decisions"
+  },
+  "bands": {
+   "bands": {
+    "none": [
+     "none"
+    ],
+    "touched": [
+     "mentions",
+     "partial"
+    ],
+    "covers": [
+     "covers"
+    ]
+   },
+   "agreement": "a one-grade difference counts as agreement. Scored by server/books_gold_retune_test.go on the four gold grades (none 0, mentions 1, partial 2, covers 3) against the predicted band centre (none 0, touched 1.5, covers 3): agree when at most one grade apart, i.e. predicted none ~ gold none|mentions, touched ~ mentions|partial, covers ~ partial|covers. Exact-band (strict) numbers are reported beside them.",
+   "scorer_bands": "the scorer's verdicts map none -> none, ambiguous (judge band) -> touched, covers -> covers"
+  }
+ }
+}

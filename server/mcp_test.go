@@ -61,7 +61,7 @@ func (b bearerRT) RoundTrip(r *http.Request) (*http.Response, error) {
 // mcpTestServer serves the MCP listener's handler over real HTTP.
 func mcpTestServer(t *testing.T, idx *studyIndex, conv conversations) *httptest.Server {
 	t.Helper()
-	srv := httptest.NewServer(mcpHandler(mcpTestToken, newMCPServer(idx, conv)))
+	srv := httptest.NewServer(mcpHandler(mcpTestToken, newMCPServer(idx, nil, conv, nil, nil)))
 	t.Cleanup(srv.Close)
 	return srv
 }
@@ -172,12 +172,12 @@ func TestMCPServerConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	base := config{Listen: ":8080", LLMListen: ":8090", MCPListen: ":8092", StudyIndex: path}
-	if s, err := mcpServerFor(base, nil); s != nil || err != nil {
+	if s, err := mcpServerFor(base, nil, tutorGuards{}, nil, nil, nil); s != nil || err != nil {
 		t.Fatalf("MCP_TOKEN unset: server %v err %v, want disabled", s, err)
 	}
 	ok := base
 	ok.MCPToken = mcpTestToken
-	s, err := mcpServerFor(ok, nil)
+	s, err := mcpServerFor(ok, nil, tutorGuards{}, nil, nil, nil)
 	if err != nil || s == nil || s.Addr != ":8092" {
 		t.Fatalf("enabled: server %v err %v", s, err)
 	}
@@ -191,7 +191,7 @@ func TestMCPServerConfig(t *testing.T) {
 	} {
 		c := ok
 		mut(&c)
-		if s, err := mcpServerFor(c, nil); err == nil || s != nil {
+		if s, err := mcpServerFor(c, nil, tutorGuards{}, nil, nil, nil); err == nil || s != nil {
 			t.Errorf("%s: want an error, got server %v", name, s)
 		}
 	}
@@ -204,7 +204,7 @@ func TestMCPServerConfig(t *testing.T) {
 	}{{nil, testUser, false}, {h, "", false}, {h, testUser, true}} {
 		cfg := ok
 		cfg.LegacyThreadsUser = c.owner
-		s, err := mcpServerFor(cfg, c.h)
+		s, err := mcpServerFor(cfg, c.h, tutorGuards{}, nil, nil, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -225,6 +225,8 @@ func writeTemp(t *testing.T, dir, content string) string {
 	return p
 }
 
+var mcpWriteTools = map[string]bool{"ask_tutor": true, "build_module": true, "cancel_build": true, "put_claims": true, "recover_build": true}
+
 func toolNames(t *testing.T, cs *mcp.ClientSession) string {
 	t.Helper()
 	res, err := cs.ListTools(context.Background(), nil)
@@ -234,7 +236,9 @@ func toolNames(t *testing.T, cs *mcp.ClientSession) string {
 	var n []string
 	for _, tool := range res.Tools {
 		n = append(n, tool.Name)
-		if tool.Annotations == nil || !tool.Annotations.ReadOnlyHint {
+		// The write tools: ask_tutor, build_module, cancel_build and recover_build (their annotations are pinned in
+		// TestMCPAskTutorListed and TestMCPBuildToolsListed).
+		if !mcpWriteTools[tool.Name] && (tool.Annotations == nil || !tool.Annotations.ReadOnlyHint) {
 			t.Errorf("tool %s is not annotated read-only", tool.Name)
 		}
 		if len(tool.Description) < 60 {

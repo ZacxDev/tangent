@@ -38,7 +38,19 @@ type ChatRequest struct {
 	Question  string       `json:"question"`
 	Highlight string       `json:"highlight"`
 	Context   StudyContext `json:"context"`
+	// Via is who sent the question when it was not the learner typing in the app: viaAgent for
+	// the MCP ask_tutor tool. Never read from a request body (json:"-"), so the browser cannot
+	// claim it; it is stored in the message metadata and shown in the thread.
+	Via string `json:"-"`
+	// Seed is the book seed a studio build starts from (bookcandidates.go, design §5.1). 🔴 Never read
+	// from a request body (json:"-", exactly like Via): only the server sets it, from the caller's own
+	// shelf — the books build route (POST /api/books/{id}/build, /api/books/candidates/{id}/build) and
+	// the MCP build_module tool. A body field named "seed" or "Seed" is ignored by the decoder.
+	Seed *bookSeed `json:"-"`
 }
+
+// viaAgent marks a question one of the operator's own agents asked through MCP (ask_tutor).
+const viaAgent = "agent"
 
 var slugRE = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,63}$`)
 
@@ -159,22 +171,31 @@ func BuildPrompt(r ChatRequest) string {
 		}
 	}
 	b.WriteString("</study_context>\n\n")
+	writeAsk(&b, r)
+	return b.String()
+}
+
+// writeAsk ends every prompt: the highlighted passage (quoted), who asked when it was not the
+// learner, and the question.
+func writeAsk(b *strings.Builder, r ChatRequest) {
 	if hl, cut := clip(r.Highlight, maxHighlight); hl != "" {
 		b.WriteString("The learner highlighted this passage and is asking about it:\n<highlighted_text>\n\"\"\"\n")
 		b.WriteString(quoteBlock(hl))
 		if cut {
-			fmt.Fprintf(&b, "\n[… highlight truncated at %d bytes]", maxHighlight)
+			fmt.Fprintf(b, "\n[… highlight truncated at %d bytes]", maxHighlight)
 		}
 		b.WriteString("\n\"\"\"\n</highlighted_text>\n\n")
+	}
+	if r.Via == viaAgent {
+		b.WriteString("This question was sent by one of the learner's own AI agents on their behalf (through Tangent's MCP server), not typed by the learner. Answer it for the learner as usual; the agent relays your answer.\n\n")
 	}
 	q, cut := clip(r.Question, maxQuestion)
 	b.WriteString("<question>\n")
 	b.WriteString(q)
 	if cut {
-		fmt.Fprintf(&b, "\n[… question truncated at %d bytes]", maxQuestion)
+		fmt.Fprintf(b, "\n[… question truncated at %d bytes]", maxQuestion)
 	}
 	b.WriteString("\n</question>\n")
-	return b.String()
 }
 
 // promptMetadata is stored with the user message in opencode so the thread history
@@ -182,9 +203,16 @@ func BuildPrompt(r ChatRequest) string {
 func promptMetadata(r ChatRequest) map[string]any {
 	hl, _ := clip(r.Highlight, maxHighlight)
 	q, _ := clip(r.Question, maxQuestion)
-	return map[string]any{"rh": map[string]any{
+	rh := map[string]any{
 		"question":  q,
 		"highlight": hl,
 		"stepLabel": short(r.Context.StepLabel),
-	}}
+	}
+	if r.Via != "" {
+		rh["via"] = r.Via
+	}
+	if r.Seed != nil {
+		rh["seed"] = r.Seed.summary() // the thread shows which book the build came from
+	}
+	return map[string]any{"rh": rh}
 }

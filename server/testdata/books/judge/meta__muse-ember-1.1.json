@@ -1,0 +1,5364 @@
+{
+ "schema": 1,
+ "model": "meta/muse-ember-1.1",
+ "prompt_version": "book-judge-1",
+ "judgements": {
+  "021b9d0dfd1de870049aa18dbabc1de9fd24e35bd139bf21be8e1b29a1d8777e": {
+   "book": "kahneman-2011",
+   "chapter": "The Illusion of Understanding",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-shortcuts": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00028987,
+   "usage": {
+    "prompt_tokens": 596,
+    "completion_tokens": 709,
+    "total_tokens": 1305,
+    "cost": 0.00028987,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00028987,
+     "upstream_inference_prompt_cost": 0.00004172,
+     "upstream_inference_completions_cost": 0.00024815
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 647,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:45Z"
+  },
+  "02b7db2a4e596d7832c30bb4e5caf49a539e74f72c43a7aa97646820bd0176cb": {
+   "book": "kahneman-2011",
+   "chapter": "The Engine of Capitalism",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "behavioral-economics/be-incentives": {
+      "verdict": "mentions",
+      "section_quote": "Engine of Capitalism",
+      "concept_quote": "Incentives still matter"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000336768,
+   "usage": {
+    "prompt_tokens": 678,
+    "completion_tokens": 874,
+    "total_tokens": 1552,
+    "cost": 0.000336768,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000336768,
+     "upstream_inference_prompt_cost": 0.000030868,
+     "upstream_inference_completions_cost": 0.0003059
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 804,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:48Z"
+  },
+  "039ef160dcb50130b1afc425f4b15ede3cb5fae0648ee3bc766dcbad8942d343": {
+   "book": "kahneman-2011",
+   "chapter": "The Lazy Controller",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-defaults": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-shortcuts": {
+      "verdict": "mentions",
+      "section_quote": "Lazy",
+      "concept_quote": "mental shortcut"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00040614,
+   "usage": {
+    "prompt_tokens": 712,
+    "completion_tokens": 1018,
+    "total_tokens": 1730,
+    "cost": 0.00040614,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00040614,
+     "upstream_inference_prompt_cost": 0.00004984,
+     "upstream_inference_completions_cost": 0.0003563
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 953,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:37Z"
+  },
+  "05cbca0986676ffe94b8f2e5734dfa199d2c1193ca85ddfaf442e4ef764950b9": {
+   "book": "axelrod-2006",
+   "chapter": "The Social Structure of Cooperation",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-models": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "evolution-of-cooperation/eoc-routes": {
+      "verdict": "partial",
+      "section_quote": "Social Structure of Cooperation",
+      "concept_quote": "different routes to cooperation"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00031766,
+   "usage": {
+    "prompt_tokens": 608,
+    "completion_tokens": 786,
+    "total_tokens": 1394,
+    "cost": 0.00031766,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00031766,
+     "upstream_inference_prompt_cost": 0.00004256,
+     "upstream_inference_completions_cost": 0.0002751
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 716,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:25Z"
+  },
+  "07e784709fa005b25e8a78281957de5c33675e5ba5e058cc3af8ed726f53b224": {
+   "book": "doidge-2007",
+   "chapter": "Turning our ghosts into ancestors : psychoanalysis as a neuroplastic therapy",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-specific": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-what-changes": {
+      "verdict": "mentions",
+      "section_quote": "neuroplastic therapy",
+      "concept_quote": "Neuroplasticity is an umbrella term"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00033593,
+   "usage": {
+    "prompt_tokens": 714,
+    "completion_tokens": 817,
+    "total_tokens": 1531,
+    "cost": 0.00033593,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00033593,
+     "upstream_inference_prompt_cost": 0.00004998,
+     "upstream_inference_completions_cost": 0.00028595
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 707,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:32Z"
+  },
+  "0a07b76529a06146dca467c6d316d83541567794a58ce56a148d34b29b5a92e9": {
+   "book": "duhigg-2012",
+   "chapter": "A Reader's Guide to Using These Ideas",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-context": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-form": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00021882,
+   "usage": {
+    "prompt_tokens": 556,
+    "completion_tokens": 514,
+    "total_tokens": 1070,
+    "cost": 0.00021882,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00021882,
+     "upstream_inference_prompt_cost": 0.00003892,
+     "upstream_inference_completions_cost": 0.0001799
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 457,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:03Z"
+  },
+  "0a78d5f2b7efaae2e134c29a9cf5c9f8edd81885144124d7cc021da37fd1ed9f": {
+   "book": "kahneman-2011",
+   "chapter": "Two Selves",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000156238,
+   "usage": {
+    "prompt_tokens": 679,
+    "completion_tokens": 358,
+    "total_tokens": 1037,
+    "cost": 0.000156238,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000156238,
+     "upstream_inference_prompt_cost": 0.000030938,
+     "upstream_inference_completions_cost": 0.0001253
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 298,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:53Z"
+  },
+  "0b92435bad480bec7e7988d30e6255e84723b87df6b5aa4e660079e612c563eb": {
+   "book": "kahneman-2011",
+   "chapter": "The Characters of the Story",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-shortcuts": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00018102,
+   "usage": {
+    "prompt_tokens": 736,
+    "completion_tokens": 370,
+    "total_tokens": 1106,
+    "cost": 0.00018102,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00018102,
+     "upstream_inference_prompt_cost": 0.00005152,
+     "upstream_inference_completions_cost": 0.0001295
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 310,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:34Z"
+  },
+  "1942d3599b8e58f268d8d344844db83c5633cff875137e47b8d14a967b2fa25f": {
+   "book": "kahneman-2011",
+   "chapter": "Cognitive Ease",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-shortcuts": {
+      "verdict": "mentions",
+      "section_quote": "Cognitive Ease",
+      "concept_quote": "easy cue"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00028329,
+   "usage": {
+    "prompt_tokens": 732,
+    "completion_tokens": 663,
+    "total_tokens": 1395,
+    "cost": 0.00028329,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00028329,
+     "upstream_inference_prompt_cost": 0.00005124,
+     "upstream_inference_completions_cost": 0.00023205
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 580,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:37Z"
+  },
+  "1b70ebca2c40ea408fd2c15a055bdd130fb853e1bba2e8e23831dbb4fb302f31": {
+   "book": "diamond-2005",
+   "chapter": "Europe's outpost a Greenland's climate today a Climate in the past � Native plants and animals a Norse settlement \" Farming a Hunting and fishing � An integrated economy \" Society a Trade with Europe a Self-image \" Chapter 8: Norse Greenland's End",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-what": {
+      "verdict": "mentions",
+      "section_quote": "Norse Greenland's End",
+      "concept_quote": "Collapse of what?"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000357,
+   "usage": {
+    "prompt_tokens": 550,
+    "completion_tokens": 910,
+    "total_tokens": 1460,
+    "cost": 0.000357,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000357,
+     "upstream_inference_prompt_cost": 0.0000385,
+     "upstream_inference_completions_cost": 0.0003185
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 828,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:10Z"
+  },
+  "21b30118178523b0e944dcc409e7ea05e86f38f577e79779aa9f3ff8659dc1c7": {
+   "book": "kahneman-2011",
+   "chapter": "The Law of Small Numbers",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00016611,
+   "usage": {
+    "prompt_tokens": 513,
+    "completion_tokens": 372,
+    "total_tokens": 885,
+    "cost": 0.00016611,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016611,
+     "upstream_inference_prompt_cost": 0.00003591,
+     "upstream_inference_completions_cost": 0.0001302
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 334,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:15Z"
+  },
+  "253bd26e170565ab3b69b5835bd8cac2adb65432e9400aa1db5f3e6093a4fef0": {
+   "book": "diamond-2005",
+   "chapter": "Illustration Credits",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000125858,
+   "usage": {
+    "prompt_tokens": 635,
+    "completion_tokens": 280,
+    "total_tokens": 915,
+    "cost": 0.000125858,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000125858,
+     "upstream_inference_prompt_cost": 0.000027858,
+     "upstream_inference_completions_cost": 0.000098
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 221,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:17Z"
+  },
+  "2800394d6bd76103380be65eae0fecbb091b02759b0ddc02227382be892bb298": {
+   "book": "diamond-2005",
+   "chapter": "Pitcairn before the Bounty \" Three dissimilar islands * Trade - The movie's ending * Chapter 4: The Ancient Ones: The Anasazi and Their Neighbors",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000332848,
+   "usage": {
+    "prompt_tokens": 687,
+    "completion_tokens": 861,
+    "total_tokens": 1548,
+    "cost": 0.000332848,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000332848,
+     "upstream_inference_prompt_cost": 0.000031498,
+     "upstream_inference_completions_cost": 0.00030135
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 772,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:09Z"
+  },
+  "2dd47926309f08439f52d28a9697d48c39533a95f83d861985567ce9e32d714a": {
+   "book": "diamond-2005",
+   "chapter": "Desert farmers a Tree rings a Agricultural strategies * Chaco's problems and packrats * Regional integration a Chaco's decline and end * Chaco's message Chapter 5: The Maya Collapses",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "partial",
+      "section_quote": "Chaco's problems and packrats",
+      "concept_quote": "Causes interact"
+     },
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "mentions",
+      "section_quote": "Chaco's message Chapter 5: The Maya Collapses",
+      "concept_quote": "Comparing cases"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.0005243,
+   "usage": {
+    "prompt_tokens": 690,
+    "completion_tokens": 1360,
+    "total_tokens": 2050,
+    "cost": 0.0005243,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0005243,
+     "upstream_inference_prompt_cost": 0.0000483,
+     "upstream_inference_completions_cost": 0.000476
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1272,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:24Z"
+  },
+  "2f7db1407346db8d70df78dacda1248af0613cfb68fc88814e0f0722dc41b45a": {
+   "book": "duhigg-2012",
+   "chapter": "The Golden Rule of Habit Change: Why Transformation Occurs",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-context": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-time": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00021294,
+   "usage": {
+    "prompt_tokens": 722,
+    "completion_tokens": 464,
+    "total_tokens": 1186,
+    "cost": 0.00021294,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00021294,
+     "upstream_inference_prompt_cost": 0.00005054,
+     "upstream_inference_completions_cost": 0.0001624
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 407,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:18Z"
+  },
+  "30d82da6f31019f86b83fb1f815da66ec41c7db2f7b1fc29750b0c156a6ee7a5": {
+   "book": "doidge-2007",
+   "chapter": "More than the sum of her parts : a woman shows us how radically plastic the brain can be",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-both-ways": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000408658,
+   "usage": {
+    "prompt_tokens": 765,
+    "completion_tokens": 1062,
+    "total_tokens": 1827,
+    "cost": 0.000408658,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000408658,
+     "upstream_inference_prompt_cost": 0.000036958,
+     "upstream_inference_completions_cost": 0.0003717
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 965,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:34Z"
+  },
+  "3186f1de8fe04c992a8a30932f7d38c78844322c3db79b12574262e76ad451e6": {
+   "book": "kahneman-2011",
+   "chapter": "Life as a Story",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "mentions",
+      "section_quote": "Life as a Story",
+      "concept_quote": "different frame"
+     },
+     "cognitive-biases/cb-labels": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000291758,
+   "usage": {
+    "prompt_tokens": 745,
+    "completion_tokens": 732,
+    "total_tokens": 1477,
+    "cost": 0.000291758,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000291758,
+     "upstream_inference_prompt_cost": 0.000035558,
+     "upstream_inference_completions_cost": 0.0002562
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 645,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:55Z"
+  },
+  "32cfae878bd2254430913871861c6aafacc3d0a77b90b9fb787d4a3cd117510e": {
+   "book": "kahneman-2011",
+   "chapter": "Norms, Surprises, and Causes",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00022057,
+   "usage": {
+    "prompt_tokens": 706,
+    "completion_tokens": 489,
+    "total_tokens": 1195,
+    "cost": 0.00022057,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00022057,
+     "upstream_inference_prompt_cost": 0.00004942,
+     "upstream_inference_completions_cost": 0.00017115
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 429,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:36Z"
+  },
+  "38d8f3f141572c10cf76aa9038a7e2fa3fa63ac603d94235e94cb4552253180c": {
+   "book": "doidge-2007",
+   "chapter": "Turning our ghosts into ancestors : psychoanalysis as a neuroplastic therapy",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-both-ways": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00037058,
+   "usage": {
+    "prompt_tokens": 519,
+    "completion_tokens": 955,
+    "total_tokens": 1474,
+    "cost": 0.00037058,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00037058,
+     "upstream_inference_prompt_cost": 0.00003633,
+     "upstream_inference_completions_cost": 0.00033425
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 918,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:12Z"
+  },
+  "3ac50edab09d4c47a1756975a5fbd195f79986cda57234da0b82ff2bf243bc5a": {
+   "book": "doidge-2007",
+   "chapter": "A woman perpetually falling : rescued by the man who discovered the plasticity of our senses",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-both-ways": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-what-changes": {
+      "verdict": "partial",
+      "section_quote": "plasticity of our senses",
+      "concept_quote": "nervous system changing with experience"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00036176,
+   "usage": {
+    "prompt_tokens": 718,
+    "completion_tokens": 890,
+    "total_tokens": 1608,
+    "cost": 0.00036176,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00036176,
+     "upstream_inference_prompt_cost": 0.00005026,
+     "upstream_inference_completions_cost": 0.0003115
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 800,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:27Z"
+  },
+  "3cae261eb416867d1cc7f77c50f855b5b6c1b57a3c3ca4b6c6dd8815adecbd9c": {
+   "book": "kahneman-2011",
+   "chapter": "Bad Events",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-labels": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00021777,
+   "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 474,
+    "total_tokens": 1215,
+    "cost": 0.00021777,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00021777,
+     "upstream_inference_prompt_cost": 0.00005187,
+     "upstream_inference_completions_cost": 0.0001659
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 415,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:48Z"
+  },
+  "3df067bbafd1ccf35f7a62abd5ebd92fd6902bfe5b7b51c896912b9a6a419983": {
+   "book": "kahneman-2011",
+   "chapter": "Tom W's Specialty",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-base-rates": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00014427,
+   "usage": {
+    "prompt_tokens": 681,
+    "completion_tokens": 276,
+    "total_tokens": 957,
+    "cost": 0.00014427,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00014427,
+     "upstream_inference_prompt_cost": 0.00004767,
+     "upstream_inference_completions_cost": 0.0000966
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 216,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:41Z"
+  },
+  "3e70780d80b0793f9d1731790b24f8d5622a3a7bba87b812d66555e4e77ea57a": {
+   "book": "kahneman-2011",
+   "chapter": "The Law of Small Numbers",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-base-rates": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00029428,
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 704,
+    "total_tokens": 1388,
+    "cost": 0.00029428,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00029428,
+     "upstream_inference_prompt_cost": 0.00004788,
+     "upstream_inference_completions_cost": 0.0002464
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 613,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:40Z"
+  },
+  "3fb4b6780230f3a338e54caac455508a7beb892f9fe244ee61b54eec99916b59": {
+   "book": "axelrod-2006",
+   "chapter": "How to Choose Effectively",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-routes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "game-theory/gt-best-response": {
+      "verdict": "mentions",
+      "section_quote": "Choose Effectively",
+      "concept_quote": "move that pays you most"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00036736,
+   "usage": {
+    "prompt_tokens": 768,
+    "completion_tokens": 896,
+    "total_tokens": 1664,
+    "cost": 0.00036736,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00036736,
+     "upstream_inference_prompt_cost": 0.00005376,
+     "upstream_inference_completions_cost": 0.0003136
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 794,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:25Z"
+  },
+  "3ffa1095d58f770378dddbc4622d37b44521f10256a2ea2da62d764c9d370040": {
+   "book": "doidge-2007",
+   "chapter": "Midnight resurrections : stroke victims learn to move and speak again",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-specific": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-what-changes": {
+      "verdict": "mentions",
+      "section_quote": "learn to move and speak again",
+      "concept_quote": "in response to experience"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00042945,
+   "usage": {
+    "prompt_tokens": 580,
+    "completion_tokens": 1111,
+    "total_tokens": 1691,
+    "cost": 0.00042945,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00042945,
+     "upstream_inference_prompt_cost": 0.0000406,
+     "upstream_inference_completions_cost": 0.00038885
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1041,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:29Z"
+  },
+  "40c872053cdf28bfff0641bfef847a400cea139e58c2e78b06dc7746cf7963b5": {
+   "book": "diamond-2005",
+   "chapter": "Europe's outpost a Greenland's climate today a Climate in the past � Native plants and animals a Norse settlement \" Farming a Hunting and fishing � An integrated economy \" Society a Trade with Europe a Self-image \" Chapter 8: Norse Greenland's End",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "partial",
+      "section_quote": "An integrated economy",
+      "concept_quote": "Causes interact"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00033586,
+   "usage": {
+    "prompt_tokens": 538,
+    "completion_tokens": 852,
+    "total_tokens": 1390,
+    "cost": 0.00033586,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00033586,
+     "upstream_inference_prompt_cost": 0.00003766,
+     "upstream_inference_completions_cost": 0.0002982
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 808,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:23Z"
+  },
+  "40ca6facd040ca7443d6952a1b83abcff35fc0a1538d6ed0fec550520127607b": {
+   "book": "diamond-2005",
+   "chapter": "Resource extraction * Two oil fields � Oil company motives \" Hardrock mining operations \" Mining company motives � Differences among mining companies \" The logging industry \" Forest Stewardship Council , The seafood industry � Businesses and the public a Chapter 16: The World as a Polder: What Does It All Mean to Us Today?",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "mentions",
+      "section_quote": "What Does It All Mean to Us Today?",
+      "concept_quote": "not a timetable for today"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000348808,
+   "usage": {
+    "prompt_tokens": 695,
+    "completion_tokens": 905,
+    "total_tokens": 1600,
+    "cost": 0.000348808,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000348808,
+     "upstream_inference_prompt_cost": 0.000032058,
+     "upstream_inference_completions_cost": 0.00031675
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 789,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:16Z"
+  },
+  "41c11b5e56f9ecf57294f34c1520f90290f882da1d60faa4c8a2154b4aa71d9d": {
+   "book": "duhigg-2012",
+   "chapter": "The Habit Loop: How Habits Work",
+   "outcome": "ok",
+   "offered": 3,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-context": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-form": {
+      "verdict": "partial",
+      "section_quote": "The Habit Loop",
+      "concept_quote": "How a habit forms"
+     },
+     "science-of-habits/hb-what": {
+      "verdict": "covers",
+      "section_quote": "How Habits Work",
+      "concept_quote": "What makes something a habit"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00032074,
+   "usage": {
+    "prompt_tokens": 897,
+    "completion_tokens": 737,
+    "total_tokens": 1634,
+    "cost": 0.00032074,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00032074,
+     "upstream_inference_prompt_cost": 0.00006279,
+     "upstream_inference_completions_cost": 0.00025795
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 622,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:19Z"
+  },
+  "484f89cbf57925211765f0a9535253d362fe5f3515586e0c3af955fa132e161c": {
+   "book": "kahneman-2011",
+   "chapter": "How Judgments Happen",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "loss-aversion/la-reference": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00018165,
+   "usage": {
+    "prompt_tokens": 675,
+    "completion_tokens": 384,
+    "total_tokens": 1059,
+    "cost": 0.00018165,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00018165,
+     "upstream_inference_prompt_cost": 0.00004725,
+     "upstream_inference_completions_cost": 0.0001344
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 326,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:37Z"
+  },
+  "494914eb2ade8744d651fc278737b80427a22f519bf068a84275353e1bd98367": {
+   "book": "axelrod-2006",
+   "chapter": "The Evolution of Cooperation in Biological Systems (with William D. Hamilton)",
+   "outcome": "ok",
+   "offered": 4,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-models": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "evolution-of-cooperation/eoc-puzzle": {
+      "verdict": "covers",
+      "section_quote": "The Evolution of Cooperation",
+      "concept_quote": "The evolution of cooperation"
+     },
+     "evolution-of-cooperation/eoc-reciprocity": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "evolution-of-cooperation/eoc-routes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00053501,
+   "usage": {
+    "prompt_tokens": 1153,
+    "completion_tokens": 1298,
+    "total_tokens": 2451,
+    "cost": 0.00053501,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00053501,
+     "upstream_inference_prompt_cost": 0.00008071,
+     "upstream_inference_completions_cost": 0.0004543
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1144,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:14Z"
+  },
+  "4a43797c480d6cc3bbbcc12a37d1f3fd792ee40c49e536ba76e3e7a946923395": {
+   "book": "kahneman-2011",
+   "chapter": "Intuitions vs. Formulas",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "loss-aversion/la-reference": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00016401,
+   "usage": {
+    "prompt_tokens": 678,
+    "completion_tokens": 333,
+    "total_tokens": 1011,
+    "cost": 0.00016401,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016401,
+     "upstream_inference_prompt_cost": 0.00004746,
+     "upstream_inference_completions_cost": 0.00011655
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 277,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:46Z"
+  },
+  "4a629751a342bbf346e864b1d437f1cafa2f52e807a7bbc02a12d6fbf07cd1e3": {
+   "book": "diamond-2005",
+   "chapter": "Chip Pigman's story \" Tim Huls's story * John Cook's story \" Montana, model of the world -",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000319688,
+   "usage": {
+    "prompt_tokens": 654,
+    "completion_tokens": 830,
+    "total_tokens": 1484,
+    "cost": 0.000319688,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000319688,
+     "upstream_inference_prompt_cost": 0.000029188,
+     "upstream_inference_completions_cost": 0.0002905
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 743,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:07Z"
+  },
+  "4a7835cd45a4ff1c4dd5d96ca847b1e0aea3e985abcd282b16d23d165a553649": {
+   "book": "doidge-2007",
+   "chapter": "Building herself a better brain : a woman labeled \"retarded\" discovers how to heal herself",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-specific": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00022855,
+   "usage": {
+    "prompt_tokens": 760,
+    "completion_tokens": 501,
+    "total_tokens": 1261,
+    "cost": 0.00022855,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00022855,
+     "upstream_inference_prompt_cost": 0.0000532,
+     "upstream_inference_completions_cost": 0.00017535
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 445,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:26Z"
+  },
+  "4ae7719a920fb1fd8090829f23c8f9bcadc1f1bb309caf46d74e04c55a387cda": {
+   "book": "kahneman-2011",
+   "chapter": "Choices, Values, and Frames",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "partial",
+      "section_quote": "Frames",
+      "concept_quote": "different frame"
+     },
+     "loss-aversion/la-loom": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00027608,
+   "usage": {
+    "prompt_tokens": 689,
+    "completion_tokens": 651,
+    "total_tokens": 1340,
+    "cost": 0.00027608,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00027608,
+     "upstream_inference_prompt_cost": 0.00004823,
+     "upstream_inference_completions_cost": 0.00022785
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 571,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:16Z"
+  },
+  "4fcb87f1ce20fd2df9b8f84c8ab81324a00d125ab565c8ee3ee33d4b8851d89e": {
+   "book": "kahneman-2011",
+   "chapter": "The Illusion of Validity",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-labels": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000277828,
+   "usage": {
+    "prompt_tokens": 746,
+    "completion_tokens": 692,
+    "total_tokens": 1438,
+    "cost": 0.000277828,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000277828,
+     "upstream_inference_prompt_cost": 0.000035628,
+     "upstream_inference_completions_cost": 0.0002422
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 617,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:46Z"
+  },
+  "53e5e94b32cdaf2225b79b8b94b04cf994713b00191bfa5a5ccb6cfbfe62f381": {
+   "book": "kahneman-2011",
+   "chapter": "Regression to the Mean",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "loss-aversion/la-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00019194,
+   "usage": {
+    "prompt_tokens": 687,
+    "completion_tokens": 411,
+    "total_tokens": 1098,
+    "cost": 0.00019194,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00019194,
+     "upstream_inference_prompt_cost": 0.00004809,
+     "upstream_inference_completions_cost": 0.00014385
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 355,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:43Z"
+  },
+  "5897ab0086af99b59f2704d7bf8551b7e0053c3b6fa7f1e12bccae9fde274e18": {
+   "book": "kahneman-2011",
+   "chapter": "Bernoulli's Errors",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000217838,
+   "usage": {
+    "prompt_tokens": 679,
+    "completion_tokens": 534,
+    "total_tokens": 1213,
+    "cost": 0.000217838,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000217838,
+     "upstream_inference_prompt_cost": 0.000030938,
+     "upstream_inference_completions_cost": 0.0001869
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 460,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:48Z"
+  },
+  "5ccf6b16cc444c5efd84d2be1ffaa0f51e7da2dac6b3bb1a997a0b2c18e8caa4": {
+   "book": "doidge-2007",
+   "chapter": "Brain lock unlocked : using plasticity to stop worries, obsessions, compulsions, and bad habits",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-both-ways": {
+      "verdict": "partial",
+      "section_quote": "bad habits",
+      "concept_quote": "helpful or not"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00043869,
+   "usage": {
+    "prompt_tokens": 527,
+    "completion_tokens": 1148,
+    "total_tokens": 1675,
+    "cost": 0.00043869,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00043869,
+     "upstream_inference_prompt_cost": 0.00003689,
+     "upstream_inference_completions_cost": 0.0004018
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1071,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:13Z"
+  },
+  "60d1a9309a8c6afb386cb00bb1cfc316a9d61925235c044ba0bd3bef1bc05973": {
+   "book": "kahneman-2011",
+   "chapter": "Linda: Less is More",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-shortcuts": {
+      "verdict": "mentions",
+      "section_quote": "Less is More",
+      "concept_quote": "instead of every detail"
+     },
+     "loss-aversion/la-not-same": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00039991,
+   "usage": {
+    "prompt_tokens": 738,
+    "completion_tokens": 995,
+    "total_tokens": 1733,
+    "cost": 0.00039991,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00039991,
+     "upstream_inference_prompt_cost": 0.00005166,
+     "upstream_inference_completions_cost": 0.00034825
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 926,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:42Z"
+  },
+  "61e382aaef257225fc0fa0eedcdd85d87d483fd7d536855dc0cb5edc1cc446da": {
+   "book": "duhigg-2012",
+   "chapter": "The Craving Brain: How to Create New Habits",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-what": {
+      "verdict": "mentions",
+      "section_quote": "New Habits",
+      "concept_quote": "What makes something a habit"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00027335,
+   "usage": {
+    "prompt_tokens": 535,
+    "completion_tokens": 674,
+    "total_tokens": 1209,
+    "cost": 0.00027335,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00027335,
+     "upstream_inference_prompt_cost": 0.00003745,
+     "upstream_inference_completions_cost": 0.0002359
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 628,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:57Z"
+  },
+  "668b9527c190a3828bbf46e545444da18d2644327eb74ad5777a41a7e1a23771": {
+   "book": "duhigg-2012",
+   "chapter": "The Power of a Crisis: How Leaders Create Habits Through Accident and Design",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-form": {
+      "verdict": "partial",
+      "section_quote": "Create Habits",
+      "concept_quote": "How a habit forms"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000269218,
+   "usage": {
+    "prompt_tokens": 518,
+    "completion_tokens": 713,
+    "total_tokens": 1231,
+    "cost": 0.000269218,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000269218,
+     "upstream_inference_prompt_cost": 0.000019668,
+     "upstream_inference_completions_cost": 0.00024955
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 669,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:21Z"
+  },
+  "69e6e9b1ba50edb96bd480eb1bd29c58df085894e060d0bb9c628467986fdff9": {
+   "book": "kahneman-2011",
+   "chapter": "The Endowment Effect",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "behavioral-economics/be-incentives": {
+      "verdict": "partial",
+      "section_quote": "Endowment Effect",
+      "concept_quote": "loss aversion"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00037702,
+   "usage": {
+    "prompt_tokens": 701,
+    "completion_tokens": 937,
+    "total_tokens": 1638,
+    "cost": 0.00037702,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00037702,
+     "upstream_inference_prompt_cost": 0.00004907,
+     "upstream_inference_completions_cost": 0.00032795
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 843,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:50Z"
+  },
+  "6a0f783a4ef7746521db658842d598537f633b76716eed73cf98d6f140b9ea82": {
+   "book": "axelrod-2006",
+   "chapter": "The Live-and-Let-Live System in Trench Warfare in World War I",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-routes": {
+      "verdict": "partial",
+      "section_quote": "Live-and-Let-Live",
+      "concept_quote": "direct reciprocity"
+     },
+     "game-theory/gt-ingredients": {
+      "verdict": "mentions",
+      "section_quote": "Live-and-Let-Live",
+      "concept_quote": "depends on someone else’s choice"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00048601,
+   "usage": {
+    "prompt_tokens": 793,
+    "completion_tokens": 1230,
+    "total_tokens": 2023,
+    "cost": 0.00048601,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00048601,
+     "upstream_inference_prompt_cost": 0.00005551,
+     "upstream_inference_completions_cost": 0.0004305
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1116,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:24Z"
+  },
+  "6c377a0d445213183d17a1b7e3cae45b030fb43ae0cb7faf12fd1f2d133b7ab9": {
+   "book": "doidge-2007",
+   "chapter": "Acquiring tastes and loves : what neuroplasticity teaches about sexual attraction and love",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-both-ways": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-what-changes": {
+      "verdict": "mentions",
+      "section_quote": "what neuroplasticity teaches",
+      "concept_quote": "nervous system changing with experience"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000327248,
+   "usage": {
+    "prompt_tokens": 717,
+    "completion_tokens": 839,
+    "total_tokens": 1556,
+    "cost": 0.000327248,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000327248,
+     "upstream_inference_prompt_cost": 0.000033598,
+     "upstream_inference_completions_cost": 0.00029365
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 748,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:28Z"
+  },
+  "7222aa0274fec4e592248f1a211e6ea47cde72bc3596d389e09b544bb66509d5": {
+   "book": "kahneman-2011",
+   "chapter": "Risk Policies",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000182838,
+   "usage": {
+    "prompt_tokens": 699,
+    "completion_tokens": 430,
+    "total_tokens": 1129,
+    "cost": 0.000182838,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000182838,
+     "upstream_inference_prompt_cost": 0.000032338,
+     "upstream_inference_completions_cost": 0.0001505
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 341,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:52Z"
+  },
+  "78f5774fdad005f9f0e07eaaf171e2fd3a6744e88af51e6401f00adeecfe2a1f": {
+   "book": "diamond-2005",
+   "chapter": "Introduction * The most serious problems \" If we don't solve them... a Life in Los Angeles \" One-liner objections \" The past and the present * Reasons for hope \" Acknowledgments",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "mentions",
+      "section_quote": "The past and the present",
+      "concept_quote": "Using the past without predicting the future"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.0002779,
+   "usage": {
+    "prompt_tokens": 500,
+    "completion_tokens": 694,
+    "total_tokens": 1194,
+    "cost": 0.0002779,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0002779,
+     "upstream_inference_prompt_cost": 0.000035,
+     "upstream_inference_completions_cost": 0.0002429
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 643,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:15Z"
+  },
+  "7a59a09619c19a61c7ee796ecf7790ef3fa26ad557ffb9c7511e4e718625f694": {
+   "book": "diamond-2005",
+   "chapter": "Prologue: A Tale of Two Farms Two farms * Collapses, past and present � Vanished Edens? � A five-point framework . Businesses and the environment \" The comparative method � Plan of the book �",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "partial",
+      "section_quote": "The comparative method",
+      "concept_quote": "Comparing cases"
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "mentions",
+      "section_quote": "Collapses, past and present",
+      "concept_quote": "not a timetable for today"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00045899,
+   "usage": {
+    "prompt_tokens": 672,
+    "completion_tokens": 1177,
+    "total_tokens": 1849,
+    "cost": 0.00045899,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00045899,
+     "upstream_inference_prompt_cost": 0.00004704,
+     "upstream_inference_completions_cost": 0.00041195
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1097,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:05Z"
+  },
+  "7b45f0dbdf7ff85b199ce2261170226d7d221d0dc1ffee54044e0968f746b750": {
+   "book": "kahneman-2011",
+   "chapter": "Taming Intuitive Predictions",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-labels": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00022862,
+   "usage": {
+    "prompt_tokens": 746,
+    "completion_tokens": 504,
+    "total_tokens": 1250,
+    "cost": 0.00022862,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00022862,
+     "upstream_inference_prompt_cost": 0.00005222,
+     "upstream_inference_completions_cost": 0.0001764
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 413,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:44Z"
+  },
+  "7e287bb0cd726c961f8733ab645b525be071cb62b44b001e570cb1eacaedd4fd": {
+   "book": "duhigg-2012",
+   "chapter": "Saddleback Church and the Montgomery Bus Boycott: How Movements Happen",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-context": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-what": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00021476,
+   "usage": {
+    "prompt_tokens": 718,
+    "completion_tokens": 470,
+    "total_tokens": 1188,
+    "cost": 0.00021476,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00021476,
+     "upstream_inference_prompt_cost": 0.00005026,
+     "upstream_inference_completions_cost": 0.0001645
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 413,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:01Z"
+  },
+  "7ea1315a022952ff404653c51a56e6073818fd732ebb3c15393f6bff2f57c4d3": {
+   "book": "duhigg-2012",
+   "chapter": "The Golden Rule of Habit Change: Why Transformation Occurs",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-form": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-what": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.0003269,
+   "usage": {
+    "prompt_tokens": 720,
+    "completion_tokens": 790,
+    "total_tokens": 1510,
+    "cost": 0.0003269,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0003269,
+     "upstream_inference_prompt_cost": 0.0000504,
+     "upstream_inference_completions_cost": 0.0002765
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 733,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:59Z"
+  },
+  "804ad4f8c10e537b5e73e6853567ddfc5aabdec74503ba396a5ad9e82d3baef5": {
+   "book": "kahneman-2011",
+   "chapter": "Answering an Easier Question",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00020818,
+   "usage": {
+    "prompt_tokens": 514,
+    "completion_tokens": 492,
+    "total_tokens": 1006,
+    "cost": 0.00020818,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00020818,
+     "upstream_inference_prompt_cost": 0.00003598,
+     "upstream_inference_completions_cost": 0.0001722
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 454,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:38Z"
+  },
+  "810ed9d3c8b4d002dcaac3826930c968a4c46abbe0516f6deebe8a07288bb50b": {
+   "book": "duhigg-2012",
+   "chapter": "Prologue: The Habit Cure",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-form": {
+      "verdict": "mentions",
+      "section_quote": "Habit",
+      "concept_quote": "How a habit forms"
+     },
+     "science-of-habits/hb-what": {
+      "verdict": "mentions",
+      "section_quote": "Habit",
+      "concept_quote": "What makes something a habit"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00040684,
+   "usage": {
+    "prompt_tokens": 717,
+    "completion_tokens": 1019,
+    "total_tokens": 1736,
+    "cost": 0.00040684,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00040684,
+     "upstream_inference_prompt_cost": 0.00005019,
+     "upstream_inference_completions_cost": 0.00035665
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 914,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:58Z"
+  },
+  "87b64dc44e78aa4ea9bcec0b0004b683f60e3bf12fdb8186f29136d14ecdb9ba": {
+   "book": "axelrod-2006",
+   "chapter": "How to Promote Cooperation",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-models": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "evolution-of-cooperation/eoc-routes": {
+      "verdict": "mentions",
+      "section_quote": "Promote Cooperation",
+      "concept_quote": "routes to cooperation"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00029953,
+   "usage": {
+    "prompt_tokens": 744,
+    "completion_tokens": 707,
+    "total_tokens": 1451,
+    "cost": 0.00029953,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00029953,
+     "upstream_inference_prompt_cost": 0.00005208,
+     "upstream_inference_completions_cost": 0.00024745
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 638,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:25Z"
+  },
+  "882284c1036ed8912cdfdaa597941668bd0ebcf150d6f01e5bd93e5b23fd403e": {
+   "book": "diamond-2005",
+   "chapter": "Chapter 14: Why Do Some Societies Make Disastrous Decisions?",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "mentions",
+      "section_quote": "Some Societies",
+      "concept_quote": "Comparing cases"
+     },
+     "why-civilizations-collapse/cc-what": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00052752,
+   "usage": {
+    "prompt_tokens": 541,
+    "completion_tokens": 1399,
+    "total_tokens": 1940,
+    "cost": 0.00052752,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00052752,
+     "upstream_inference_prompt_cost": 0.00003787,
+     "upstream_inference_completions_cost": 0.00048965
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1333,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:16Z"
+  },
+  "8b036c909c8e25fd7c911adc3b3a0aa4959e2048caeae75cb087164649cdac0a": {
+   "book": "diamond-2005",
+   "chapter": "Experiments in the Atlantic \" The Viking explosion a Autocatalysis a Viking agriculture - Iron a Viking chiefs a Viking religion X Orkneys, Shetlands, Faeroes � Iceland's environment * Iceland's history * Iceland in context \" Vinland s Chapter 7: Norse Greenland's Flowering",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00044506,
+   "usage": {
+    "prompt_tokens": 698,
+    "completion_tokens": 1132,
+    "total_tokens": 1830,
+    "cost": 0.00044506,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00044506,
+     "upstream_inference_prompt_cost": 0.00004886,
+     "upstream_inference_completions_cost": 0.0003962
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1044,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:10Z"
+  },
+  "8c22dee54312a9a8080e35d32d7a79028978fdd77a063aa68b9c6e60ed70be27": {
+   "book": "duhigg-2012",
+   "chapter": "How Target Knows What You Want Before You Do: When Companies Predict (and Manipulate) Habits",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-time": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-what": {
+      "verdict": "mentions",
+      "section_quote": "Predict (and Manipulate) Habits",
+      "concept_quote": "learned link between a recurring cue"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00030233,
+   "usage": {
+    "prompt_tokens": 759,
+    "completion_tokens": 712,
+    "total_tokens": 1471,
+    "cost": 0.00030233,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00030233,
+     "upstream_inference_prompt_cost": 0.00005313,
+     "upstream_inference_completions_cost": 0.0002492
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 637,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:21Z"
+  },
+  "8ca7b502ed447f3f137b4956c6cba15af84d15893e75f03d4829b53a8ba98d12": {
+   "book": "diamond-2005",
+   "chapter": "Mysteries of lost cities \" The Maya environment a Maya agriculture � Maya history \" Copan a Complexities of collapses a Wars and droughts a Collapse in the southern lowlands a The Maya message X Chapter 6: The Viking Prelude and Fugues",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "partial",
+      "section_quote": "Wars and droughts",
+      "concept_quote": "drought and landscape pressure"
+     },
+     "why-civilizations-collapse/cc-what": {
+      "verdict": "partial",
+      "section_quote": "Complexities of collapses",
+      "concept_quote": "sociopolitical complexity"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00047222,
+   "usage": {
+    "prompt_tokens": 716,
+    "completion_tokens": 1206,
+    "total_tokens": 1922,
+    "cost": 0.00047222,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00047222,
+     "upstream_inference_prompt_cost": 0.00005012,
+     "upstream_inference_completions_cost": 0.0004221
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1125,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:23Z"
+  },
+  "8cc88e56f77a098187b32d06cb0da678fa6f61f3ebf041af0077b860b9c4375a": {
+   "book": "doidge-2007",
+   "chapter": "Rejuvenation : the discovery of the neuronal stem cell and lessons for preserving our brains",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00021175,
+   "usage": {
+    "prompt_tokens": 575,
+    "completion_tokens": 490,
+    "total_tokens": 1065,
+    "cost": 0.00021175,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00021175,
+     "upstream_inference_prompt_cost": 0.00004025,
+     "upstream_inference_completions_cost": 0.0001715
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 440,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:31Z"
+  },
+  "8cf89a124370d63ebaed4c32fafd16e3a5be61d898f71663b4ef394defee60b3": {
+   "book": "diamond-2005",
+   "chapter": "Australia's significance a Soils * Water a Distance * Early history � Imported values a Trade and immigration � Land degradation \" Other environmental problems \" Signs of hope and change \"",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "mentions",
+      "section_quote": "Land degradation",
+      "concept_quote": "Environmental stress"
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000308698,
+   "usage": {
+    "prompt_tokens": 667,
+    "completion_tokens": 796,
+    "total_tokens": 1463,
+    "cost": 0.000308698,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000308698,
+     "upstream_inference_prompt_cost": 0.000030098,
+     "upstream_inference_completions_cost": 0.0002786
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 730,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:12Z"
+  },
+  "8d40bbff24e132439e87eb215d1af7b6fe7f0d7c7a788bd4c4b4f860b0c457d2": {
+   "book": "duhigg-2012",
+   "chapter": "The Craving Brain: How to Create New Habits",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-form": {
+      "verdict": "covers",
+      "section_quote": "How to Create New Habits",
+      "concept_quote": "How a habit forms"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00027013,
+   "usage": {
+    "prompt_tokens": 514,
+    "completion_tokens": 669,
+    "total_tokens": 1183,
+    "cost": 0.00027013,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00027013,
+     "upstream_inference_prompt_cost": 0.00003598,
+     "upstream_inference_completions_cost": 0.00023415
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 614,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:18Z"
+  },
+  "8e6232733965be94090e4be8df43923b8986b7dab953b1437d63c4acd8a32314": {
+   "book": "duhigg-2012",
+   "chapter": "Keystone Habits, or the Ballad of Paul O'Neill: Which Habits Matter Most",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-what": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000295888,
+   "usage": {
+    "prompt_tokens": 544,
+    "completion_tokens": 784,
+    "total_tokens": 1328,
+    "cost": 0.000295888,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000295888,
+     "upstream_inference_prompt_cost": 0.000021488,
+     "upstream_inference_completions_cost": 0.0002744
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 749,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:00Z"
+  },
+  "93436ca23c07664e0053d3e62b99b000fa883761d2467943b3bb816d68917544": {
+   "book": "kahneman-2011",
+   "chapter": "Causes Trump Statistics",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-base-rates": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00029645,
+   "usage": {
+    "prompt_tokens": 705,
+    "completion_tokens": 706,
+    "total_tokens": 1411,
+    "cost": 0.00029645,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00029645,
+     "upstream_inference_prompt_cost": 0.00004935,
+     "upstream_inference_completions_cost": 0.0002471
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 630,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:44Z"
+  },
+  "9970c95f46573fbd791e8ff761a254698daa88e86a9e789dc727ae132a6de40a": {
+   "book": "diamond-2005",
+   "chapter": "China's significance � Background * Air, water, soil a Habitat, species, megaprojects � Consequences a Connections � The future \" Chapter 13: \"Mining\"Australia",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00024556,
+   "usage": {
+    "prompt_tokens": 668,
+    "completion_tokens": 568,
+    "total_tokens": 1236,
+    "cost": 0.00024556,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00024556,
+     "upstream_inference_prompt_cost": 0.00004676,
+     "upstream_inference_completions_cost": 0.0001988
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 509,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:11Z"
+  },
+  "99c779d59f7f7e720deb2fd0123bcba8faf7e89a92bc7d10311bfc726142e4dd": {
+   "book": "kahneman-2011",
+   "chapter": "Introduction",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00014189,
+   "usage": {
+    "prompt_tokens": 677,
+    "completion_tokens": 270,
+    "total_tokens": 947,
+    "cost": 0.00014189,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00014189,
+     "upstream_inference_prompt_cost": 0.00004739,
+     "upstream_inference_completions_cost": 0.0000945
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 194,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:33Z"
+  },
+  "9ac345b02e0ac432e00f8162a920122fd644e88325c6b312d0ff3ea45238cd5e": {
+   "book": "kahneman-2011",
+   "chapter": "Prospect Theory",
+   "outcome": "ok",
+   "offered": 4,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-framing": {
+      "verdict": "partial",
+      "section_quote": "Prospect Theory",
+      "concept_quote": "framing"
+     },
+     "loss-aversion/la-loom": {
+      "verdict": "partial",
+      "section_quote": "Prospect Theory",
+      "concept_quote": "loss aversion"
+     },
+     "loss-aversion/la-reference": {
+      "verdict": "covers",
+      "section_quote": "Prospect Theory",
+      "concept_quote": "reference point"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00044842,
+   "usage": {
+    "prompt_tokens": 1036,
+    "completion_tokens": 1074,
+    "total_tokens": 2110,
+    "cost": 0.00044842,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00044842,
+     "upstream_inference_prompt_cost": 0.00007252,
+     "upstream_inference_completions_cost": 0.0003759
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 951,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:17Z"
+  },
+  "9b7a3b346c45e38534cd2abec68948a8e107bb929ae483541e414139126c1825": {
+   "book": "doidge-2007",
+   "chapter": "The culturally modified brain",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-specific": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000227078,
+   "usage": {
+    "prompt_tokens": 746,
+    "completion_tokens": 547,
+    "total_tokens": 1293,
+    "cost": 0.000227078,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000227078,
+     "upstream_inference_prompt_cost": 0.000035628,
+     "upstream_inference_completions_cost": 0.00019145
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 491,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:33Z"
+  },
+  "9de98b346660b1c265f2cd824ea42e601ceb62574949373c124d22783d83d4d4": {
+   "book": "doidge-2007",
+   "chapter": "More than the sum of her parts : a woman shows us how radically plastic the brain can be",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-what-changes": {
+      "verdict": "mentions",
+      "section_quote": "radically plastic the brain can be",
+      "concept_quote": "capacity to change its structure or function"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000335648,
+   "usage": {
+    "prompt_tokens": 532,
+    "completion_tokens": 900,
+    "total_tokens": 1432,
+    "cost": 0.000335648,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000335648,
+     "upstream_inference_prompt_cost": 0.000020648,
+     "upstream_inference_completions_cost": 0.000315
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 839,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:14Z"
+  },
+  "9e97adc22ef0fa06a8e1e209a7a6eb61479a3f43dec371f54e8404315bbec8ad": {
+   "book": "axelrod-2006",
+   "chapter": "The Success of TIT FOR TAT in Computer Tournaments",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-reciprocity": {
+      "verdict": "covers",
+      "section_quote": "TIT FOR TAT",
+      "concept_quote": "tit-for-tat"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00030478,
+   "usage": {
+    "prompt_tokens": 539,
+    "completion_tokens": 763,
+    "total_tokens": 1302,
+    "cost": 0.00030478,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00030478,
+     "upstream_inference_prompt_cost": 0.00003773,
+     "upstream_inference_completions_cost": 0.00026705
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 713,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:11Z"
+  },
+  "a0a9ea2d7bfbd25428d697bc449eae22e66aeaa490adc9d2dc7f2b3a40848625": {
+   "book": "kahneman-2011",
+   "chapter": "The Outside View",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "loss-aversion/la-reference": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000151058,
+   "usage": {
+    "prompt_tokens": 675,
+    "completion_tokens": 344,
+    "total_tokens": 1019,
+    "cost": 0.000151058,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000151058,
+     "upstream_inference_prompt_cost": 0.000030658,
+     "upstream_inference_completions_cost": 0.0001204
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 288,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:47Z"
+  },
+  "a13ec4b6fd57a396168f61e1e06d0c4783ea2d0263243ee7d986787b5595e495": {
+   "book": "kahneman-2011",
+   "chapter": "The Fourfold Pattern",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000269638,
+   "usage": {
+    "prompt_tokens": 679,
+    "completion_tokens": 682,
+    "total_tokens": 1361,
+    "cost": 0.000269638,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000269638,
+     "upstream_inference_prompt_cost": 0.000030938,
+     "upstream_inference_completions_cost": 0.0002387
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 587,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:50Z"
+  },
+  "a1be0c5ccce07170c4543cc1117cd2fe5b1609fd095b9cff893943477056ead7": {
+   "book": "kahneman-2011",
+   "chapter": "Choices, Values, and Frames",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-incentives": {
+      "verdict": "partial",
+      "section_quote": "Frames",
+      "concept_quote": "framing"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00036876,
+   "usage": {
+    "prompt_tokens": 513,
+    "completion_tokens": 951,
+    "total_tokens": 1464,
+    "cost": 0.00036876,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00036876,
+     "upstream_inference_prompt_cost": 0.00003591,
+     "upstream_inference_completions_cost": 0.00033285
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 878,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:58Z"
+  },
+  "a3b54434444ccfe324d81e80ed465b1d7c8be23acbacf00fbd74ac1c7346ecbd": {
+   "book": "diamond-2005",
+   "chapter": "Bottom up, top down * New Guinea highlands * Tilknnia Chapter 12: China, Lurching Giant",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "mentions",
+      "section_quote": "Bottom up, top down",
+      "concept_quote": "Causes interact"
+     },
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000497978,
+   "usage": {
+    "prompt_tokens": 676,
+    "completion_tokens": 1335,
+    "total_tokens": 2011,
+    "cost": 0.000497978,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000497978,
+     "upstream_inference_prompt_cost": 0.000030728,
+     "upstream_inference_completions_cost": 0.00046725
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1233,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:14Z"
+  },
+  "a77ff7f746afa706d4c472d0cbd006c8038d9180ca962abe39bcda6aab240a1f": {
+   "book": "kahneman-2011",
+   "chapter": "Attention and Effort",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "partial",
+      "section_quote": "Attention",
+      "concept_quote": "limited time and attention"
+     },
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00025123,
+   "usage": {
+    "prompt_tokens": 679,
+    "completion_tokens": 582,
+    "total_tokens": 1261,
+    "cost": 0.00025123,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00025123,
+     "upstream_inference_prompt_cost": 0.00004753,
+     "upstream_inference_completions_cost": 0.0002037
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 502,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:35Z"
+  },
+  "a8d53314f78edcf3e15cc64129b55cbdfc90778b95f7f32317359f97c5909ecb": {
+   "book": "diamond-2005",
+   "chapter": "Introduction * The most serious problems \" If we don't solve them... a Life in Los Angeles \" One-liner objections \" The past and the present * Reasons for hope \" Acknowledgments",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00031535,
+   "usage": {
+    "prompt_tokens": 520,
+    "completion_tokens": 797,
+    "total_tokens": 1317,
+    "cost": 0.00031535,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00031535,
+     "upstream_inference_prompt_cost": 0.0000364,
+     "upstream_inference_completions_cost": 0.00027895
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 733,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:26Z"
+  },
+  "a9ae870a15b2ff1d2fce7be79a54fbfdcc10220f0b5f860de4011b4de96400d0": {
+   "book": "kahneman-2011",
+   "chapter": "Availability, Emotion, and Risk",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "loss-aversion/la-not-same": {
+      "verdict": "mentions",
+      "section_quote": "Risk",
+      "concept_quote": "risk aversion"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00029827,
+   "usage": {
+    "prompt_tokens": 706,
+    "completion_tokens": 711,
+    "total_tokens": 1417,
+    "cost": 0.00029827,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00029827,
+     "upstream_inference_prompt_cost": 0.00004942,
+     "upstream_inference_completions_cost": 0.00024885
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 631,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:42Z"
+  },
+  "aacf486e3c57d3faeda3595799b60b55f2fed70da89e8a74a77b7fae7f1e7dac": {
+   "book": "axelrod-2006",
+   "chapter": "The Success of TIT FOR TAT in Computer Tournaments",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-puzzle": {
+      "verdict": "partial",
+      "section_quote": "The Success of TIT FOR TAT",
+      "concept_quote": "costly behaviour like helping persist"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00041986,
+   "usage": {
+    "prompt_tokens": 518,
+    "completion_tokens": 1096,
+    "total_tokens": 1614,
+    "cost": 0.00041986,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00041986,
+     "upstream_inference_prompt_cost": 0.00003626,
+     "upstream_inference_completions_cost": 0.0003836
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1044,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:23Z"
+  },
+  "ac95081cda19f23ae9618ffec42c5dd8de9d0dc58fe9a29233d42c672237e136": {
+   "book": "duhigg-2012",
+   "chapter": "How Target Knows What You Want Before You Do: When Companies Predict (and Manipulate) Habits",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-form": {
+      "verdict": "mentions",
+      "section_quote": "Habits",
+      "concept_quote": "How a habit forms"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00034867,
+   "usage": {
+    "prompt_tokens": 526,
+    "completion_tokens": 891,
+    "total_tokens": 1417,
+    "cost": 0.00034867,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00034867,
+     "upstream_inference_prompt_cost": 0.00003682,
+     "upstream_inference_completions_cost": 0.00031185
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 812,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:03Z"
+  },
+  "af9d873fbf58c65763a6f4c3079baa559511a281ee719e63f22b6321dedf2cd5": {
+   "book": "kahneman-2011",
+   "chapter": "Judgment Under Uncertainty",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-shortcuts": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00055013,
+   "usage": {
+    "prompt_tokens": 544,
+    "completion_tokens": 1463,
+    "total_tokens": 2007,
+    "cost": 0.00055013,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00055013,
+     "upstream_inference_prompt_cost": 0.00003808,
+     "upstream_inference_completions_cost": 0.00051205
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1381,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:19Z"
+  },
+  "b282a7d230343647c6e556ca96ca2f939a23b110a21d749232bc1a030a22f014": {
+   "book": "kahneman-2011",
+   "chapter": "Anchors",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "mentions",
+      "section_quote": "Anchors",
+      "concept_quote": "shortcut"
+     },
+     "behavioral-economics/be-incentives": {
+      "verdict": "mentions",
+      "section_quote": "Anchors",
+      "concept_quote": "reference points"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000439248,
+   "usage": {
+    "prompt_tokens": 677,
+    "completion_tokens": 1167,
+    "total_tokens": 1844,
+    "cost": 0.000439248,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000439248,
+     "upstream_inference_prompt_cost": 0.000030798,
+     "upstream_inference_completions_cost": 0.00040845
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1066,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:42Z"
+  },
+  "b356f46a8022e37c325d4d2965a2d7248b2fdb951ac33f3ea76913f658701a7f": {
+   "book": "duhigg-2012",
+   "chapter": "Starbucks and the Habit of Success: When Willpower Becomes Automatic",
+   "outcome": "ok",
+   "offered": 3,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-form": {
+      "verdict": "partial",
+      "section_quote": "When Willpower Becomes Automatic",
+      "concept_quote": "willpower alone is a weak lever"
+     },
+     "science-of-habits/hb-time": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-what": {
+      "verdict": "mentions",
+      "section_quote": "Becomes Automatic",
+      "concept_quote": "how readily the action starts without conscious effort"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00045164,
+   "usage": {
+    "prompt_tokens": 937,
+    "completion_tokens": 1103,
+    "total_tokens": 2040,
+    "cost": 0.00045164,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00045164,
+     "upstream_inference_prompt_cost": 0.00006559,
+     "upstream_inference_completions_cost": 0.00038605
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 995,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:21Z"
+  },
+  "b44487d0d33cd009c094751ea9ce4234019e94d867886c36f1bef4da4e4dc668": {
+   "book": "diamond-2005",
+   "chapter": "Further Readings",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00016394,
+   "usage": {
+    "prompt_tokens": 497,
+    "completion_tokens": 369,
+    "total_tokens": 866,
+    "cost": 0.00016394,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016394,
+     "upstream_inference_prompt_cost": 0.00003479,
+     "upstream_inference_completions_cost": 0.00012915
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 310,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:16Z"
+  },
+  "b4f0a27c0702f143a9af88646bb972166a3ce5cb10a88774027083fccc0be728": {
+   "book": "diamond-2005",
+   "chapter": "Chapter 1: Under Montana's Big Sky",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00018592,
+   "usage": {
+    "prompt_tokens": 661,
+    "completion_tokens": 399,
+    "total_tokens": 1060,
+    "cost": 0.00018592,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00018592,
+     "upstream_inference_prompt_cost": 0.00004627,
+     "upstream_inference_completions_cost": 0.00013965
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 342,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:04Z"
+  },
+  "b6e0d36916c864dae27ccac1f91e8a90a44e31f629f44fdb6a49dcfb31760c02": {
+   "book": "diamond-2005",
+   "chapter": "Introduction to the end * Deforestation � Soil and turf damage � The Inuit's predecessors � Inuit subsistence a Inuit/Norse relations * The end a Ultimate causes of the end � Chapter 9: Opposite Paths to Success",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "partial",
+      "section_quote": "Ultimate causes of the end",
+      "concept_quote": "Causes interact"
+     },
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "partial",
+      "section_quote": "Opposite Paths to Success",
+      "concept_quote": "distinct pathways"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000550548,
+   "usage": {
+    "prompt_tokens": 697,
+    "completion_tokens": 1481,
+    "total_tokens": 2178,
+    "cost": 0.000550548,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000550548,
+     "upstream_inference_prompt_cost": 0.000032198,
+     "upstream_inference_completions_cost": 0.00051835
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1402,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:12Z"
+  },
+  "b8c5c91ffd7084fb973cc3f3d340a46052514b4eda62989d8ca0173685236261": {
+   "book": "kahneman-2011",
+   "chapter": "Expert Intuition: When Can We Trust It?",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-labels": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000198378,
+   "usage": {
+    "prompt_tokens": 751,
+    "completion_tokens": 464,
+    "total_tokens": 1215,
+    "cost": 0.000198378,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000198378,
+     "upstream_inference_prompt_cost": 0.000035978,
+     "upstream_inference_completions_cost": 0.0001624
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 387,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:46Z"
+  },
+  "b8e3c9e38f72e7cc603f7c493fd6e2824fbe0f08341cb7db21142f9e09e31cbb": {
+   "book": "doidge-2007",
+   "chapter": "Imagination : how thinking makes it so",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-both-ways": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-specific": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00016044,
+   "usage": {
+    "prompt_tokens": 702,
+    "completion_tokens": 318,
+    "total_tokens": 1020,
+    "cost": 0.00016044,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016044,
+     "upstream_inference_prompt_cost": 0.00004914,
+     "upstream_inference_completions_cost": 0.0001113
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 246,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:30Z"
+  },
+  "bb500b8d9bc3c8ce129930531d95404657a88245a54d42d67dad9865463413f5": {
+   "book": "duhigg-2012",
+   "chapter": "The Neurology of Free Will: Are We Responsible for Our Habits?",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-form": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00036043,
+   "usage": {
+    "prompt_tokens": 519,
+    "completion_tokens": 926,
+    "total_tokens": 1445,
+    "cost": 0.00036043,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00036043,
+     "upstream_inference_prompt_cost": 0.00003633,
+     "upstream_inference_completions_cost": 0.0003241
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 864,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:03Z"
+  },
+  "bf1fb2989e5be46283af8aeecdb77548ef2682c0b672b61b316351ecc40663f9": {
+   "book": "diamond-2005",
+   "chapter": "Stan Falkow's story - Montana and me � Why begin with Montana? � Montana's economic history . Mining � Forests \" Soil * Water * Native and non-native species * Differing visions * Attitudes towards regulation \" Rick Laible's story",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00023212,
+   "usage": {
+    "prompt_tokens": 681,
+    "completion_tokens": 527,
+    "total_tokens": 1208,
+    "cost": 0.00023212,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00023212,
+     "upstream_inference_prompt_cost": 0.00004767,
+     "upstream_inference_completions_cost": 0.00018445
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 454,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:05Z"
+  },
+  "c2f25f04ad84551f19bbf305427e5b1f3889c945d1c6278a8a545d85a4c61821": {
+   "book": "diamond-2005",
+   "chapter": "Road map for success , Failure to anticipate � Failure to perceive � Rational bad behavior * Disastrous values * Other irrational failures * Unsuccessful solutions * Signs of hope � Chapter 15: Big Businesses and the Environment: Different Conditions, Different Outcomes",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "mentions",
+      "section_quote": "Different Conditions, Different Outcomes",
+      "concept_quote": "distinct pathways"
+     },
+     "why-civilizations-collapse/cc-today": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000372118,
+   "usage": {
+    "prompt_tokens": 678,
+    "completion_tokens": 975,
+    "total_tokens": 1653,
+    "cost": 0.000372118,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000372118,
+     "upstream_inference_prompt_cost": 0.000030868,
+     "upstream_inference_completions_cost": 0.00034125
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 906,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:15Z"
+  },
+  "c975b40432b1142cbe30e458f3a5543a8964d81c7f701611f5b7bb2b8a2c3526": {
+   "book": "kahneman-2011",
+   "chapter": "Frames and Reality",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-framing": {
+      "verdict": "covers",
+      "section_quote": "Frames",
+      "concept_quote": "different frame"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000236808,
+   "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 584,
+    "total_tokens": 1284,
+    "cost": 0.000236808,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000236808,
+     "upstream_inference_prompt_cost": 0.000032408,
+     "upstream_inference_completions_cost": 0.0002044
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 502,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:54Z"
+  },
+  "c9d407d8a8ae04027d3dff5ececa32b03de2c2a8ed36faec2fbd48675b45e1b8": {
+   "book": "doidge-2007",
+   "chapter": "Redesigning the brain : a scientist changes brains to sharpen perception and memory, increase speed of thought, and heal learning problems",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-both-ways": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00026117,
+   "usage": {
+    "prompt_tokens": 771,
+    "completion_tokens": 592,
+    "total_tokens": 1363,
+    "cost": 0.00026117,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00026117,
+     "upstream_inference_prompt_cost": 0.00005397,
+     "upstream_inference_completions_cost": 0.0002072
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 514,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:28Z"
+  },
+  "cc95f8447363d8f875e45c3bffab7eb042230eec90b70e2d22d2d38e4534d344": {
+   "book": "axelrod-2006",
+   "chapter": "The Robustness of Reciprocity",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-reciprocity": {
+      "verdict": "covers",
+      "section_quote": "Reciprocity",
+      "concept_quote": "Direct reciprocity"
+     },
+     "evolution-of-cooperation/eoc-routes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00033894,
+   "usage": {
+    "prompt_tokens": 767,
+    "completion_tokens": 815,
+    "total_tokens": 1582,
+    "cost": 0.00033894,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00033894,
+     "upstream_inference_prompt_cost": 0.00005369,
+     "upstream_inference_completions_cost": 0.00028525
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 707,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:26Z"
+  },
+  "cdbbc7b27e96c4905adbaa15642c7cf755561b900a3c30e87bec714bf579c7f7": {
+   "book": "duhigg-2012",
+   "chapter": "The Power of a Crisis: How Leaders Create Habits Through Accident and Design",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-what": {
+      "verdict": "mentions",
+      "section_quote": "Create Habits",
+      "concept_quote": "A habit is a learned link"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00037002,
+   "usage": {
+    "prompt_tokens": 541,
+    "completion_tokens": 949,
+    "total_tokens": 1490,
+    "cost": 0.00037002,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00037002,
+     "upstream_inference_prompt_cost": 0.00003787,
+     "upstream_inference_completions_cost": 0.00033215
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 862,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:01Z"
+  },
+  "ce2276e1557de1e67789444ef9cb3992aaea1a0a29b95aea224d9793bed2d5fe": {
+   "book": "duhigg-2012",
+   "chapter": "Keystone Habits, or the Ballad of Paul O'Neill: Which Habits Matter Most",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-form": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-time": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00029113,
+   "usage": {
+    "prompt_tokens": 739,
+    "completion_tokens": 684,
+    "total_tokens": 1423,
+    "cost": 0.00029113,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00029113,
+     "upstream_inference_prompt_cost": 0.00005173,
+     "upstream_inference_completions_cost": 0.0002394
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 596,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:20Z"
+  },
+  "d044981058a00e7a608e78c2fac04b748fac1d90f59994e1a7bf476f3c9aa881": {
+   "book": "kahneman-2011",
+   "chapter": "The Associative Machine",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00014938,
+   "usage": {
+    "prompt_tokens": 699,
+    "completion_tokens": 287,
+    "total_tokens": 986,
+    "cost": 0.00014938,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00014938,
+     "upstream_inference_prompt_cost": 0.00004893,
+     "upstream_inference_completions_cost": 0.00010045
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 213,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:35Z"
+  },
+  "d17da183efa48767c3f66403d64b28a82684fc5eb889c6780e4e5c15d2d66b7f": {
+   "book": "doidge-2007",
+   "chapter": "Plasticity and the idea of progress",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-both-ways": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "neuroplasticity/np-specific": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000438128,
+   "usage": {
+    "prompt_tokens": 701,
+    "completion_tokens": 1159,
+    "total_tokens": 1860,
+    "cost": 0.000438128,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000438128,
+     "upstream_inference_prompt_cost": 0.000032478,
+     "upstream_inference_completions_cost": 0.00040565
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1063,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:36Z"
+  },
+  "d3e526e0de735df3845c7fb155e4861b9359effa4d7e078a8f7cf60e67e6ffad": {
+   "book": "kahneman-2011",
+   "chapter": "Thinking About Life",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-labels": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00020566,
+   "usage": {
+    "prompt_tokens": 743,
+    "completion_tokens": 439,
+    "total_tokens": 1182,
+    "cost": 0.00020566,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00020566,
+     "upstream_inference_prompt_cost": 0.00005201,
+     "upstream_inference_completions_cost": 0.00015365
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 377,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:54Z"
+  },
+  "d43b330050a38d69220859d5a5bf0ed2ee6b8c651fed6a0588ad5a41ce4298a7": {
+   "book": "duhigg-2012",
+   "chapter": "A Note on Sources",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-context": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-form": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00015624,
+   "usage": {
+    "prompt_tokens": 687,
+    "completion_tokens": 309,
+    "total_tokens": 996,
+    "cost": 0.00015624,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00015624,
+     "upstream_inference_prompt_cost": 0.00004809,
+     "upstream_inference_completions_cost": 0.00010815
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 254,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:03Z"
+  },
+  "d8b0aca8be7be6aaeffa8f79bf336b76ba93c1a11d8d513c4164f4ed274f0fca": {
+   "book": "diamond-2005",
+   "chapter": "The quarry's mysteries m Easter's geography and history People and food * Chiefs, clans, and commoners \" Platforms and statues * Carving, transporting, erecting * The vanished forest � Consequences for society * Europeans and explanations � Why was Easter fragile? \" Easter as metaphor * Chapter 3: The Last People Alive: Pitcairn and Henderson Islands",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "partial",
+      "section_quote": "The vanished forest",
+      "concept_quote": "Environmental stress"
+     },
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "mentions",
+      "section_quote": "Pitcairn and Henderson Islands",
+      "concept_quote": "Comparing cases"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000420208,
+   "usage": {
+    "prompt_tokens": 725,
+    "completion_tokens": 1103,
+    "total_tokens": 1828,
+    "cost": 0.000420208,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000420208,
+     "upstream_inference_prompt_cost": 0.000034158,
+     "upstream_inference_completions_cost": 0.00038605
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1025,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:08Z"
+  },
+  "daa3b07d5be270f3db12b3445115e0d18bd58ed450242e7e8eae275540b28c78": {
+   "book": "kahneman-2011",
+   "chapter": "A Machine for Jumping to Conclusions",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-shortcuts": {
+      "verdict": "partial",
+      "section_quote": "Jumping to Conclusions",
+      "concept_quote": "mental shortcut"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000358118,
+   "usage": {
+    "prompt_tokens": 738,
+    "completion_tokens": 923,
+    "total_tokens": 1661,
+    "cost": 0.000358118,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000358118,
+     "upstream_inference_prompt_cost": 0.000035068,
+     "upstream_inference_completions_cost": 0.00032305
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 827,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:40Z"
+  },
+  "de812ce82b5508e7a90e12135822af0999fb62578d881cf3e1405da0becf6609": {
+   "book": "kahneman-2011",
+   "chapter": "Keeping Score",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-base-rates": {
+      "verdict": "mentions",
+      "section_quote": "Keeping Score",
+      "concept_quote": "Count people"
+     },
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00033194,
+   "usage": {
+    "prompt_tokens": 562,
+    "completion_tokens": 836,
+    "total_tokens": 1398,
+    "cost": 0.00033194,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00033194,
+     "upstream_inference_prompt_cost": 0.00003934,
+     "upstream_inference_completions_cost": 0.0002926
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 766,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:53Z"
+  },
+  "e03efe2331d68985f8ebef620ffd12f6cdfb64aecf7923a804382489e969ac52": {
+   "book": "axelrod-2006",
+   "chapter": "The Chronology of Cooperation",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-puzzle": {
+      "verdict": "mentions",
+      "section_quote": "Cooperation",
+      "concept_quote": "evolution of cooperation"
+     },
+     "evolution-of-cooperation/eoc-routes": {
+      "verdict": "mentions",
+      "section_quote": "Cooperation",
+      "concept_quote": "routes to cooperation"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00036673,
+   "usage": {
+    "prompt_tokens": 744,
+    "completion_tokens": 899,
+    "total_tokens": 1643,
+    "cost": 0.00036673,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00036673,
+     "upstream_inference_prompt_cost": 0.00005208,
+     "upstream_inference_completions_cost": 0.00031465
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 788,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:23Z"
+  },
+  "e24233c3e0f3113e4842baa008f8a25da6f8a2cf0282b80bc586dbc73fe960c7": {
+   "book": "axelrod-2006",
+   "chapter": "The Problem of Cooperation",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "evolution-of-cooperation/eoc-models": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "evolution-of-cooperation/eoc-puzzle": {
+      "verdict": "covers",
+      "section_quote": "The Problem of Cooperation",
+      "concept_quote": "Why helping is a puzzle"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00026999,
+   "usage": {
+    "prompt_tokens": 702,
+    "completion_tokens": 631,
+    "total_tokens": 1333,
+    "cost": 0.00026999,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00026999,
+     "upstream_inference_prompt_cost": 0.00004914,
+     "upstream_inference_completions_cost": 0.00022085
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 560,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:22Z"
+  },
+  "e2b1d6b36cd3df183649dd75b4bb3404cabece4cd3abc416de47685485b9ad52": {
+   "book": "duhigg-2012",
+   "chapter": "The Neurology of Free Will: Are We Responsible for Our Habits?",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "science-of-habits/hb-context": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "science-of-habits/hb-what": {
+      "verdict": "mentions",
+      "section_quote": "Are We Responsible for Our Habits?",
+      "concept_quote": "habit impulse can still be resisted"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00034846,
+   "usage": {
+    "prompt_tokens": 718,
+    "completion_tokens": 852,
+    "total_tokens": 1570,
+    "cost": 0.00034846,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00034846,
+     "upstream_inference_prompt_cost": 0.00005026,
+     "upstream_inference_completions_cost": 0.0002982
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 747,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:23Z"
+  },
+  "e3c338b17d5f55de7f4cf9495163a0915e4f1cfcef5c4e9b9f619a0dbbb4c4d9": {
+   "book": "kahneman-2011",
+   "chapter": "Experienced Well-Being",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00016751,
+   "usage": {
+    "prompt_tokens": 548,
+    "completion_tokens": 369,
+    "total_tokens": 917,
+    "cost": 0.00016751,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016751,
+     "upstream_inference_prompt_cost": 0.00003836,
+     "upstream_inference_completions_cost": 0.00012915
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 296,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:55Z"
+  },
+  "e78d02512412c8b6c000fc0d84e7eff23898187cc0b0d9fe4ce1cfda94751fb0": {
+   "book": "kahneman-2011",
+   "chapter": "Conclusions",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-evidence": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000111508,
+   "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 226,
+    "total_tokens": 926,
+    "cost": 0.000111508,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000111508,
+     "upstream_inference_prompt_cost": 0.000032408,
+     "upstream_inference_completions_cost": 0.0000791
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 150,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:55Z"
+  },
+  "ec1b8f10214ed43c1264df4fe3a8572658749de9ec28501d803a4b3de8d7bff0": {
+   "book": "kahneman-2011",
+   "chapter": "The Science of Availability",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-bounded": {
+      "verdict": "mentions",
+      "section_quote": "Availability",
+      "concept_quote": "shortcut"
+     },
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00032599,
+   "usage": {
+    "prompt_tokens": 677,
+    "completion_tokens": 796,
+    "total_tokens": 1473,
+    "cost": 0.00032599,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00032599,
+     "upstream_inference_prompt_cost": 0.00004739,
+     "upstream_inference_completions_cost": 0.0002786
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 733,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:40Z"
+  },
+  "edb1302b75600ffc8a6c8d4c081b1d38d07197a242ae6f0d9868f98140e28ace": {
+   "book": "doidge-2007",
+   "chapter": "Rejuvenation : the discovery of the neuronal stem cell and lessons for preserving our brains",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-what-changes": {
+      "verdict": "mentions",
+      "section_quote": "neuronal stem cell",
+      "concept_quote": "Synapses can be added"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.0004872,
+   "usage": {
+    "prompt_tokens": 530,
+    "completion_tokens": 1286,
+    "total_tokens": 1816,
+    "cost": 0.0004872,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0004872,
+     "upstream_inference_prompt_cost": 0.0000371,
+     "upstream_inference_completions_cost": 0.0004501
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1238,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:14Z"
+  },
+  "f0e3a3bc10c24b3950bda6966522636fa5be58294efc1c2a4ad7c7042e9b0ab6": {
+   "book": "kahneman-2011",
+   "chapter": "Answering an Easier Question",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-shortcuts": {
+      "verdict": "covers",
+      "section_quote": "Answering an Easier Question",
+      "concept_quote": "answers a hard question using an easy cue"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00024003,
+   "usage": {
+    "prompt_tokens": 544,
+    "completion_tokens": 577,
+    "total_tokens": 1121,
+    "cost": 0.00024003,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00024003,
+     "upstream_inference_prompt_cost": 0.00003808,
+     "upstream_inference_completions_cost": 0.00020195
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 524,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:14Z"
+  },
+  "f14dfa4c731924711a1c3a0932d556eebc429f83d85ad8b2195da661f20d1043": {
+   "book": "kahneman-2011",
+   "chapter": "The Endowment Effect",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "loss-aversion/la-not-same": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00021805,
+   "usage": {
+    "prompt_tokens": 515,
+    "completion_tokens": 520,
+    "total_tokens": 1035,
+    "cost": 0.00021805,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00021805,
+     "upstream_inference_prompt_cost": 0.00003605,
+     "upstream_inference_completions_cost": 0.000182
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 485,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T21:26:16Z"
+  },
+  "f272c035a250ad609455214481e0e2ea9d129471be339499eae71f1e7ad09057": {
+   "book": "diamond-2005",
+   "chapter": "Chapter 2: Twilight at Easter",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000188088,
+   "usage": {
+    "prompt_tokens": 659,
+    "completion_tokens": 453,
+    "total_tokens": 1112,
+    "cost": 0.000188088,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000188088,
+     "upstream_inference_prompt_cost": 0.000029538,
+     "upstream_inference_completions_cost": 0.00015855
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 382,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:06Z"
+  },
+  "f368b90dd59e40249cd981f203a1ab1dcf9241f4ba7d3c3d497546fbcee19ad1": {
+   "book": "kahneman-2011",
+   "chapter": "Rare Events",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-base-rates": {
+      "verdict": "partial",
+      "section_quote": "Rare Events",
+      "concept_quote": "When something is rare"
+     },
+     "cognitive-biases/cb-shortcuts": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00034335,
+   "usage": {
+    "prompt_tokens": 735,
+    "completion_tokens": 834,
+    "total_tokens": 1569,
+    "cost": 0.00034335,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00034335,
+     "upstream_inference_prompt_cost": 0.00005145,
+     "upstream_inference_completions_cost": 0.0002919
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 730,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:52Z"
+  },
+  "f5408ddacfe1cad4daf0e318c11721359765823c23fed4340d8e251714eded81": {
+   "book": "kahneman-2011",
+   "chapter": "Judgment Under Uncertainty",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "cognitive-biases/cb-framing": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-labels": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.000337818,
+   "usage": {
+    "prompt_tokens": 743,
+    "completion_tokens": 864,
+    "total_tokens": 1607,
+    "cost": 0.000337818,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 244,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000337818,
+     "upstream_inference_prompt_cost": 0.000035418,
+     "upstream_inference_completions_cost": 0.0003024
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 802,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:57Z"
+  },
+  "f81680c9a8d965aa3c769e57e7a4a3c2a9fedbb901a87f8714eb627d0511fec4": {
+   "book": "doidge-2007",
+   "chapter": "Pain : the dark side of plasticity",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-both-ways": {
+      "verdict": "partial",
+      "section_quote": "the dark side of plasticity",
+      "concept_quote": "maladaptive change"
+     },
+     "neuroplasticity/np-what-changes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00055125,
+   "usage": {
+    "prompt_tokens": 710,
+    "completion_tokens": 1433,
+    "total_tokens": 2143,
+    "cost": 0.00055125,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00055125,
+     "upstream_inference_prompt_cost": 0.0000497,
+     "upstream_inference_completions_cost": 0.00050155
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1335,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:32Z"
+  },
+  "f898fb687aeb79345004f78e7ebb2f8c122f5c60c8e787fdfd630a89ee41cbb9": {
+   "book": "kahneman-2011",
+   "chapter": "Reversals",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "behavioral-economics/be-incentives": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "cognitive-biases/cb-framing": {
+      "verdict": "mentions",
+      "section_quote": "Reversals",
+      "concept_quote": "often preferred a gamble"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.0003269,
+   "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 794,
+    "total_tokens": 1494,
+    "cost": 0.0003269,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0003269,
+     "upstream_inference_prompt_cost": 0.000049,
+     "upstream_inference_completions_cost": 0.0002779
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 691,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:53Z"
+  },
+  "fcf68476713ade023aec60889c2deafa074f33e86f05b1e13bd9738c790c0a17": {
+   "book": "doidge-2007",
+   "chapter": "Brain lock unlocked : using plasticity to stop worries, obsessions, compulsions, and bad habits",
+   "outcome": "ok",
+   "offered": 1,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "neuroplasticity/np-what-changes": {
+      "verdict": "mentions",
+      "section_quote": "using plasticity",
+      "concept_quote": "Neuroplasticity"
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00036589,
+   "usage": {
+    "prompt_tokens": 532,
+    "completion_tokens": 939,
+    "total_tokens": 1471,
+    "cost": 0.00036589,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00036589,
+     "upstream_inference_prompt_cost": 0.00003724,
+     "upstream_inference_completions_cost": 0.00032865
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 895,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:21:29Z"
+  },
+  "fe5c30e5a1bce74aa00b8876ef5cbfb8134e5ebaa0e84642d49b3bba65971b64": {
+   "book": "diamond-2005",
+   "chapter": "List of Maps",
+   "outcome": "ok",
+   "offered": 2,
+   "dropped": 0,
+   "output": {
+    "verdicts": {
+     "why-civilizations-collapse/cc-causes": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     },
+     "why-civilizations-collapse/cc-compare": {
+      "verdict": "none",
+      "section_quote": "",
+      "concept_quote": ""
+     }
+    },
+    "dropped": []
+   },
+   "cost_usd": 0.00015316,
+   "usage": {
+    "prompt_tokens": 653,
+    "completion_tokens": 307,
+    "total_tokens": 960,
+    "cost": 0.00015316,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00015316,
+     "upstream_inference_prompt_cost": 0.00004571,
+     "upstream_inference_completions_cost": 0.00010745
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 248,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "judged_at": "2026-12-26T23:22:04Z"
+  }
+ }
+}

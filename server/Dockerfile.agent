@@ -37,6 +37,9 @@ RUN set -eux; \
 COPY reports /study/reports
 COPY research_notes /study/research_notes
 COPY server/tutor-instructions.md /etc/rabbit-hole/tutor-instructions.md
+# NOT the module-builder instructions (server/studio-instructions.md): the backend sends them inside
+# studio turns only (server/studio.go), so a tutor chat never carries them. The opencode config's
+# `instructions` lists tutor-instructions.md alone.
 COPY server/agent-entrypoint.sh /usr/local/bin/agent-entrypoint.sh
 
 ENV HOME=/data/home \

@@ -260,7 +260,7 @@ def t_completion_marks_home(page):
     check(page.inner_text("#progress-count").strip().startswith("0 /"), f"progress starts at {page.inner_text('#progress-count')}")
     # The denominator, the home grid and the lesson registry must all count the same topics (no hardcoded total).
     n_cards = page.locator("#topic-grid [data-topic]").count()
-    n_topics, n_lessons = page.evaluate("[topics.length, Object.keys(window.lessonData).length]")
+    n_topics, n_lessons = page.evaluate("[topics.length, Object.keys(window.lessonData).length - sectionLessons.length]")
     check(n_cards == n_topics == n_lessons and page.inner_text("#progress-count").strip() == f"0 / {n_topics}",
           f"home counts disagree: {n_cards} cards, {n_topics} topics, {n_lessons} lessons, progress '{page.inner_text('#progress-count')}'")
     card(page, "game-theory").click()

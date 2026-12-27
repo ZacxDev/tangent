@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<zs:searchRetrieveResponse xmlns:zs="http://www.loc.gov/zing/srw/"><zs:version>1.1</zs:version><zs:numberOfRecords>1</zs:numberOfRecords><zs:records><zs:record><zs:recordSchema>marcxml</zs:recordSchema><zs:recordPacking>xml</zs:recordPacking><zs:recordData><record xmlns="http://www.loc.gov/MARC21/slim">
+  <leader>03659cam a2200385 a 4500</leader>
+  <controlfield tag="001">14509798</controlfield>
+  <controlfield tag="005">20250607014009.5</controlfield>
+  <controlfield tag="008">060821s2007    nyu      b    001 0 eng  </controlfield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">14509798</subfield>
+  </datafield>
+  <datafield tag="906" ind1=" " ind2=" ">
+    <subfield code="a">7</subfield>
+    <subfield code="b">cbc</subfield>
+    <subfield code="c">orignew</subfield>
+    <subfield code="d">1</subfield>
+    <subfield code="e">ocip</subfield>
+    <subfield code="f">20</subfield>
+    <subfield code="g">y-gencatlg</subfield>
+  </datafield>
+  <datafield tag="925" ind1="0" ind2=" ">
+    <subfield code="a">acquire</subfield>
+    <subfield code="b">2 shelf copies</subfield>
+    <subfield code="x">policy default</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="a">pc22 2006-08-21 to ASCD</subfield>
+    <subfield code="c">jb14 2006-08-23; to subj. cat.</subfield>
+    <subfield code="d">jc02 2006-08-24</subfield>
+    <subfield code="e">jc02 2006-08-24 to Dewey</subfield>
+    <subfield code="a">aa27 2006-08-25</subfield>
+    <subfield code="a">ps14 2007-05-23 1 copy rec'd., to CIP ver.</subfield>
+    <subfield code="f">pv06 2007-05-30 Z-CipVer</subfield>
+    <subfield code="a">ld11 2007-06-25 copy 2 added</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="a">LCAP batch update 2025-06-01-04:00: LCAPM-644</subfield>
+  </datafield>
+  <datafield tag="010" ind1=" " ind2=" ">
+    <subfield code="a">  2006049224</subfield>
+  </datafield>
+  <datafield tag="020" ind1=" " ind2=" ">
+    <subfield code="a">067003830X</subfield>
+  </datafield>
+  <datafield tag="020" ind1=" " ind2=" ">
+    <subfield code="a">9780670038305</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)71189897</subfield>
+  </datafield>
+  <datafield tag="040" ind1=" " ind2=" ">
+    <subfield code="a">DLC</subfield>
+    <subfield code="c">DLC</subfield>
+    <subfield code="d">BAKER</subfield>
+    <subfield code="d">C#P</subfield>
+    <subfield code="d">NSB</subfield>
+    <subfield code="d">YDXCP</subfield>
+    <subfield code="d">BTCTA</subfield>
+    <subfield code="d">BUR</subfield>
+    <subfield code="d">VP@</subfield>
+    <subfield code="d">DLC</subfield>
+  </datafield>
+  <datafield tag="050" ind1="0" ind2="0">
+    <subfield code="a">QP363.3</subfield>
+    <subfield code="b">.D65 2007</subfield>
+  </datafield>
+  <datafield tag="082" ind1="0" ind2="0">
+    <subfield code="a">612.8</subfield>
+    <subfield code="2">22</subfield>
+  </datafield>
+  <datafield tag="100" ind1="1" ind2=" ">
+    <subfield code="a">Doidge, Norman.</subfield>
+  </datafield>
+  <datafield tag="245" ind1="1" ind2="4">
+    <subfield code="a">The brain that changes itself :</subfield>
+    <subfield code="b">stories of personal triumph from the frontiers of brain science /</subfield>
+    <subfield code="c">Norman Doidge.</subfield>
+  </datafield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">New York :</subfield>
+    <subfield code="b">Viking,</subfield>
+    <subfield code="c">2007.</subfield>
+  </datafield>
+  <datafield tag="300" ind1=" " ind2=" ">
+    <subfield code="a">xvi, 427 p. ;</subfield>
+    <subfield code="c">24 cm.</subfield>
+  </datafield>
+  <datafield tag="336" ind1=" " ind2=" ">
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
+  </datafield>
+  <datafield tag="337" ind1=" " ind2=" ">
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
+    <subfield code="2">rdamedia</subfield>
+  </datafield>
+  <datafield tag="338" ind1=" " ind2=" ">
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
+    <subfield code="2">rdacarrier</subfield>
+  </datafield>
+  <datafield tag="504" ind1=" " ind2=" ">
+    <subfield code="a">Includes bibliographical references (p. [323]-408) and index.</subfield>
+  </datafield>
+  <datafield tag="505" ind1="0" ind2=" ">
+    <subfield code="a">A woman perpetually falling : rescued by the man who discovered the plasticity of our senses -- Building herself a better brain : a woman labeled "retarded" discovers how to heal herself -- Redesigning the brain : a scientist changes brains to sharpen perception and memory, increase speed of thought, and heal learning problems -- Acquiring tastes and loves : what neuroplasticity teaches about sexual attraction and love -- Midnight resurrections : stroke victims learn to move and speak again -- Brain lock unlocked : using plasticity to stop worries, obsessions, compulsions, and bad habits -- Pain : the dark side of plasticity -- Imagination : how thinking makes it so -- Turning our ghosts into ancestors : psychoanalysis as a neuroplastic therapy -- Rejuvenation : the discovery of the neuronal stem cell and lessons for preserving our brains -- More than the sum of her parts : a woman shows us how radically plastic the brain can be -- The culturally modified brain -- Plasticity and the idea of progress.</subfield>
+  </datafield>
+  <datafield tag="520" ind1=" " ind2=" ">
+    <subfield code="a">A new science called neuroplasticity is overthrowing the old notion that the human brain is immutable. Psychoanalyst Doidge traveled the country to meet both the brilliant scientists championing neuroplasticity and the people whose lives they've transformed--people whose mental limitations or brain damage were seen as unalterable. We see a woman born with half a brain that rewired itself to work as a whole, blind people who learn to see, learning disorders cured, IQs raised, aging brains rejuvenated, stroke patients learning to speak, children with cerebral palsy learning to move with more grace, depression and anxiety disorders successfully treated, and lifelong character traits changed. Using these stories to probe mysteries of the body, emotion, love, sex, culture, and education, Dr. Doidge has written an inspiring book that will permanently alter the way we look at our brains, human nature, and human potential.--From publisher description.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Neuroplasticity.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Brain damage</subfield>
+    <subfield code="x">Patients</subfield>
+    <subfield code="x">Rehabilitation.</subfield>
+  </datafield>
+  <datafield tag="856" ind1="4" ind2="2">
+    <subfield code="3">Publisher description</subfield>
+    <subfield code="u">http://www.loc.gov/catdir/enhancements/fy0728/2006049224-d.html</subfield>
+  </datafield>
+  <datafield tag="856" ind1="4" ind2="2">
+    <subfield code="3">Contributor biographical information</subfield>
+    <subfield code="u">http://www.loc.gov/catdir/enhancements/fy0728/2006049224-b.html</subfield>
+  </datafield>
+  <datafield tag="856" ind1="4" ind2="1">
+    <subfield code="3">Sample text</subfield>
+    <subfield code="u">http://www.loc.gov/catdir/enhancements/fy1505/2006049224-s.html</subfield>
+  </datafield>
+</record></zs:recordData><zs:recordPosition>1</zs:recordPosition></zs:record></zs:records><zs:echoedSearchRetrieveRequest><zs:version>1.1</zs:version><zs:query>bath.lccn=2006049224</zs:query><zs:maximumRecords>1</zs:maximumRecords><zs:recordPacking>xml</zs:recordPacking><zs:recordSchema>marcxml</zs:recordSchema></zs:echoedSearchRetrieveRequest></zs:searchRetrieveResponse>

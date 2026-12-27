@@ -1,6 +1,6 @@
 // Every narration line of the app, with the EXACT text the page shows for it.
 //
-// The ids and their source fields come from tests/validate-lessons.mjs `narrationBlocks` (one rule,
+// The ids and their source fields come from lib/lesson-validator.mjs `narrationBlocks` (one rule,
 // one place: the validator already owns the id scheme documented in lesson-data.js). The on-page
 // text is produced by running the ENGINE's own `plainEmphasis` (lesson-engine.js, with app.js's own
 // `escapeHTML`) and taking the textContent of its HTML — so narrated text == on-page text by
@@ -10,7 +10,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { loadLessons, narrationBlocks } from '../../tests/validate-lessons.mjs';
+import { loadLessons, narrationBlocks } from '../../lib/lesson-validator.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 

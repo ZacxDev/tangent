@@ -9,9 +9,12 @@
 //	/auth/v1/*                   allowlisted reverse proxy to GoTrue (gotrue_proxy.go)
 //	GET  /api/health             {"chat":bool,"dictation":bool,"progress":bool}
 //	POST /api/chat               {slug,question,highlight,context} -> 202 {turn}
+//	                             (slug `claim--<id>`: a side-section claim's thread, claim_chat.go)
 //	GET  /api/stream?slug=       SSE of the user's thread on the topic (hub.go)
 //	POST /api/stop               {slug}
 //	GET  /api/threads?slug=      the user's history on the topic
+//	GET  /api/studio             the module studio's state (studio.go); slug `studio` is its thread
+//	POST /api/studio/cancel      cancel the learner's running module build
 //	POST /api/stt                multipart `audio` -> {text}
 //	GET|PUT /api/progress        the user's merged progress (progress.go)
 //
@@ -22,9 +25,11 @@
 // Every POST also needs the header `X-RH-Chat: 1` — a custom header a cross-site form or
 // simple request cannot send.
 //
-// LLM proxy port (LLM_LISTEN): POST /llm/v1/{chat/completions,responses} (llmproxy.go).
+// LLM proxy port (LLM_LISTEN): POST /llm/v1/{chat/completions,responses} (llmproxy.go), and, when
+// AGENT_TOOLS_TOKEN is set, the module-builder MCP endpoint /agent/mcp (agenttools.go).
 //
-// MCP port (MCP_LISTEN, only when MCP_TOKEN is set): read-only MCP server at /mcp (mcp.go).
+// MCP port (MCP_LISTEN, only when MCP_TOKEN is set): read-only MCP server at /mcp (mcp.go) and the owner API
+// at /owner/ (owner.go).
 package main
 
 import (
@@ -34,12 +39,14 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"math"
 	"net"
 	"net/http"
 	"net/url"
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -50,6 +57,8 @@ type config struct {
 	OpencodeURL, OpencodePassword string
 	Workspace                     string
 	TurnDeadline                  time.Duration
+	BuildDeadline                 time.Duration // BUILD_DEADLINE: a studio (module build) turn's deadline
+	BuildIdleTimeout              time.Duration // BUILD_IDLE_TIMEOUT: an open build with no turn and no activity this long is closed (studio.go)
 	STTURL, STTToken              string
 	OpenRouterKey, LLMProxyToken  string
 	LLMUpstream, Model            string
@@ -60,7 +69,17 @@ type config struct {
 	ChatAllowedUsers              string
 	MCPListen, MCPToken           string // mcp.go; MCP_TOKEN unset = no MCP listener
 	StudyIndex                    string
-	SiteURL                       string // SITE_URL: public origin, no trailing slash; "" = none
+	SiteURL                       string        // SITE_URL: public origin, no trailing slash; "" = none
+	BuildCapUSD                   float64       // BUILD_CAP_USD: hard spend cap per module build (budget.go)
+	PriceRefresh                  time.Duration // PRICE_REFRESH: how often model prices are re-fetched
+	ReviewModel                   string        // REVIEW_MODEL: extra model builds may bill (P4 reviewer); "" = none
+	AgentToolsToken               string        // AGENT_TOOLS_TOKEN: bearer for /agent/mcp (agenttools.go); "" = endpoint off
+	ModuleValidatorDir            string        // MODULE_VALIDATOR_DIR: lib/validate-module.mjs + app.js + lesson-engine.js + static-slugs.txt
+	NodeBin                       string        // NODE_BIN: the node binary that runs the validator
+	BookLoCSRUHTTP                bool          // BOOK_LOC_SRU_HTTP=1: ask LoC's plain-HTTP SRU gateway (lx2.loc.gov:210) instead of https lccn.loc.gov (bookclient.go)
+	EmbedModel                    string        // EMBED_MODEL: the OpenRouter embedding model for book gap matrices (bookembed.go)
+	BookJobCapUSD                 float64       // BOOK_JOB_CAP_USD: hard spend cap of one book job, embeddings included (bookembed.go)
+	BookJudgeModel                string        // BOOK_JUDGE_MODEL: the book judge (bookjudge.go); default REVIEW_MODEL, else meta/muse-ember-1.1
 }
 
 func env(k, def string) string {
@@ -75,31 +94,63 @@ func loadConfig() config {
 	if err != nil || d <= 0 {
 		log.Fatalf("TURN_DEADLINE: %q is not a positive duration", os.Getenv("TURN_DEADLINE"))
 	}
+	buildDeadline, err := time.ParseDuration(env("BUILD_DEADLINE", "45m"))
+	if err != nil || buildDeadline <= 0 {
+		log.Fatalf("BUILD_DEADLINE: %q is not a positive duration", os.Getenv("BUILD_DEADLINE"))
+	}
+	buildIdle, err := time.ParseDuration(env("BUILD_IDLE_TIMEOUT", "20m"))
+	if err != nil || buildIdle <= 0 {
+		log.Fatalf("BUILD_IDLE_TIMEOUT: %q is not a positive duration", os.Getenv("BUILD_IDLE_TIMEOUT"))
+	}
+	buildCap, err := strconv.ParseFloat(env("BUILD_CAP_USD", "5"), 64)
+	if err != nil || !(buildCap > 0) || math.IsInf(buildCap, 0) {
+		log.Fatalf("BUILD_CAP_USD: %q is not a positive number of dollars", os.Getenv("BUILD_CAP_USD"))
+	}
+	bookJobCap, err := strconv.ParseFloat(env("BOOK_JOB_CAP_USD", strconv.FormatFloat(defaultBookJobCap, 'f', -1, 64)), 64)
+	if err != nil || !(bookJobCap > 0) || math.IsInf(bookJobCap, 0) {
+		log.Fatalf("BOOK_JOB_CAP_USD: %q is not a positive number of dollars", os.Getenv("BOOK_JOB_CAP_USD"))
+	}
+	priceRefresh, err := time.ParseDuration(env("PRICE_REFRESH", "1h"))
+	if err != nil || priceRefresh <= 0 {
+		log.Fatalf("PRICE_REFRESH: %q is not a positive duration", os.Getenv("PRICE_REFRESH"))
+	}
 	return config{
-		Listen:            env("LISTEN", ":8080"),
-		LLMListen:         env("LLM_LISTEN", ""),
-		StaticDir:         env("STATIC_DIR", "."),
-		OpencodeURL:       env("OPENCODE_URL", ""),
-		OpencodePassword:  os.Getenv("OPENCODE_SERVER_PASSWORD"),
-		Workspace:         env("AGENT_WORKSPACE", "/data/workspace"),
-		TurnDeadline:      d,
-		STTURL:            env("STT_URL", ""),
-		STTToken:          os.Getenv("STT_TOKEN"),
-		OpenRouterKey:     os.Getenv("OPENROUTER_API_KEY"),
-		LLMProxyToken:     os.Getenv("LLM_PROXY_TOKEN"),
-		LLMUpstream:       env("LLM_UPSTREAM", "https://openrouter.ai/api/v1"),
-		Model:             env("LLM_MODEL", "openai/gpt-6-luna"),
-		GoTrueURL:         env("GOTRUE_URL", ""),
-		JWTSecret:         os.Getenv("GOTRUE_JWT_SECRET"),
-		JWTAudience:       env("JWT_AUD", "authenticated"),
-		JWTIssuer:         env("JWT_ISSUER", ""),
-		DatabaseURL:       os.Getenv("DATABASE_URL"),
-		LegacyThreadsUser: strings.ToLower(os.Getenv("LEGACY_THREADS_USER")),
-		ChatAllowedUsers:  os.Getenv("CHAT_ALLOWED_USERS"),
-		MCPListen:         env("MCP_LISTEN", ":8092"),
-		MCPToken:          os.Getenv("MCP_TOKEN"),
-		StudyIndex:        env("STUDY_INDEX", "/srv/mcp/study-index.json"),
-		SiteURL:           mustSiteURL(os.Getenv("SITE_URL")),
+		BuildCapUSD:        buildCap,
+		PriceRefresh:       priceRefresh,
+		ReviewModel:        os.Getenv("REVIEW_MODEL"),
+		AgentToolsToken:    os.Getenv("AGENT_TOOLS_TOKEN"),
+		ModuleValidatorDir: env("MODULE_VALIDATOR_DIR", "/srv/validator"),
+		NodeBin:            env("NODE_BIN", "node"),
+		BookLoCSRUHTTP:     os.Getenv("BOOK_LOC_SRU_HTTP") == "1",
+		EmbedModel:         env("EMBED_MODEL", defaultEmbedModel),
+		BookJudgeModel:     env("BOOK_JUDGE_MODEL", env("REVIEW_MODEL", defaultBookJudgeModel)),
+		BookJobCapUSD:      bookJobCap,
+		Listen:             env("LISTEN", ":8080"),
+		LLMListen:          env("LLM_LISTEN", ""),
+		StaticDir:          env("STATIC_DIR", "."),
+		OpencodeURL:        env("OPENCODE_URL", ""),
+		OpencodePassword:   os.Getenv("OPENCODE_SERVER_PASSWORD"),
+		Workspace:          env("AGENT_WORKSPACE", "/data/workspace"),
+		TurnDeadline:       d,
+		BuildDeadline:      buildDeadline,
+		BuildIdleTimeout:   buildIdle,
+		STTURL:             env("STT_URL", ""),
+		STTToken:           os.Getenv("STT_TOKEN"),
+		OpenRouterKey:      os.Getenv("OPENROUTER_API_KEY"),
+		LLMProxyToken:      os.Getenv("LLM_PROXY_TOKEN"),
+		LLMUpstream:        env("LLM_UPSTREAM", "https://openrouter.ai/api/v1"),
+		Model:              env("LLM_MODEL", "openai/gpt-6-luna"),
+		GoTrueURL:          env("GOTRUE_URL", ""),
+		JWTSecret:          os.Getenv("GOTRUE_JWT_SECRET"),
+		JWTAudience:        env("JWT_AUD", "authenticated"),
+		JWTIssuer:          env("JWT_ISSUER", ""),
+		DatabaseURL:        os.Getenv("DATABASE_URL"),
+		LegacyThreadsUser:  strings.ToLower(os.Getenv("LEGACY_THREADS_USER")),
+		ChatAllowedUsers:   os.Getenv("CHAT_ALLOWED_USERS"),
+		MCPListen:          env("MCP_LISTEN", ":8092"),
+		MCPToken:           os.Getenv("MCP_TOKEN"),
+		StudyIndex:         env("STUDY_INDEX", "/srv/mcp/study-index.json"),
+		SiteURL:            mustSiteURL(os.Getenv("SITE_URL")),
 	}
 }
 
@@ -179,7 +230,13 @@ type app struct {
 	auth          *jwtVerifier  // nil: every /api route answers 503
 	gotrue        http.Handler  // nil when GOTRUE_URL is unset
 	progressStore progressStore // nil when DATABASE_URL is unset
+	moduleStore   *moduleStore  // modules.go; nil when DATABASE_URL is unset
 	gate          *chatGate     // chatgate.go; nil = chat closed for everyone
+	ledger        *buildLedger  // budget.go; nil when DATABASE_URL is unset: no module builds
+	llm           *llmProxy     // llmproxy.go; nil when LLM_LISTEN is unset
+	studio        *studio       // studio.go; nil when chat is unavailable (no hub)
+	books         *bookService  // books.go; nil when DATABASE_URL is unset
+	studyIdx      *studyIndex   // STUDY_INDEX, loaded with the database: the built-in topics grounds may name (ground_store.go)
 }
 
 func (a *app) chatReady() bool { return a.hub != nil && a.hub.connected.Load() && a.gate.Open() }
@@ -234,12 +291,19 @@ func (a *app) chat(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
 		return
 	}
+	if req.Slug == studioSlug && a.studio == nil {
+		writeJSON(w, errNoStudio.code, map[string]string{"error": errNoStudio.msg})
+		return
+	}
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 	defer cancel()
 	id, err := a.hub.StartTurn(ctx, userFrom(r).ID, req)
+	var ref *refusal
 	switch {
 	case errors.Is(err, errBusy):
 		writeJSON(w, http.StatusConflict, map[string]string{"error": err.Error()})
+	case errors.As(err, &ref): // the build lock, a build that cannot start (studio.go)
+		writeJSON(w, ref.code, map[string]string{"error": ref.msg})
 	case err != nil:
 		log.Printf("chat %s: %v", req.Slug, err)
 		writeJSON(w, http.StatusBadGateway, map[string]string{"error": "the agent could not take the question right now"})
@@ -446,7 +510,38 @@ func (a *app) buildMux() *routeMux {
 	a.apiRoute(m, "/api/stt", a.requireChatUser(requirePost(a.stt.ServeHTTP)))
 	a.apiRoute(m, "/api/threads", a.requireChatUser(a.threads))
 	a.apiRoute(m, "/api/stream", a.requireChatUser(a.stream))
+	// The module studio (studio.go): its thread is slug `studio` on the chat routes above.
+	a.apiRoute(m, "/api/studio", a.requireChatUser(a.studioStatus))
+	a.apiRoute(m, "/api/studio/cancel", a.requireChatUser(requirePost(a.studioCancel)))
 	a.apiRoute(m, "/api/progress", a.progress)
+	// User modules (modules.go): read + delete only, for the people who may chat (they build them).
+	a.apiRoute(m, "/api/modules", a.requireChatUser(a.modules))
+	a.apiRoute(m, "/api/modules/", a.requireChatUser(a.modules))
+	// Base export (module_export.go): a published module as a base-topic kit. More specific than
+	// "/api/modules/", so the mux sends exactly GET .../{slug}/export here.
+	a.apiRoute(m, "GET /api/modules/{slug}/export", a.requireChatUser(a.moduleExport))
+	// Books (books.go, design claudedocs/book-mapping-design.md P1): resolve, add to the shelf, read one.
+	a.apiRoute(m, "POST /api/books/resolve", a.requireChatUser(requirePost(a.booksResolve)))
+	a.apiRoute(m, "POST /api/books", a.requireChatUser(requirePost(a.booksAdd)))
+	a.apiRoute(m, "GET /api/books/{id}", a.requireChatUser(a.bookGet))
+	// P2 (booklinks.go, bookdiscover.go): the shelf with its topic links, and module -> books discovery.
+	a.apiRoute(m, "GET /api/books", a.requireChatUser(a.booksList))
+	a.apiRoute(m, "GET /api/books/discover", a.requireChatUser(a.booksDiscover))
+	// P3 (bookgaps.go): a book's chapter x concept matrices (all links, or one topic's).
+	a.apiRoute(m, "GET /api/books/{id}/gaps", a.requireChatUser(a.bookGaps))
+	// P4 (bookjudge.go): the judge's plan and cost (GET), and a run, ON REQUEST only (POST).
+	a.apiRoute(m, "GET /api/books/{id}/judge", a.requireChatUser(a.bookJudgePlan))
+	a.apiRoute(m, "POST /api/books/{id}/judge", a.requireChatUser(requirePost(a.bookJudge)))
+	// P5 (bookcandidates.go): missing-module candidates merged across the shelf, dismiss, and "Build a
+	// module from these chapters" (a candidate's, or chosen chapters of one book): a seeded studio build.
+	a.apiRoute(m, "GET /api/books/candidates", a.requireChatUser(a.bookCandidates))
+	a.apiRoute(m, "POST /api/books/candidates/{id}/dismiss", a.requireChatUser(requirePost(a.bookCandidateDismiss)))
+	a.apiRoute(m, "POST /api/books/candidates/{id}/build", a.requireChatUser(requirePost(a.bookCandidateBuild)))
+	a.apiRoute(m, "POST /api/books/{id}/build", a.requireChatUser(requirePost(a.bookBuild)))
+	// Grounding (ground_web.go, claudedocs/grounding-design.md §3 rule 6): the session user's grounded
+	// claims, and the review mark — set ONLY here, under the operator's own session, never over MCP.
+	a.apiRoute(m, "GET /api/ground/claims", a.groundClaims)
+	a.apiRoute(m, "POST /api/ground/review", requirePost(a.groundReview))
 	// Any other /api path: still a 401 without a token, a JSON 404 with one.
 	apiNotFound := func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusNotFound, map[string]string{"error": "no such route"})
@@ -469,6 +564,9 @@ func (a *app) routes() http.Handler { return securityHeaders(a.buildMux()) }
 
 func main() {
 	cfg := loadConfig()
+	if err := agentToolsConfigError(cfg); err != nil {
+		log.Fatal(err)
+	}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
@@ -499,6 +597,48 @@ func main() {
 		}
 		defer store.Close()
 		a.progressStore = store
+		a.moduleStore = newModuleStore(store.pool)
+		a.books = newBookService(store.pool, newBookClient(cfg.BookLoCSRUHTTP))
+		a.books.mods = a.moduleStore
+		// P2: topic links need the study index's crosswalk (lib/topic-anchors.json, exported). Without
+		// it books still work; they are just not linked to topics.
+		// Grounded claims (ground_store.go) may name the built-in topics too.
+		if idx, err := loadStudyIndex(cfg.StudyIndex); err != nil {
+			log.Printf("STUDY_INDEX: %v: books are not linked to topics, and claim grounds can name modules only", err)
+		} else {
+			a.studyIdx = idx
+			if xw, err := newCrosswalk(idx); err != nil {
+				log.Printf("books: %v: books are not linked to topics", err)
+			} else {
+				a.books.xw = xw
+			}
+		}
+		if cfg.BookLoCSRUHTTP {
+			log.Printf("BOOK_LOC_SRU_HTTP=1: LoC MARC records come from plain-HTTP lx2.loc.gov:210 (needs an egress rule for port 210)")
+		}
+		// Module-build ledger. Prices for every model a build may bill are fetched now and
+		// every PRICE_REFRESH; until they load, StartBuild refuses (fail closed).
+		prices := newPriceBook(cfg.LLMUpstream, cfg.OpenRouterKey, cfg.Model, cfg.ReviewModel)
+		a.ledger = newBuildLedger(store.pool, prices)
+		if err := a.ledger.FailStaleBuilds(ctx); err != nil {
+			log.Fatalf("build ledger: %v", err)
+		}
+		if cfg.OpenRouterKey != "" {
+			go prices.Run(ctx, cfg.PriceRefresh)
+			// P3: book gap matrices use embeddings, priced from /embeddings/models and billed to book
+			// jobs (rh.book_jobs, BOOK_JOB_CAP_USD), never to a module build.
+			eprices := newEmbedPriceBook(cfg.LLMUpstream, cfg.OpenRouterKey, cfg.EmbedModel)
+			a.books.embed = newEmbedder(store.pool, cfg.LLMUpstream, cfg.OpenRouterKey, cfg.EmbedModel, cfg.SiteURL, cfg.BookJobCapUSD, eprices)
+			go eprices.Run(ctx, cfg.PriceRefresh)
+			// P4: the judge, ON REQUEST only (POST /api/books/{id}/judge, judge_book), priced from /models
+			// in its own book and billed to book jobs like the embeddings.
+			jprices := newPriceBook(cfg.LLMUpstream, cfg.OpenRouterKey, cfg.BookJudgeModel)
+			a.books.judge = newJudger(cfg.LLMUpstream, cfg.OpenRouterKey, cfg.BookJudgeModel, cfg.SiteURL, cfg.BookJobCapUSD, jprices)
+			go jprices.Run(ctx, cfg.PriceRefresh)
+			log.Printf("books: embeddings %s, judge %s (on request), book job cap $%.2f", cfg.EmbedModel, cfg.BookJudgeModel, cfg.BookJobCapUSD)
+		} else {
+			log.Printf("OPENROUTER_API_KEY unset: no model prices, so module builds cannot start (and book matrices are lexical only)")
+		}
 	} else {
 		log.Printf("DATABASE_URL unset: progress sync unavailable")
 	}
@@ -510,6 +650,12 @@ func main() {
 	go a.gate.Run(ctx)
 	if cfg.OpencodeURL != "" {
 		a.hub = newHub(newOpencodeClient(cfg.OpencodeURL, cfg.OpencodePassword), cfg.TurnDeadline, cfg.Workspace, cfg.LegacyThreadsUser)
+		// Claim chats need the study index whether or not the MCP server is on.
+		if idx, err := loadStudyIndex(cfg.StudyIndex); err != nil {
+			log.Printf("STUDY_INDEX: %v: chats about claims are refused", err)
+		} else {
+			a.hub.claims = newClaimBook(idx)
+		}
 		go a.hub.Run(ctx)
 	} else {
 		log.Printf("OPENCODE_URL unset: serving the app with chat unavailable")
@@ -517,18 +663,44 @@ func main() {
 
 	srv := &http.Server{Addr: cfg.Listen, Handler: a.routes(), ReadHeaderTimeout: 10 * time.Second}
 	servers := []*http.Server{srv}
+	var builderTools *agentTools // the module-builder tools, when on: recover_build publishes through them
 	if cfg.LLMListen != "" {
 		if cfg.OpenRouterKey == "" || cfg.LLMProxyToken == "" {
 			log.Fatal("LLM_LISTEN needs OPENROUTER_API_KEY and LLM_PROXY_TOKEN")
 		}
 		lmux := http.NewServeMux()
-		lmux.Handle("/llm/v1/", newLLMProxy(cfg.LLMUpstream, cfg.OpenRouterKey, cfg.LLMProxyToken, cfg.Model, cfg.SiteURL))
+		a.llm = newLLMProxy(cfg.LLMUpstream, cfg.OpenRouterKey, cfg.LLMProxyToken, cfg.Model, cfg.SiteURL)
+		a.llm.lifetime = ctx // ends the background /generation lookups on shutdown
+		if a.ledger != nil {
+			a.llm.ledger, a.llm.prices = a.ledger, a.ledger.prices
+		}
+		lmux.Handle("/llm/v1/", a.llm)
+		if cfg.AgentToolsToken != "" {
+			t, err := a.newAgentTools()
+			if err != nil {
+				log.Fatalf("AGENT_TOOLS_TOKEN: %v", err)
+			}
+			builderTools = t
+			lmux.Handle("/agent/mcp", agentToolsHandler(cfg.AgentToolsToken, t))
+			log.Printf("agent tools: /agent/mcp on %s (validator %s, %d static slugs, review model %q)", cfg.LLMListen, cfg.ModuleValidatorDir, len(t.staticSlugs), cfg.ReviewModel)
+		} else {
+			log.Printf("AGENT_TOOLS_TOKEN unset: module-builder tools disabled")
+		}
 		lmux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
 		servers = append(servers, &http.Server{Addr: cfg.LLMListen, Handler: lmux, ReadHeaderTimeout: 10 * time.Second})
 	}
-	if ms, err := mcpServerFor(cfg, a.hub); err != nil {
+	if a.hub != nil {
+		// After the LLM proxy: the studio clears its budget latch and hears its budget trips.
+		a.studio = newStudio(a.hub, a.ledger, a.moduleStore, a.llm, cfg.BuildCapUSD, cfg.BuildDeadline)
+		a.studio.idleTimeout = cfg.BuildIdleTimeout
+		a.studio.books = a.books // a seeded build's publish: its candidate built, its books re-mapped
+		a.studio.tools = builderTools
+		go a.studio.runIdleReaper(ctx)
+	}
+	if ms, err := mcpServerFor(cfg, a.hub, a.tutorGuards(), a.moduleStore, a.studio, a.books); err != nil {
 		log.Fatalf("MCP: %v", err)
 	} else if ms != nil {
+		ms.Handler = a.withOwnerAPI(cfg.MCPToken, cfg.LegacyThreadsUser, ms.Handler)
 		servers = append(servers, ms)
 	} else {
 		log.Printf("MCP_TOKEN unset: MCP server disabled")

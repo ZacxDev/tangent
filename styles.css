@@ -221,7 +221,49 @@ h2 { margin: 7px 0 0; font: 500 28px/1.2 var(--rh-font-heading); letter-spacing:
 .lesson-topbar-progress { flex: 0 0 auto; color: var(--rh-text-muted); font: 11px var(--rh-font-mono); }
 .lesson-start-over { flex: 0 0 auto; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 .lesson-start-over[hidden] { display: none; }
+/* a user module's own actions (modules.js): a quiet row under the topbar */
+.module-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: -6px 0 18px; padding: 0 0 12px; border-bottom: 1px solid var(--rh-line); }
+.module-actions[hidden] { display: none; }
+.module-actions-buttons { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.module-action { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; color: var(--rh-text); }
+.module-action:disabled { color: var(--rh-text-muted); cursor: default; }
+.module-action-danger { color: var(--rh-error); }
+.module-actions-help { flex-basis: 100%; margin: 0; color: var(--rh-text-muted); font-size: 12px; }
+.module-actions-error { flex-basis: 100%; margin: 6px 0 0; padding: 8px 12px; border: 1px solid var(--rh-error); border-radius: 7px; background: var(--rh-error-bg); color: var(--rh-error); font-size: 13px; }
+.module-actions-error[hidden] { display: none; }
 .lesson-view .visual-lesson { margin: 0; }
+/* the lesson's Books panel (books.js): closed by default, under the lesson */
+.book-panel { margin: 22px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rh-line); font-size: 13px; }
+.book-panel[hidden] { display: none; }
+.book-panel summary { color: var(--rh-text); font-weight: 500; cursor: pointer; }
+.book-list { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+.book-item { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--rh-line); border-radius: 7px; background: var(--rh-raised); }
+.book-title { color: var(--rh-text); font-weight: 500; }
+.book-byline, .book-reason, .book-empty, .book-attribution { color: var(--rh-text-muted); font-size: 12px; }
+.book-band { color: var(--rh-text-muted); font: 11px var(--rh-font-mono); }
+.book-band-strong { color: var(--rh-text); }
+.book-find, .book-add { justify-self: start; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; color: var(--rh-text); }
+.book-find:disabled, .book-add:disabled { color: var(--rh-text-muted); cursor: default; }
+.book-panel-status { margin: 6px 0 0; color: var(--rh-text-muted); font-size: 12px; }
+.book-panel-status[hidden] { display: none; }
+.book-coverage { justify-self: start; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; color: var(--rh-text); }
+.book-coverage:disabled { color: var(--rh-text-muted); cursor: default; }
+.book-gone { color: var(--rh-text-muted); font-size: 12px; font-style: italic; }
+.book-gaps { display: grid; gap: 6px; margin-top: 6px; }
+.book-gaps-head, .book-gaps-sub { margin: 0; color: var(--rh-text-muted); font-size: 12px; }
+.book-judge { margin-top: 4px; font-size: 12px; color: var(--rh-text-muted); }
+.book-judge-run { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; color: var(--rh-text); }
+.book-judge-run:disabled { color: var(--rh-text-muted); cursor: default; }
+.book-gaps-scroll { overflow-x: auto; }
+.book-gaps-table { border-collapse: collapse; font-size: 11px; }
+.book-gaps-table th, .book-gaps-table td { padding: 3px 6px; border: 1px solid var(--rh-line); text-align: left; vertical-align: top; }
+.book-gaps-table thead th { color: var(--rh-text); font-weight: 500; }
+.book-gaps-table tbody th { color: var(--rh-text); font-weight: 400; max-width: 22em; }
+.book-cell { font-family: var(--rh-font-mono); color: var(--rh-text-muted); }
+.book-cell-covers, .book-cell-partial { color: var(--rh-text); background: var(--rh-success-bg); }
+.book-cell-mentions, .book-cell-ambiguous { color: var(--rh-text); background: var(--rh-accent-soft); }
+.book-origin { color: var(--rh-text-muted); }
+.book-unvisited { margin: 0; padding-left: 18px; color: var(--rh-text-muted); font-size: 12px; }
 
 /* the recap screen's hub: what to do after a lesson */
 .recap-hub { display: grid; gap: 18px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--rh-line); }
@@ -576,6 +618,46 @@ h2 { margin: 7px 0 0; font: 500 28px/1.2 var(--rh-font-heading); letter-spacing:
 .tutor-lesson-first { border-left: 3px solid var(--rh-accent); }
 .tutor-lesson-first p { color: var(--rh-text); }
 
+/* Side sections (sections.js): one line on the home page, and a page of lessons and claims. */
+.side-sections { margin-top: 45px; }
+.side-section-link { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; border: 0; border-top: 1px solid var(--rh-line); background: transparent; text-align: left; cursor: pointer; }
+.side-section-link:hover strong { color: var(--rh-accent-text); }
+.side-section-link strong { display: block; margin: 5px 0 3px; font: 500 18px var(--rh-font-heading); }
+.side-section-copy { color: var(--rh-text-muted); font-size: 13px; line-height: 1.5; }
+.section-view { max-width: 860px; margin: 0 auto; padding: 22px 0 70px; }
+.section-view[hidden], .claim[hidden] { display: none; }
+.section-intro h1 { margin: 12px 0 10px; font-size: clamp(34px, 5vw, 48px); letter-spacing: -.035em; line-height: 1.08; }
+.section-intro h1:focus { outline: 0; }
+.section-intro p { max-width: 620px; margin: 0 0 24px; font-size: 15px; line-height: 1.65; }
+.section-lessons { margin-bottom: 40px; }
+.verdict-key { display: grid; gap: 5px; margin: 0 0 20px; font-size: 13px; line-height: 1.5; }
+.verdict-key div { display: flex; gap: 10px; }
+.verdict-key dt { flex: 0 0 105px; font-weight: 700; }
+.verdict-key dd { margin: 0; color: var(--rh-text-muted); }
+.claim-tools { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; font-size: 13px; }
+.claim-tools label { display: flex; align-items: center; gap: 8px; }
+.claim-tools input, .claim-tools select { min-height: 36px; padding: 0 9px; border: 1px solid var(--rh-line-strong); border-radius: 6px; background: var(--rh-surface); color: var(--rh-text); font-size: 14px; }
+.claim { border-top: 1px solid var(--rh-line); }
+.claim summary { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 13px 0; cursor: pointer; list-style: none; }
+.claim summary::-webkit-details-marker { display: none; }
+.claim summary:hover .claim-statement { color: var(--rh-accent-text); }
+.claim-statement { font-size: 15px; line-height: 1.5; }
+.claim-verdict { flex: 0 0 auto; color: var(--rh-text-muted); font-size: 12px; }
+.claim[data-verdict="supported"] .claim-verdict { color: var(--rh-success); }
+.claim[data-verdict="disputed"] .claim-verdict, .claim[data-verdict="unsupported"] .claim-verdict { color: var(--rh-error); }
+.claim-body { max-width: 660px; padding: 0 0 18px; font-size: 14px; line-height: 1.6; }
+.claim-body p { margin: 0 0 9px; }
+.claim-where, .claim-met, .claim-review { color: var(--rh-text-muted); }
+.claim-sources, .claim-steps { margin: 0 0 9px; padding-left: 18px; }
+.claim-sources a { color: var(--rh-accent-text); overflow-wrap: anywhere; }
+.claim-sources q { display: block; color: var(--rh-text-muted); }
+.claim { scroll-margin-top: 14px; }
+.claim-ask { margin-top: 5px; }
+.claim-stop { margin: 26px 0 8px; font: 500 17px var(--rh-font-heading); }
+.claim-stop[hidden] { display: none; }
+@media (max-width: 1100px) { body.rh-chat-is-open .section-view { padding-bottom: 75vh; } } /* room to bring the last claims above the chat sheet */
+@media (max-width: 760px) { .claim { scroll-margin-top: 80px; } .claim summary { flex-direction: column; gap: 3px; } } /* below the sticky bar */
+
 /* Narration (narration-player.js): the per-screen bar, and the spoken word highlighted on the page. */
 .narration-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
 .narration-bar .button { padding: 6px 12px; font-size: 12px; }
@@ -583,3 +665,20 @@ h2 { margin: 7px 0 0; font: 500 28px/1.2 var(--rh-font-heading); letter-spacing:
 .narr-block .narr-w { cursor: pointer; border-radius: 3px; transition: background-color .12s ease, color .12s ease; }
 .narr-block.is-speaking .narr-w.is-current { background: var(--rh-narration); color: var(--rh-narration-text); box-shadow: 0 0 0 2px var(--rh-narration); }
 @media (prefers-reduced-motion: reduce) { .narr-block .narr-w { transition: none; } }
+
+/* ---------- grounded claims review (claims.html, claims.js) ---------- */
+.claims-page { max-width: 860px; margin: 0 auto; padding: 28px 22px 70px; }
+.claims-lede, .claims-message, .claim-meta, .claim-status { color: var(--rh-text-muted); }
+.claims-domain h2 { font-family: var(--rh-font-heading); margin: 28px 0 10px; }
+.claim-card { margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--rh-line); border-radius: var(--rh-radius-md); background: var(--rh-surface); }
+.claim-card[data-focus="true"] { border-color: var(--rh-accent); box-shadow: 0 0 0 2px var(--rh-accent); }
+.claim-card[data-focus="true"]:focus { outline: none; }
+.claim-statement { margin: 0 0 4px; font-weight: 600; }
+.claim-meta { margin: 0 0 8px; font: 11px var(--rh-font-mono); }
+.claim-evidence { margin: 0 0 10px; padding-left: 18px; }
+.claim-evidence li { margin: 4px 0; }
+.claim-evidence q { display: block; color: var(--rh-text-muted); }
+.claim-src { font: 11px var(--rh-font-mono); }
+.claim-review { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.claim-review textarea { flex: 1 1 260px; font: inherit; }
+.claim-status { margin: 6px 0 0; font-size: 13px; }

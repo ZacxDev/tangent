@@ -51,6 +51,9 @@ const tmp = mkdtempSync(join(tmpdir(), 'rh-export-study-'));
 try {
   mkdirSync(join(tmp, 'lessons'));
   mkdirSync(join(tmp, 'reports'));
+  mkdirSync(join(tmp, 'lib'));
+  // The crosswalk must cover every topic (lib/topic-anchors.mjs; tests/topic-anchors-unit.mjs).
+  writeFileSync(join(tmp, 'lib', 'topic-anchors.json'), JSON.stringify({ schema: 1, topics: { fx: { none: 'fixture topic' } } }));
   writeFileSync(join(tmp, 'app.js'), "const topics = [\n  { slug: 'fx', title: 'Fixture', category: 'Systems' },\n];\n");
   writeFileSync(join(tmp, 'lesson-data.js'), 'window.lessonData = window.lessonData || {};\n');
   // The REAL engine: the marker syntax ([[display]] / [[display|key]]) has one definition, there.

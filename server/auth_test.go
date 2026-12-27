@@ -75,15 +75,34 @@ var apiLedger = map[string]struct {
 	method, path, body string
 	header             map[string]string
 }{
-	"/api/health":   {http.MethodGet, "/api/health", "", nil},
-	"/api/chat":     {http.MethodPost, "/api/chat", `{}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
-	"/api/stop":     {http.MethodPost, "/api/stop", `{"slug":"game-theory"}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
-	"/api/stt":      {http.MethodPost, "/api/stt", ``, map[string]string{"X-RH-Chat": "1"}},
-	"/api/threads":  {http.MethodGet, "/api/threads?slug=game-theory", "", nil},
-	"/api/stream":   {http.MethodGet, "/api/stream?slug=game-theory", "", nil},
-	"/api/progress": {http.MethodGet, "/api/progress", "", nil},
-	"/api/":         {http.MethodGet, "/api/model/default", "", nil},
-	"/api":          {http.MethodGet, "/api", "", nil},
+	"/api/health":                             {http.MethodGet, "/api/health", "", nil},
+	"/api/chat":                               {http.MethodPost, "/api/chat", `{}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"/api/stop":                               {http.MethodPost, "/api/stop", `{"slug":"game-theory"}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"/api/stt":                                {http.MethodPost, "/api/stt", ``, map[string]string{"X-RH-Chat": "1"}},
+	"/api/threads":                            {http.MethodGet, "/api/threads?slug=game-theory", "", nil},
+	"/api/stream":                             {http.MethodGet, "/api/stream?slug=game-theory", "", nil},
+	"/api/studio":                             {http.MethodGet, "/api/studio", "", nil},
+	"/api/studio/cancel":                      {http.MethodPost, "/api/studio/cancel", `{}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"/api/progress":                           {http.MethodGet, "/api/progress", "", nil},
+	"/api/modules":                            {http.MethodGet, "/api/modules", "", nil},
+	"/api/modules/":                           {http.MethodGet, "/api/modules/some-module/report", "", nil},
+	"GET /api/modules/{slug}/export":          {http.MethodGet, "/api/modules/some-module/export", "", nil},
+	"POST /api/books/resolve":                 {http.MethodPost, "/api/books/resolve", `{}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"POST /api/books":                         {http.MethodPost, "/api/books", `{}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"GET /api/books/{id}":                     {http.MethodGet, "/api/books/00000000-0000-4000-8000-000000000000", "", nil},
+	"GET /api/books":                          {http.MethodGet, "/api/books?topic=game-theory", "", nil},
+	"GET /api/books/discover":                 {http.MethodGet, "/api/books/discover?topic=game-theory", "", nil},
+	"GET /api/books/{id}/gaps":                {http.MethodGet, "/api/books/00000000-0000-4000-8000-000000000000/gaps", "", nil},
+	"GET /api/books/{id}/judge":               {http.MethodGet, "/api/books/00000000-0000-4000-8000-000000000000/judge", "", nil},
+	"POST /api/books/{id}/judge":              {http.MethodPost, "/api/books/00000000-0000-4000-8000-000000000000/judge", `{}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"GET /api/books/candidates":               {http.MethodGet, "/api/books/candidates", "", nil},
+	"POST /api/books/candidates/{id}/dismiss": {http.MethodPost, "/api/books/candidates/00000000-0000-4000-8000-000000000000/dismiss", `{}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"POST /api/books/candidates/{id}/build":   {http.MethodPost, "/api/books/candidates/00000000-0000-4000-8000-000000000000/build", `{}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"POST /api/books/{id}/build":              {http.MethodPost, "/api/books/00000000-0000-4000-8000-000000000000/build", `{"section_ids":[]}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"GET /api/ground/claims":                  {http.MethodGet, "/api/ground/claims", "", nil},
+	"POST /api/ground/review":                 {http.MethodPost, "/api/ground/review", `{}`, map[string]string{"X-RH-Chat": "1", "Content-Type": "application/json"}},
+	"/api/":                                   {http.MethodGet, "/api/model/default", "", nil},
+	"/api":                                    {http.MethodGet, "/api", "", nil},
 }
 
 func TestEveryAPIRouteRequiresAGoTrueToken(t *testing.T) {
@@ -109,7 +128,7 @@ func TestEveryAPIRouteRequiresAGoTrueToken(t *testing.T) {
 	if strings.Join(apiPatterns, " ") != strings.Join(ledger, " ") {
 		t.Fatalf("the router's /api patterns changed without the auth ledger:\n router %v\n ledger %v", apiPatterns, ledger)
 	}
-	if len(apiPatterns) < 9 {
+	if len(apiPatterns) < 11 {
 		t.Fatalf("only %d /api patterns read back from the mux", len(apiPatterns))
 	}
 

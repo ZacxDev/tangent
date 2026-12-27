@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?><record xmlns="http://www.loc.gov/MARC21/slim" xmlns:zs="http://docs.oasis-open.org/ns/search-ws/sruResponse">
+  <leader>02069cam a2200565 a 4500</leader>
+  <controlfield tag="001">15306512</controlfield>
+  <controlfield tag="005">20250607024210.1</controlfield>
+  <controlfield tag="008">080527s2006    nyua     b    001 0 eng d</controlfield>
+  <datafield ind1=" " ind2=" " tag="035">
+    <subfield code="a">15306512</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="906">
+    <subfield code="a">7</subfield>
+    <subfield code="b">cbc</subfield>
+    <subfield code="c">copycat</subfield>
+    <subfield code="d">2</subfield>
+    <subfield code="e">ncip</subfield>
+    <subfield code="f">20</subfield>
+    <subfield code="g">y-gencatlg</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="955">
+    <subfield code="a">ps10 2008-05-27 z-processor 2 copies to SSCD</subfield>
+    <subfield code="i">sf12 2008-06-02</subfield>
+    <subfield code="e">sf04 2008-06-23 to Dewey</subfield>
+    <subfield code="a">aa05 2008-07-22</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="955">
+    <subfield code="a">LCAP batch update 2025-06-01-04:00: LCAPM-644</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="010">
+    <subfield code="a">  2008297795</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="015">
+    <subfield code="a">GBA809648</subfield>
+    <subfield code="2">bnb</subfield>
+  </datafield>
+  <datafield ind1="7" ind2=" " tag="016">
+    <subfield code="a">014466085</subfield>
+    <subfield code="2">Uk</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="020">
+    <subfield code="a">0465005640</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="020">
+    <subfield code="a">9780465005642</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="035">
+    <subfield code="a">(OCoLC)76963800</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="040">
+    <subfield code="a">EMU</subfield>
+    <subfield code="c">EMU</subfield>
+    <subfield code="d">BAKER</subfield>
+    <subfield code="d">YDXCP</subfield>
+    <subfield code="d">XVF</subfield>
+    <subfield code="d">BTCTA</subfield>
+    <subfield code="d">UKM</subfield>
+    <subfield code="d">DLC</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="042">
+    <subfield code="a">lccopycat</subfield>
+  </datafield>
+  <datafield ind1="0" ind2="0" tag="050">
+    <subfield code="a">HM716</subfield>
+    <subfield code="b">.A94 2006</subfield>
+  </datafield>
+  <datafield ind1="0" ind2="0" tag="082">
+    <subfield code="a">302/.14</subfield>
+    <subfield code="2">22</subfield>
+  </datafield>
+  <datafield ind1="1" ind2=" " tag="100">
+    <subfield code="a">Axelrod, Robert M.</subfield>
+  </datafield>
+  <datafield ind1="1" ind2="4" tag="245">
+    <subfield code="a">The evolution of cooperation /</subfield>
+    <subfield code="c">Robert Axelrod.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="250">
+    <subfield code="a">Rev. ed.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="260">
+    <subfield code="a">New York :</subfield>
+    <subfield code="b">Basic Books,</subfield>
+    <subfield code="c">2006.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="300">
+    <subfield code="a">xvi, 241 p. :</subfield>
+    <subfield code="b">ill. ;</subfield>
+    <subfield code="c">22 cm.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="336">
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="337">
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
+    <subfield code="2">rdamedia</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="338">
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
+    <subfield code="2">rdacarrier</subfield>
+  </datafield>
+  <datafield ind1=" " ind2=" " tag="504">
+    <subfield code="a">Includes bibliographical references (p. 223-229) and index.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="0" tag="650">
+    <subfield code="a">Cooperativeness.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="0" tag="650">
+    <subfield code="a">Social groups.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="0" tag="650">
+    <subfield code="a">Social psychology.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="0" tag="650">
+    <subfield code="a">Prisoner's dilemma game.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="0" tag="650">
+    <subfield code="a">Games of strategy (Mathematics)</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="0" tag="650">
+    <subfield code="a">Conflict management.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="0" tag="650">
+    <subfield code="a">Egoism.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="0" tag="650">
+    <subfield code="a">Consensus (Social sciences)</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="0" tag="650">
+    <subfield code="a">Social interaction.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="4" tag="650">
+    <subfield code="a">Cooperación (Psicología).</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="4" tag="650">
+    <subfield code="a">Dilema del prisionero, Juego.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="4" tag="650">
+    <subfield code="a">Juegos de estrategia (Matemáticas).</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="4" tag="650">
+    <subfield code="a">Solución de conflictos.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="4" tag="650">
+    <subfield code="a">Egoísmo.</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="4" tag="650">
+    <subfield code="a">Consenso (Ciencias sociales).</subfield>
+  </datafield>
+  <datafield ind1=" " ind2="4" tag="650">
+    <subfield code="a">Interacción social.</subfield>
+  </datafield>
+  <datafield ind1="4" ind2="2" tag="856">
+    <subfield code="3">Contributor biographical information</subfield>
+    <subfield code="u">http://www.loc.gov/catdir/enhancements/fy0834/2008297795-b.html</subfield>
+  </datafield>
+  <datafield ind1="4" ind2="2" tag="856">
+    <subfield code="3">Publisher description</subfield>
+    <subfield code="u">http://www.loc.gov/catdir/enhancements/fy0834/2008297795-d.html</subfield>
+  </datafield>
+  <datafield ind1="4" ind2="1" tag="856">
+    <subfield code="3">Table of contents</subfield>
+    <subfield code="u">http://www.loc.gov/catdir/toc/fy0804/2008297795.html</subfield>
+  </datafield>
+</record>

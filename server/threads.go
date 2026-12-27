@@ -11,6 +11,7 @@ type ThreadTurn struct {
 	Question  string       `json:"question"`
 	Highlight string       `json:"highlight,omitempty"`
 	StepLabel string       `json:"stepLabel,omitempty"`
+	Via       string       `json:"via,omitempty"` // "agent": asked through MCP ask_tutor, not typed in the app
 	Answer    string       `json:"answer"`
 	Tools     []ThreadTool `json:"tools,omitempty"`
 	Sources   []string     `json:"sources,omitempty"`
@@ -95,10 +96,11 @@ func userTurn(m ocMessage) *ThreadTurn {
 			Question  string `json:"question"`
 			Highlight string `json:"highlight"`
 			StepLabel string `json:"stepLabel"`
+			Via       string `json:"via"`
 		} `json:"rh"`
 	}
 	if len(m.Metadata) > 0 && json.Unmarshal(m.Metadata, &meta) == nil && meta.RH.Question != "" {
-		t.Question, t.Highlight, t.StepLabel = meta.RH.Question, meta.RH.Highlight, meta.RH.StepLabel
+		t.Question, t.Highlight, t.StepLabel, t.Via = meta.RH.Question, meta.RH.Highlight, meta.RH.StepLabel, meta.RH.Via
 	}
 	return t
 }

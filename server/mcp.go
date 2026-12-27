@@ -1,7 +1,8 @@
 package main
 
-// The MCP server: a READ-ONLY view of Tangent's study material and the legacy owner's "Ask About It"
-// threads, for coding agents ("go grab the key information about this concept").
+// The MCP server: a view of Tangent's study material and the legacy owner's "Ask About It"
+// threads, for coding agents ("go grab the key information about this concept"), plus ONE write
+// tool, ask_tutor (mcp_tutor.go), that asks the study chat a question in the owner's thread.
 //
 // Transport: MCP Streamable HTTP at /mcp on its own listener (MCP_LISTEN, default :8092), via the
 // official Go SDK (github.com/modelcontextprotocol/go-sdk). Stateless mode: every POST is served
@@ -12,14 +13,15 @@ package main
 // 🔴 Auth: the listener exists only when MCP_TOKEN is set, and EVERY request on it (not just /mcp)
 // needs `Authorization: Bearer <MCP_TOKEN>`; anything else is a 401 before the MCP handler runs.
 //
-// 🔴 Read-only: no tool writes anything — study material comes from the build-time index
-// (tools/export-study.mjs → STUDY_INDEX), conversations from opencode via hub.LoadThread /
-// opencodeClient.Messages (both GETs).
+// 🔴 Read-only except ask_tutor: no other tool writes anything — study material comes from the
+// build-time index (tools/export-study.mjs → STUDY_INDEX), conversations from opencode via
+// hub.LoadThread / opencodeClient.Messages (both GETs). ask_tutor starts a chat turn (hub.StartTurn)
+// in the owner's thread only, behind the same chat gate as the web chat.
 //
 // 🔴 Conversations belong to ONE user, LEGACY_THREADS_USER (the operator), fixed at startup. No
 // tool takes a user: the owner is bound into ownerThreads, and the session read is hub.sid(owner,
 // slug) — the same derivation the web app uses — so another user's thread is unreachable. With the
-// owner or opencode unset the conversation tools are not registered at all.
+// owner or opencode unset the conversation tools (and ask_tutor) are not registered at all.
 
 import (
 	"context"
@@ -46,7 +48,10 @@ import (
 type studyIndex struct {
 	Schema int           `json:"schema"`
 	Topics []*studyTopic `json:"topics"`
-	bySlug map[string]*studyTopic
+	// Side sections (sections-data.js): beside the library, so list_topics, search and the
+	// conversation list never include them. Their lessons answer to their exact slug only.
+	Sections []*studySection `json:"sections"`
+	bySlug   map[string]*studyTopic
 }
 
 type studySource struct {
@@ -88,23 +93,30 @@ type studyConcept struct {
 }
 
 type studyTopic struct {
-	Slug        string         `json:"slug"`
-	Title       string         `json:"title"`
-	LessonTitle string         `json:"lessonTitle"`
-	Category    string         `json:"category"`
-	Collections []string       `json:"collections"`
-	Related     []string       `json:"related"`
-	Lede        string         `json:"lede"`
-	Recap       string         `json:"recap"`
-	Concepts    []studyConcept `json:"concepts"`
-	Transfer    *struct {
+	Slug        string   `json:"slug"`
+	Title       string   `json:"title"`
+	LessonTitle string   `json:"lessonTitle"`
+	Category    string   `json:"category"`
+	Collections []string `json:"collections"`
+	Related     []string `json:"related"`
+	Lede        string   `json:"lede"`
+	Recap       string   `json:"recap"`
+	Scenario    *struct {
+		Name  string `json:"name"`
+		Setup string `json:"setup"`
+	} `json:"scenario,omitempty"`
+	Concepts []studyConcept `json:"concepts"`
+	Transfer *struct {
 		Intro  string       `json:"intro"`
 		Checks []studyCheck `json:"checks"`
 	} `json:"transfer,omitempty"`
 	Glossary json.RawMessage `json:"glossary,omitempty"` // optional; shape owned by the lesson schema
 	Report   string          `json:"report"`
+	Claims   []string        `json:"claims,omitempty"`  // section lessons only: ids of the claims it teaches
+	Anchors  *topicAnchors   `json:"anchors,omitempty"` // built-in topics: lib/topic-anchors.json (booklinks.go)
 
-	terms []glossTerm // Glossary, read tolerantly
+	terms  []glossTerm // Glossary, read tolerantly
+	module bool        // one of the operator's published modules (mcp_modules.go), not the index
 }
 
 // glossTerm is one glossary entry, read from whatever shape the lessons use: a list of objects
@@ -210,6 +222,9 @@ func parseStudyIndex(b []byte) (*studyIndex, error) {
 		t.terms = parseGlossary(t.Glossary)
 		idx.bySlug[t.Slug] = t
 	}
+	if err := idx.indexSections(); err != nil {
+		return nil, err
+	}
 	return &idx, nil
 }
 
@@ -285,13 +300,19 @@ func overlap(toks []string, text string) int {
 
 // findTopic accepts a slug or a (fuzzy) title. Unknown: an error naming the closest topics.
 func (idx *studyIndex) findTopic(q string) (*studyTopic, error) {
+	return findIn(idx.bySlug, idx.Topics, q)
+}
+
+// findIn is findTopic over any list of topics (the library's: built-ins then modules); bySlug
+// answers exact slugs first.
+func findIn(bySlug map[string]*studyTopic, topics []*studyTopic, q string) (*studyTopic, error) {
 	q = strings.TrimSpace(q)
-	if t := idx.bySlug[strings.ToLower(q)]; t != nil {
+	if t := bySlug[strings.ToLower(q)]; t != nil {
 		return t, nil
 	}
 	n := norm(q)
 	var sub []*studyTopic
-	for _, t := range idx.Topics {
+	for _, t := range topics {
 		if n != "" && (norm(t.Slug) == n || norm(t.Title) == n || norm(t.LessonTitle) == n) {
 			return t, nil
 		}
@@ -302,17 +323,21 @@ func (idx *studyIndex) findTopic(q string) (*studyTopic, error) {
 	if len(sub) == 1 {
 		return sub[0], nil
 	}
-	return nil, fmt.Errorf("unknown topic %q. Close matches: %s. Call list_topics for all topics", q, idx.closest(q, sub))
+	return nil, fmt.Errorf("unknown topic %q. Close matches: %s. Call list_topics for all topics and modules", q, closestIn(topics, q, sub))
 }
 
 func (idx *studyIndex) closest(q string, prefer []*studyTopic) string {
+	return closestIn(idx.Topics, q, prefer)
+}
+
+func closestIn(topics []*studyTopic, q string, prefer []*studyTopic) string {
 	toks := queryTokens(q)
 	type scored struct {
 		t *studyTopic
 		s int
 	}
 	var c []scored
-	for _, t := range idx.Topics {
+	for _, t := range topics {
 		s := 3*overlap(toks, t.Title+" "+t.LessonTitle+" "+strings.ReplaceAll(t.Slug, "-", " ")) + overlap(toks, t.Recap)
 		for _, p := range prefer {
 			if p == t {
@@ -360,7 +385,8 @@ func (t *studyTopic) findConcept(q string) (*studyConcept, error) {
 type searchHit struct {
 	Topic   string  `json:"topic"`
 	Concept string  `json:"concept,omitempty"`
-	Kind    string  `json:"kind"` // topic | concept | glossary | trail
+	Kind    string  `json:"kind"`             // topic | concept | glossary | trail | report (modules only)
+	Module  bool    `json:"module,omitempty"` // the hit is in one of the operator's modules
 	Title   string  `json:"title"`
 	Snippet string  `json:"snippet"`
 	Score   float64 `json:"score"`
@@ -402,6 +428,12 @@ func splitSentences(text string) []string {
 // search scores every unit (a topic, a concept, a glossary term, a trail) by weighted token overlap
 // plus a bonus when the whole query appears verbatim. Deterministic; ties keep index order.
 func (idx *studyIndex) search(query string, limit int) []searchHit {
+	return searchTopics(idx.Topics, query, limit)
+}
+
+// searchTopics is search over any list of topics. A module's report is searched too (kind "report");
+// the built-in topics' reports are not (their lessons are the curated summary of them).
+func searchTopics(topics []*studyTopic, query string, limit int) []searchHit {
 	toks := queryTokens(query)
 	if len(toks) == 0 {
 		return []searchHit{}
@@ -426,9 +458,15 @@ func (idx *studyIndex) search(query string, limit int) []searchHit {
 		return s * float64(len(matched)) / float64(len(toks))
 	}
 	hits := []searchHit{}
-	for _, t := range idx.Topics {
+	for _, t := range topics {
+		n := len(hits)
 		if s := score([]searchField{{t.Title + " " + t.LessonTitle, 5}, {t.Recap, 2}, {t.Lede, 1}}); s > 0 {
 			hits = append(hits, searchHit{Topic: t.Slug, Kind: "topic", Title: t.Title, Snippet: snippet(toks, t.Recap, t.Lede), Score: s})
+		}
+		if t.module && t.Report != "" {
+			if s := score([]searchField{{t.Report, 1}}); s > 0 {
+				hits = append(hits, searchHit{Topic: t.Slug, Kind: "report", Title: t.Title, Snippet: snippet(toks, t.Report), Score: s})
+			}
 		}
 		for _, c := range t.Concepts {
 			body := strings.Join(c.Explain, " ")
@@ -450,6 +488,9 @@ func (idx *studyIndex) search(query string, limit int) []searchHit {
 			if s := score([]searchField{{g.Term, 4}, {g.Def, 1}}); s > 0 {
 				hits = append(hits, searchHit{Topic: t.Slug, Kind: "glossary", Title: g.Term, Snippet: trimTo(g.Def, 240), Score: s})
 			}
+		}
+		for i := n; t.module && i < len(hits); i++ {
+			hits[i].Module = true
 		}
 	}
 	sort.SliceStable(hits, func(i, j int) bool { return hits[i].Score > hits[j].Score })
@@ -523,7 +564,11 @@ func ocTime(v float64) time.Time {
 // ── The MCP server ──────────────────────────────────────────────────────────────────────────────
 
 const mcpInstructions = `Tangent is the operator's private learning app: short lessons on ideas (game theory, metallurgy, habits, …), each with a cited research report, and the operator's own "Ask About It" Q&A threads.
-Use it to pull the key information about a concept and apply it to the problem at hand. Typical flow: search (or list_topics) → get_concept → get_report only if you need the full cited detail. get_conversation shows what the operator already asked and was told about a topic. Everything is read-only.`
+Two kinds of lesson: the built-in topics, and MODULES — lessons the operator built for themselves in the app's module studio (list_topics marks them kind:"module"; search hits and get_concept results from one carry module:true). A module is used exactly like a topic: pass its slug as the topic argument of every tool. Modules come and go while the server runs, so list_topics or search again rather than reusing an old slug list.
+Use it to pull the key information about a concept and apply it to the problem at hand. Typical flow: search (or list_topics) → get_concept → get_report only if you need the full cited detail. get_conversation shows what the operator already asked and was told about a topic or module. Every tool is read-only except ask_tutor, build_module and cancel_build (and add_book and recover_build, below).
+ask_tutor (when offered) asks the operator's study-chat tutor a follow-up question about a lesson or concept ON THE OPERATOR'S BEHALF: it posts into their own topic thread (marked as asked by an agent) and spends their LLM budget, so use it only for a real follow-up the material does not already answer, one focused question at a time. It also takes a claim id from list_claims, and asks in that claim's own thread.
+build_module (when offered) builds a new module in the operator's app ON THEIR BEHALF through its module studio: it spends their LLM budget (up to the per-module cap) and, while the build is open, ask_tutor and their study chat are refused. Use it only when the operator asked for a module; follow it with get_build, answer the builder's questions with build_module, stop it with cancel_build. recover_build (when offered) publishes the module of a build that ended without publishing (failed, idle, over_budget) when its content already passed every gate, the independent review included: no model call, no spend; use it only when the operator asks to recover that build.
+find_books, add_book and get_book (when offered) work with the operator's book shelf: find_books lists candidate books for a topic or module from the library catalogues (each names the subject heading or words it matched); add_book puts one on the shelf by ISBN or Open Library id (no LLM, no spend) and links it to topics; get_book reads it back with its chapters and topic links.`
 
 func compact(v any) *mcp.CallToolResult {
 	b, _ := json.Marshal(v)
@@ -538,6 +583,7 @@ type listTopicsIn struct{}
 
 type topicSummary struct {
 	Slug        string   `json:"slug"`
+	Kind        string   `json:"kind"` // topic | module
 	Title       string   `json:"title"`
 	Category    string   `json:"category"`
 	Collections []string `json:"collections,omitempty"`
@@ -551,21 +597,22 @@ type searchIn struct {
 }
 
 type getConceptIn struct {
-	Topic   string `json:"topic" jsonschema:"topic slug (e.g. history-of-metallurgy) or its title"`
+	Topic   string `json:"topic" jsonschema:"topic or module slug (e.g. history-of-metallurgy) or its title"`
 	Concept string `json:"concept,omitempty" jsonschema:"concept id (e.g. hm-scale) or title; omit for a summary of every concept in the topic"`
 }
 
 type topicIn struct {
-	Topic string `json:"topic" jsonschema:"topic slug or title"`
+	Topic string `json:"topic" jsonschema:"topic or module slug, or its title"`
 }
 
 type getConversationIn struct {
-	Topic string `json:"topic" jsonschema:"topic slug or title"`
+	Topic string `json:"topic" jsonschema:"topic or module slug, or its title; or a claim id from list_claims"`
 	Limit int    `json:"limit,omitempty" jsonschema:"how many of the most recent turns, default 20, at most 200"`
 }
 
 type conceptBundle struct {
 	Topic          string               `json:"topic"`
+	Module         bool                 `json:"module,omitempty"` // the topic is one of the operator's modules
 	TopicTitle     string               `json:"topicTitle"`
 	ID             string               `json:"id"`
 	Title          string               `json:"title"`
@@ -622,7 +669,7 @@ func termsUsed(terms []glossTerm, text string) []glossTerm {
 }
 
 func bundle(t *studyTopic, c *studyConcept) conceptBundle {
-	b := conceptBundle{Topic: t.Slug, TopicTitle: t.Title, ID: c.ID, Title: c.Title, Takeaway: c.Takeaway, Explanation: c.Explain, Analogy: c.Analogy, Example: c.Example, Trails: c.Trails, Sources: c.Sources, Misconceptions: []studyMisconception{}, Checks: []checkBrief{}}
+	b := conceptBundle{Topic: t.Slug, Module: t.module, TopicTitle: t.Title, ID: c.ID, Title: c.Title, Takeaway: c.Takeaway, Explanation: c.Explain, Analogy: c.Analogy, Example: c.Example, Trails: c.Trails, Sources: c.Sources, Misconceptions: []studyMisconception{}, Checks: []checkBrief{}}
 	if b.Sources == nil {
 		b.Sources = []studySource{}
 	}
@@ -654,6 +701,7 @@ func exampleSteps(c *studyConcept) []string {
 
 type topicBundle struct {
 	Topic       string          `json:"topic"`
+	Module      bool            `json:"module,omitempty"` // one of the operator's modules
 	Title       string          `json:"title"`
 	Category    string          `json:"category"`
 	Summary     string          `json:"summary"`
@@ -676,7 +724,7 @@ type conceptDigest struct {
 }
 
 func topicDigest(t *studyTopic) topicBundle {
-	b := topicBundle{Topic: t.Slug, Title: t.Title, Category: t.Category, Summary: t.Recap, Related: t.Related, Glossary: t.terms, Concepts: []conceptDigest{},
+	b := topicBundle{Topic: t.Slug, Module: t.module, Title: t.Title, Category: t.Category, Summary: t.Recap, Related: t.Related, Glossary: t.terms, Concepts: []conceptDigest{},
 		Report:      fmt.Sprintf("get_report(%q): the full cited report (%d words)", t.Slug, len(strings.Fields(t.Report))),
 		NextActions: "get_concept with a concept id for the worked example, checks, trails and full sources"}
 	for _, c := range t.Concepts {
@@ -704,6 +752,7 @@ type convTurn struct {
 	Question  string   `json:"q"`
 	Highlight string   `json:"highlight,omitempty"`
 	Step      string   `json:"step,omitempty"`
+	Via       string   `json:"via,omitempty"` // "agent": asked through ask_tutor
 	Answer    string   `json:"a"`
 	Sources   []string `json:"sources,omitempty"`
 	Error     string   `json:"error,omitempty"`
@@ -712,12 +761,15 @@ type convTurn struct {
 type convSummary struct {
 	Topic        string `json:"topic"`
 	Title        string `json:"title"`
+	Claim        string `json:"claim,omitempty"` // a claim's thread: its id for get_claim
 	Turns        int    `json:"turns"`
 	LastActivity string `json:"lastActivity,omitempty"`
 }
 
-// newMCPServer builds the server and its tools. conv == nil: no conversation tools.
-func newMCPServer(idx *studyIndex, conv conversations) *mcp.Server {
+// newMCPServer builds the server and its tools. mods == nil: the study index only, no modules.
+// conv == nil: no conversation tools. tut == nil: no ask_tutor. bld == nil: no build tools.
+func newMCPServer(idx *studyIndex, mods *ownerModules, conv conversations, tut tutor, bld builder) *mcp.Server {
+	lib := library{idx: idx, mods: mods}
 	s := mcp.NewServer(&mcp.Implementation{Name: "tangent", Title: "Tangent study notes", Version: "1"}, &mcp.ServerOptions{
 		Instructions: mcpInstructions,
 		Capabilities: &mcp.ServerCapabilities{Tools: &mcp.ToolCapabilities{}},
@@ -726,11 +778,15 @@ func newMCPServer(idx *studyIndex, conv conversations) *mcp.Server {
 	ro := &mcp.ToolAnnotations{ReadOnlyHint: true, IdempotentHint: true, OpenWorldHint: &closedWorld}
 
 	mcp.AddTool(s, &mcp.Tool{Name: "list_topics", Annotations: ro,
-		Description: "List every topic in Tangent (the operator's study library): slug, title, category, a one-sentence summary and the titles of its concepts. Call this to see what is covered before get_concept, or use search for a specific idea."},
+		Description: "List every topic in Tangent (the operator's study library) and every module the operator built in the app (kind:\"module\", category \"Mine\"; built-in topics are kind:\"topic\"): slug, kind, title, category, a one-sentence summary and the titles of its concepts. Call this to see what is covered before get_concept, or use search for a specific idea."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, _ listTopicsIn) (*mcp.CallToolResult, any, error) {
-			out := make([]topicSummary, 0, len(idx.Topics))
-			for _, t := range idx.Topics {
-				ts := topicSummary{Slug: t.Slug, Title: t.Title, Category: t.Category, Collections: t.Collections, Summary: t.Recap, Concepts: []string{}}
+			all := lib.all(lib.modulesOrLog(ctx, "list_topics", false))
+			out := make([]topicSummary, 0, len(all))
+			for _, t := range all {
+				ts := topicSummary{Slug: t.Slug, Kind: "topic", Title: t.Title, Category: t.Category, Collections: t.Collections, Summary: t.Recap, Concepts: []string{}}
+				if t.module {
+					ts.Kind = "module"
+				}
 				for _, c := range t.Concepts {
 					ts.Concepts = append(ts.Concepts, c.ID+": "+c.Title)
 				}
@@ -740,7 +796,7 @@ func newMCPServer(idx *studyIndex, conv conversations) *mcp.Server {
 		})
 
 	mcp.AddTool(s, &mcp.Tool{Name: "search", Annotations: ro,
-		Description: "Find where an idea is covered across all lessons: matches topic titles, concept titles, takeaways and explanations, glossary terms and follow-up trail questions. Returns ranked hits with topic slug, concept id and a snippet; pass them to get_concept."},
+		Description: "Find where an idea is covered across all lessons, the built-in topics and the operator's own modules alike: matches topic titles, concept titles, takeaways and explanations, glossary terms, follow-up trail questions and (modules only) the module's report text. Returns ranked hits with topic slug, concept id and a snippet (a hit in a module has module:true; kind \"report\" is a match in a module's report); pass them to get_concept, or get_report for a report hit."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in searchIn) (*mcp.CallToolResult, any, error) {
 			if strings.TrimSpace(in.Query) == "" {
 				return nil, nil, errors.New("query is empty")
@@ -752,13 +808,13 @@ func newMCPServer(idx *studyIndex, conv conversations) *mcp.Server {
 			if limit > 50 {
 				limit = 50
 			}
-			return compact(map[string]any{"query": in.Query, "hits": idx.search(in.Query, limit)}), nil, nil
+			return compact(map[string]any{"query": in.Query, "hits": searchTopics(lib.all(lib.modulesOrLog(ctx, "search", true)), in.Query, limit)}), nil, nil
 		})
 
 	mcp.AddTool(s, &mcp.Tool{Name: "get_concept", Annotations: ro,
-		Description: "Get the key information about one concept, ready to apply to a problem: takeaway, explanation, worked example, common misconceptions (and why they are wrong), check questions, the transfer question, glossary terms used, follow-up trails and source URLs. Omit `concept` for a digest of every concept in the topic. `topic` takes a slug or title; `concept` an id or title."},
+		Description: "Get the key information about one concept, ready to apply to a problem: takeaway, explanation, worked example, common misconceptions (and why they are wrong), check questions, the transfer question, glossary terms used, follow-up trails and source URLs. Omit `concept` for a digest of every concept in the topic. `topic` takes a topic or module slug, or a title; `concept` an id or title. A module's result carries module:true and has the same shape."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in getConceptIn) (*mcp.CallToolResult, any, error) {
-			t, err := idx.findTopic(in.Topic)
+			t, err := lib.find(ctx, in.Topic)
 			if err != nil {
 				return nil, nil, err
 			}
@@ -773,9 +829,9 @@ func newMCPServer(idx *studyIndex, conv conversations) *mcp.Server {
 		})
 
 	mcp.AddTool(s, &mcp.Tool{Name: "get_report", Annotations: ro,
-		Description: "Get a topic's full research report as markdown, with inline citations (links to papers and sources). Long (often 2,000+ words): use get_concept first and fetch the report only when you need the detailed evidence or a citation."},
+		Description: "Get a topic's or module's full research report as markdown, with inline citations (links to papers and sources). Long (often 2,000+ words): use get_concept first and fetch the report only when you need the detailed evidence or a citation."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in topicIn) (*mcp.CallToolResult, any, error) {
-			t, err := idx.findTopic(in.Topic)
+			t, err := lib.find(ctx, in.Topic)
 			if err != nil {
 				return nil, nil, err
 			}
@@ -785,34 +841,46 @@ func newMCPServer(idx *studyIndex, conv conversations) *mcp.Server {
 			return textResult(t.Report), nil, nil
 		})
 
+	registerClaims(s, idx, ro, mods)
+
 	if conv == nil {
 		return s
 	}
 
 	mcp.AddTool(s, &mcp.Tool{Name: "list_conversations", Annotations: ro,
-		Description: "List the topics where the operator has asked questions in the lesson sidebar (\"Ask About It\"), with the number of Q&A turns and the last activity time. Use get_conversation to read one."},
+		Description: "List the topics and modules where the operator has asked questions in the lesson sidebar (\"Ask About It\"), with the number of Q&A turns and the last activity time. Chats about a side section's claim are listed too, with `claim` set to the claim's id. Use get_conversation to read one."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, _ listTopicsIn) (*mcp.CallToolResult, any, error) {
 			type res struct {
 				s   convSummary
 				err error
 			}
-			results := make([]res, len(idx.Topics))
+			var all []convSummary
+			for _, t := range lib.all(lib.modulesOrLog(ctx, "list_conversations", false)) {
+				all = append(all, convSummary{Topic: t.Slug, Title: t.Title})
+			}
+			for _, sec := range idx.Sections {
+				for _, c := range sec.Claims {
+					all = append(all, convSummary{Topic: claimThread(c.ID), Title: c.Statement, Claim: c.ID})
+				}
+			}
+			results := make([]res, len(all))
 			var wg sync.WaitGroup
 			sem := make(chan struct{}, 8)
-			for i, t := range idx.Topics {
+			for i, s := range all {
 				wg.Add(1)
-				go func(i int, t *studyTopic) {
+				go func(i int, s convSummary) {
 					defer wg.Done()
 					sem <- struct{}{}
 					defer func() { <-sem }()
 					cctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 					defer cancel()
-					n, last, err := conv.Summary(cctx, t.Slug)
-					results[i] = res{convSummary{Topic: t.Slug, Title: t.Title, Turns: n}, err}
+					n, last, err := conv.Summary(cctx, s.Topic)
+					s.Turns = n
 					if !last.IsZero() {
-						results[i].s.LastActivity = last.Format(time.RFC3339)
+						s.LastActivity = last.Format(time.RFC3339)
 					}
-				}(i, t)
+					results[i] = res{s, err}
+				}(i, s)
 			}
 			wg.Wait()
 			// One topic's error must not hide every other thread: skip it (logged), and fail only
@@ -837,9 +905,9 @@ func newMCPServer(idx *studyIndex, conv conversations) *mcp.Server {
 		})
 
 	mcp.AddTool(s, &mcp.Tool{Name: "get_conversation", Annotations: ro,
-		Description: "Read the operator's sidebar Q&A on one topic: each question (with the lesson text they highlighted and the lesson step they were on), the answer they got, and the web sources the answer used. Most recent last. Shows what they already explored and how it was explained to them."},
+		Description: "Read the operator's sidebar Q&A on one topic or module, or about one claim (pass its id from list_claims): each question (with the lesson text they highlighted and the lesson step they were on), the answer they got, and the web sources the answer used. Most recent last. Shows what they already explored and how it was explained to them."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in getConversationIn) (*mcp.CallToolResult, any, error) {
-			t, err := idx.findTopic(in.Topic)
+			slug, title, err := lib.thread(ctx, in.Topic)
 			if err != nil {
 				return nil, nil, err
 			}
@@ -852,7 +920,7 @@ func newMCPServer(idx *studyIndex, conv conversations) *mcp.Server {
 			}
 			cctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 			defer cancel()
-			th, err := conv.Thread(cctx, t.Slug)
+			th, err := conv.Thread(cctx, slug)
 			if err != nil {
 				return nil, nil, errors.New("could not read the conversation right now (the chat agent is unreachable)")
 			}
@@ -863,14 +931,20 @@ func newMCPServer(idx *studyIndex, conv conversations) *mcp.Server {
 			}
 			out := make([]convTurn, 0, len(turns))
 			for _, tt := range turns {
-				out = append(out, convTurn{Question: tt.Question, Highlight: tt.Highlight, Step: tt.StepLabel, Answer: tt.Answer, Sources: tt.Sources, Error: tt.Error})
+				out = append(out, convTurn{Question: tt.Question, Highlight: tt.Highlight, Step: tt.StepLabel, Via: tt.Via, Answer: tt.Answer, Sources: tt.Sources, Error: tt.Error})
 			}
-			body := map[string]any{"topic": t.Slug, "title": t.Title, "total": total, "turns": out}
+			body := map[string]any{"topic": slug, "title": title, "total": total, "turns": out}
 			if th.Pending != nil {
 				body["pending"] = th.Pending.Question
 			}
 			return compact(body), nil, nil
 		})
+	if tut != nil {
+		registerAskTutor(s, lib, tut)
+	}
+	if bld != nil {
+		registerBuildTools(s, bld)
+	}
 	return s
 }
 
@@ -892,9 +966,16 @@ func requireBearer(token string, next http.Handler) http.Handler {
 
 const mcpMinToken = 16
 
+const mcpWriteTimeout = askMaxWait + 60*time.Second
+
 // mcpServerFor is the MCP listener, or nil when MCP_TOKEN is unset (disabled: no port opened).
-// Conversation tools need both opencode (h) and the legacy owner; without either they are omitted.
-func mcpServerFor(cfg config, h *hub) (*http.Server, error) {
+// Conversation tools and ask_tutor need both opencode (h) and the legacy owner; without either
+// they are omitted. guards are ask_tutor's instance-wide checks (chat gate, build lock, budget latch).
+// The build tools (build_module, get_build, cancel_build) also need the studio with its ledger (st).
+//
+// store is the module store (nil without a database): the owner's published modules are served
+// beside the index when it AND the legacy owner are set, else topics only.
+func mcpServerFor(cfg config, h *hub, guards tutorGuards, store *moduleStore, st *studio, books *bookService) (*http.Server, error) {
 	if cfg.MCPToken == "" {
 		return nil, nil
 	}
@@ -914,6 +995,7 @@ func mcpServerFor(cfg config, h *hub) (*http.Server, error) {
 		return nil, fmt.Errorf("STUDY_INDEX: %w", err)
 	}
 	var conv conversations
+	var tut tutor
 	switch {
 	case h == nil:
 		log.Printf("MCP: OPENCODE_URL unset, conversation tools disabled")
@@ -921,12 +1003,37 @@ func mcpServerFor(cfg config, h *hub) (*http.Server, error) {
 		log.Printf("MCP: LEGACY_THREADS_USER unset, conversation tools disabled")
 	default:
 		conv = ownerThreads{h: h, owner: cfg.LegacyThreadsUser}
+		tut = ownerTutor{h: h, owner: cfg.LegacyThreadsUser, guards: guards}
 	}
-	log.Printf("MCP: %d topics from %s; conversations %v", len(idx.Topics), cfg.StudyIndex, conv != nil)
-	return &http.Server{Addr: cfg.MCPListen, Handler: mcpHandler(cfg.MCPToken, newMCPServer(idx, conv)), ReadHeaderTimeout: 10 * time.Second,
-		// Bounds slow or idle clients (they still need the token): a request has 30s to arrive, a
-		// response 60s (get_conversation's own opencode call is capped at 15s), an idle conn 120s.
-		ReadTimeout: 30 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 120 * time.Second}, nil
+	var bld builder
+	switch {
+	case tut == nil:
+	case st == nil || st.ledger == nil:
+		log.Printf("MCP: no module studio (database), build tools disabled")
+	default:
+		bld = ownerBuilder{h: h, st: st, owner: cfg.LegacyThreadsUser, guards: guards, books: books}
+	}
+	var mods *ownerModules
+	switch {
+	case store == nil:
+		log.Printf("MCP: no database, modules disabled")
+	case cfg.LegacyThreadsUser == "":
+		log.Printf("MCP: LEGACY_THREADS_USER unset, modules disabled")
+	default:
+		mods = &ownerModules{store: store, owner: cfg.LegacyThreadsUser}
+	}
+	srv := newMCPServer(idx, mods, conv, tut, bld)
+	// Books (mcp_books.go): bound to the same owner as the modules; needs the database.
+	if books != nil && mods != nil {
+		registerBookTools(srv, library{idx: idx, mods: mods}, books, cfg.LegacyThreadsUser)
+	}
+	log.Printf("MCP: %d topics from %s; modules %v; conversations %v; build tools %v; book tools %v; grounding tools %v", len(idx.Topics), cfg.StudyIndex, mods != nil, conv != nil, bld != nil, books != nil && mods != nil, mods != nil)
+	return &http.Server{Addr: cfg.MCPListen, Handler: mcpHandler(cfg.MCPToken, srv), ReadHeaderTimeout: 10 * time.Second,
+		// Bounds slow or idle clients (they still need the token): a request has 30s to arrive, an
+		// idle conn 120s. A response may take as long as ask_tutor's longest wait (askMaxWait) plus
+		// its turn start (30s) and a stored-answer read (15s) — or build_module's (buildMaxWait, its
+		// turn start, buildSettle and a status read); every other tool answers within 15s.
+		ReadTimeout: 30 * time.Second, WriteTimeout: mcpWriteTimeout, IdleTimeout: 120 * time.Second}, nil
 }
 
 // mcpHandler is everything served on MCP_LISTEN: /mcp, behind the bearer token.

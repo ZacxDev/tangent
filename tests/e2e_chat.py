@@ -12,6 +12,7 @@ Run on NixOS (tests/run.sh does this):
     --run 'python3 tests/e2e_chat.py'
 
 Env: RH_SERVER_BIN  a prebuilt backend binary (default: go build ./server into a temp dir)
+     RH_SHOTS_CLAIM  if set, a directory: screenshots of a claim with its chat open
 Args: -k <substr>   only run tests whose name contains <substr> (repeatable)
 
 Prints "PASS <name>" / "FAIL <name>: <message>" per test, then a summary; exit 1 on failure.
@@ -25,6 +26,7 @@ import sys
 import tempfile
 import time
 import traceback
+import urllib.error
 import urllib.request
 
 from playwright.sync_api import sync_playwright
@@ -557,6 +559,233 @@ def t_narrow_bottom_sheet(page):
     check(abs(box["y"] + box["height"] - 844) < 2 and box["y"] > 100 and box["width"] >= 389, f"not a bottom sheet: {box}")
 
 
+MCP_TOKEN = "e2e-mcp-token-0123456789abcdef"
+
+
+def mcp_call(name, args):
+    """One tools/call on the backend's MCP listener (stateless Streamable HTTP, JSON responses)."""
+    headers = {"Authorization": f"Bearer {MCP_TOKEN}", "Content-Type": "application/json",
+               "Accept": "application/json, text/event-stream", "Mcp-Protocol-Version": "2025-11-25"}
+    out = None
+    for body in ({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "e2e", "version": "1"}}},
+                 {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": name, "arguments": args}}):
+        req = urllib.request.Request(f"{MCP}/mcp", data=json.dumps(body).encode(), headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = json.loads(r.read())
+    return out["result"]
+
+
+def study_context_block(text):
+    m = re.search(r"<study_context>\n.*?</study_context>\n", text, re.S)
+    check(m, f"no study_context block in:\n{text[:400]}")
+    return m.group(0)
+
+
+def t_ask_tutor_matches_the_in_app_ask_and_shows_in_the_sidebar(page):
+    # The learner asks from idea 1's "How it works" screen in the app...
+    open_topic(page, SLUG)
+    data = lesson_data(page, SLUG)
+    advance_to(page, data, "explain")
+    check(screen_concept(page) == data["concepts"][0]["id"], "the first explain screen is not idea 1's")
+    open_panel(page)
+    send(page, "E2E-BROWSER-Q what does this mean?")
+    wait_done(page)
+    browser_prompt = last_prompt()
+    # ...and an agent asks about the same concept through MCP ask_tutor.
+    res = mcp_call("ask_tutor", {"topic": SLUG, "concept_id": data["concepts"][0]["id"], "question": "E2E-AGENT-Q why does it hold?"})
+    check(not res.get("isError"), f"ask_tutor failed: {res}")
+    body = json.loads(res["content"][0]["text"])
+    agent_prompt = last_prompt()
+    check(agent_prompt["id"] != browser_prompt["id"] and agent_prompt["session"] == browser_prompt["session"], "the agent's turn is not in the learner's own thread")
+    check(body["status"] == "done" and body["turn_id"] == agent_prompt["id"] and "Nash test" in body["answer"], f"ask_tutor result {body}")
+    check(body["sources"] == ["https://example.org/source-1"], f"ask_tutor sources {body['sources']}")
+    # The study context is the one the app itself sent from that screen, byte for byte.
+    b, a = study_context_block(browser_prompt["text"]), study_context_block(agent_prompt["text"])
+    check(a == b, f"ask_tutor's study context differs from the app's.\n--- app\n{b}\n--- ask_tutor\n{a}")
+    check(agent_prompt["metadata"]["rh"]["via"] == "agent" and "via" not in browser_prompt["metadata"]["rh"], "via metadata wrong")
+    # The sidebar shows the agent's question, marked; the learner's own is not.
+    page.reload()
+    page.wait_for_selector('[data-testid="lesson-screen"]')
+    open_panel(page)
+    page.wait_for_function("() => [...document.querySelectorAll('[data-testid=chat-user]')].some(e => e.innerText.includes('E2E-AGENT-Q'))")
+    bubbles = page.locator('[data-testid="chat-user"]')
+    agent_bubble = bubbles.filter(has_text="E2E-AGENT-Q").last
+    mine = bubbles.filter(has_text="E2E-BROWSER-Q").last
+    check(agent_bubble.locator('[data-testid="chat-asked-by"]').inner_text() == "Asked by an agent on your behalf", "the agent's question is not marked")
+    check(mine.locator('[data-testid="chat-asked-by"]').count() == 0, "the learner's own question is marked as an agent's")
+
+
+SECTION = "amberstory"
+with open(os.path.join(ROOT, "sections", SECTION, "claims.json"), encoding="utf-8") as _fh:
+    CLAIMS = {c["id"]: c for c in json.load(_fh)["claims"]}
+
+
+def open_claim(page, fragment):
+    page.goto(f"{BASE}/?c={time.time_ns()}#{SECTION}/{fragment}")
+    page.wait_for_selector("#section-view .claim")
+
+
+def wait_thread(page, claim_id):
+    page.wait_for_function("s => document.querySelector('#rh-chat-log').dataset.loaded === s && !document.querySelector('#rh-chat').hidden", arg=f"claim--{claim_id}")
+
+
+def ask_about(page, claim_id):
+    item = page.locator(f'.claim[data-claim="{claim_id}"]')
+    if not item.evaluate("e => e.open"):
+        item.locator("summary").click()
+    item.locator(".claim-ask").click()
+    wait_thread(page, claim_id)
+
+
+def focused(page, element_id):
+    page.wait_for_function("id => document.activeElement.id === id", arg=element_id)
+
+
+def claim_shot(page, name):
+    if os.environ.get("RH_SHOTS_CLAIM"):
+        os.makedirs(os.environ["RH_SHOTS_CLAIM"], exist_ok=True)
+        page.screenshot(path=os.path.join(os.environ["RH_SHOTS_CLAIM"], f"{name}.png"))
+
+
+def t_claim_chat(page):
+    open_claim(page, "iron-mail")
+    check(not page.locator("#rh-chat-launcher").is_visible(), "a launcher with no thread behind it")
+    ask_about(page, "iron-mail")
+    focused(page, "rh-chat-input")
+    check(page.text_content("#rh-chat-title") == CLAIMS["iron-mail"]["statement"], "the panel is not titled with the claim")
+    wait_label(page, "Amberstory field notes · Disputed")
+    check("about this claim yet" in page.inner_text('[data-testid="chat-empty"]'), page.inner_text("#rh-chat-log"))
+    send(page, "CLAIM-Q-1 does it hold?")
+    wait_done(page)
+    claim_shot(page, "claim-chat-desktop")
+    p = last_prompt()
+    check("Claim id: iron-mail\n" in p["text"] and f"Statement: {CLAIMS['iron-mail']['statement']}\n" in p["text"] and "<study_context>" not in p["text"], f"wrong prompt:\n{p['text'][:600]}")
+    check(page.locator('[data-testid="chat-asked-at"]').count() == 0, "a claim's question shows a lesson step")
+    # Another claim is another thread; the first one's history comes back.
+    ask_about(page, "copper-smelting")
+    check(page.locator('[data-testid="chat-empty"]').count() == 1 and "CLAIM-Q-1" not in page.inner_text("#rh-chat-log"), "a claim's question leaked into another claim")
+    wait_label(page, "Amberstory field notes · Supported")
+    ask_about(page, "iron-mail")
+    check("CLAIM-Q-1" in page.inner_text("#rh-chat-log") and "Nash test" in page.inner_text("#rh-chat-log"), "the claim's history did not come back")
+    # Collapsed: the launcher names the claim's chat and reopens it.
+    page.keyboard.press("Escape")
+    focused(page, "rh-chat-launcher")
+    check(page.inner_text("#rh-chat-launcher").strip().endswith("Ask about this claim"), page.inner_text("#rh-chat-launcher"))
+    page.click("#rh-chat-launcher")
+    # A lesson takes the panel over; going home closes it.
+    page.click('#section-view [data-topic="everything-but-the-metal"]')
+    page.wait_for_function("() => document.querySelector('#rh-chat-log').dataset.loaded === 'everything-but-the-metal'")
+    check(page.text_content("#rh-chat-title") == "Everything but the metal" and "CLAIM-Q-1" not in page.inner_text("#rh-chat-log"), "the lesson shows the claim's chat")
+    wait_label(page, f"Start · {STAGE['intro']}")
+    page.click("#rh-chat-close")
+    check(page.inner_text("#rh-chat-launcher").strip().endswith("Ask about this topic"), "the launcher still names the claim")
+    open_claim(page, "iron-mail")
+    ask_about(page, "iron-mail")
+    page.click("#section-back")
+    page.wait_for_selector("#rh-chat", state="hidden")
+    check(not page.locator("#rh-chat-launcher").is_visible(), "home shows a chat launcher")
+
+
+def t_claim_address(page):
+    open_claim(page, "smelting-fuel/ask")
+    wait_thread(page, "smelting-fuel")
+    focused(page, "rh-chat-input")
+    check(page.locator('[data-claim="smelting-fuel"]').evaluate("e => e.open"), "the claim is not open")
+    page.evaluate(f"location.hash = '{SECTION}/iron-mail/ask'")
+    wait_thread(page, "iron-mail")
+    focused(page, "rh-chat-input")
+    open_claim(page, "no-such-claim/ask")
+    page.wait_for_function("() => document.querySelector('#rh-chat').dataset.available === 'true'")
+    check(page.locator("#section-view").is_visible() and not page.locator("#rh-chat").is_visible() and not page.locator("#rh-chat-launcher").is_visible(), "an unknown claim must leave you on the section")
+
+
+def t_claim_address_signed_out(page):
+    """Signed out, the address opens the claim and asks to sign in; signing in goes on to the question box."""
+    context = page.context.browser.new_context(viewport={"width": 1400, "height": 900})
+    try:
+        page = context.new_page()
+        page.set_default_timeout(8000)
+        page.route("**/auth/v1/health", lambda r: r.fulfill(json={"name": "GoTrue"}))
+        page.route("**/auth/v1/token**", lambda r: r.fulfill(json={"access_token": user_token(CHAT_TEST_USER), "refresh_token": "x", "expires_in": 3600,
+                                                                   "user": {"id": CHAT_TEST_USER, "email": "learner@example.test"}}))
+        open_claim(page, "hay-balers/ask")
+        page.click("#rh-chat-signin")
+        check(page.text_content("#rh-chat-title") == CLAIMS["hay-balers"]["statement"], "signed out: the panel is not on the claim")
+        page.fill("#rh-auth-email", "learner@example.test")
+        page.fill("#rh-auth-password", "not-a-real-password")
+        page.click('[data-testid="auth-submit"]')
+        wait_thread(page, "hay-balers")
+        focused(page, "rh-chat-input")
+        check(page.locator('[data-claim="hay-balers"]').evaluate("e => e.open"), "signing in lost the claim")
+    finally:
+        context.close()
+
+
+def select_in(page, start, end):
+    page.evaluate("""([a, b]) => { const r = document.createRange(); r.setStart(document.querySelector(a), 0); const z = document.querySelector(b); r.setEnd(z, z.childNodes.length);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r); }""", [start, end])
+
+
+def t_claim_highlight(page):
+    open_claim(page, "iron-mail")
+    quote = '[data-claim="iron-mail"] .claim-sources q'
+    want = norm(page.locator(quote).first.inner_text())
+    select_in(page, quote, quote)
+    page.wait_for_selector("#rh-ask-selection", state="visible")
+    page.click("#rh-ask-selection")
+    wait_thread(page, "iron-mail")
+    check(norm(page.inner_text("#rh-chat-quote-text")).strip("“”") == want.strip("“”\""), f"quote chip {page.inner_text('#rh-chat-quote-text')!r}")
+    send(page, "What does this passage show?")
+    wait_done(page)
+    p = last_prompt()
+    check("Claim id: iron-mail\n" in p["text"] and want.strip("“”\"") in p["metadata"]["rh"]["highlight"], "the highlight did not reach the claim's thread")
+    # A selection over two claims belongs to neither.
+    select_in(page, '[data-claim="iron-mail"] .claim-review', '[data-claim="iron-mail"] + .claim .claim-statement')
+    page.wait_for_selector("#rh-ask-selection", state="hidden")
+
+
+def t_claim_chat_phone(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    for claim_id in ("iron-mail", None):  # None: the last claim on the page, with nothing below it to scroll into
+        if claim_id is None:
+            claim_id = page.locator(".claim").last.get_attribute("data-claim")
+        open_claim(page, f"{claim_id}/ask")
+        wait_thread(page, claim_id)
+        time.sleep(0.2)
+        line = page.locator(f'[data-claim="{claim_id}"] .claim-statement').bounding_box()
+        sheet = page.locator("#rh-chat").bounding_box()
+        bar = page.locator(".sidebar").bounding_box()
+        check(line["y"] >= bar["y"] + bar["height"] - 1 and line["y"] + 20 <= sheet["y"], f"{claim_id}: the claim at {line} is hidden by the bar {bar} or the chat {sheet}")
+        check(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0, "the page scrolls sideways")
+    if os.environ.get("RH_SHOTS_CLAIM"):
+        for scheme, width, height, name in (("light", 390, 844, "phone"), ("dark", 390, 844, "phone-dark"), ("dark", 1400, 900, "desktop-dark")):
+            page.emulate_media(color_scheme=scheme)
+            page.set_viewport_size({"width": width, "height": height})
+            open_claim(page, "iron-mail/ask")
+            wait_thread(page, "iron-mail")
+            time.sleep(0.5)
+            claim_shot(page, f"claim-chat-{name}")
+
+
+def post_chat(base, body):
+    req = urllib.request.Request(f"{base}/api/chat", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Authorization": f"Bearer {user_token(CHAT_TEST_USER)}", "Content-Type": "application/json", "X-RH-Chat": "1"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status, r.read().decode()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()
+
+
+def t_claim_chat_without_mcp(_page):
+    """The chat reads the study index itself: MCP off changes nothing, a missing index refuses claims."""
+    before = len(fake("prompts"))
+    code, body = post_chat(NO_INDEX, {"slug": "claim--flax", "question": "Q"})
+    check(code == 503 and "study index" in body and len(fake("prompts")) == before, f"without an index: {code} {body}")
+    code, body = post_chat(NO_MCP, {"slug": "claim--flax", "question": "Q"})
+    check(code == 202 and "Claim id: flax\n" in last_prompt()["text"], f"without MCP: {code} {body}")
+
+
 def t_unavailable_without_backend(page):
     open_topic(page, SLUG, base=STATIC)
     check(page.locator("#rh-chat-launcher").is_visible(), "no chat launcher on a topic page")
@@ -584,16 +813,26 @@ TESTS = [
     ("graceful 'unavailable' when served statically", t_unavailable_without_backend),
     ("resume: the step context is exact on a resumed lesson screen", t_context_after_resume),
     ("highlight -> Ask works on the source report overlay, with report context", t_highlight_on_report_overlay),
+    ("claim: button, title, own thread, launcher; lessons and home leave it", t_claim_chat),
+    ("claim: #section/claim/ask opens the chat on a cold load; unknown claims fall back", t_claim_address),
+    ("claim: #section/claim/ask signed out, then signed in", t_claim_address_signed_out),
+    ("claim: highlight -> Ask goes to that claim's thread", t_claim_highlight),
+    ("claim: on a phone the claim stays above the chat sheet", t_claim_chat_phone),
+    ("claim: the chat path has the claims with MCP off, and refuses without an index", t_claim_chat_without_mcp),
+    ("MCP ask_tutor: same study context as the in-app Ask, lands in the thread marked as an agent's", t_ask_tutor_matches_the_in_app_ask_and_shows_in_the_sidebar),
 ]
 
 
 def main():
-    global BASE, STATIC, FAKE_OC
+    global BASE, STATIC, FAKE_OC, MCP, NO_MCP, NO_INDEX
     filters = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "-k" and i + 1 < len(sys.argv)]
     procs = []
     tmp = tempfile.mkdtemp(prefix="rh-chat-e2e-")
     try:
-        FAKE_OC, fake_stt, app_port, static_port = free_port(), free_port(), free_port(), free_port()
+        FAKE_OC, fake_stt, app_port, static_port, mcp_port = free_port(), free_port(), free_port(), free_port(), free_port()
+        # The MCP server (ask_tutor) reads the study index the image builds with tools/export-study.mjs.
+        study_index = os.path.join(tmp, "study-index.json")
+        subprocess.run(["node", os.path.join(ROOT, "tools/export-study.mjs"), "--out", study_index], check=True)
         procs.append(subprocess.Popen([sys.executable, os.path.join(ROOT, "tests/fake_agent.py"), str(FAKE_OC), str(fake_stt)],
                                       env=dict(os.environ, FAKE_GOTRUE_USERS=CHAT_TEST_USER)))
         binary = os.environ.get("RH_SERVER_BIN")
@@ -603,25 +842,34 @@ def main():
         env = dict(os.environ, LISTEN=f"127.0.0.1:{app_port}", STATIC_DIR=ROOT, OPENCODE_URL=f"http://127.0.0.1:{FAKE_OC}",
                    OPENCODE_SERVER_PASSWORD="fake-oc-password", STT_URL=f"http://127.0.0.1:{fake_stt}", STT_TOKEN=STT_TOKEN, TURN_DEADLINE="60s",
                    GOTRUE_JWT_SECRET=TEST_JWT_SECRET, CHAT_ALLOWED_USERS=CHAT_TEST_USER,
-                   GOTRUE_URL=f"http://127.0.0.1:{fake_stt}")  # the fake's /admin/users (chat gate)
+                   GOTRUE_URL=f"http://127.0.0.1:{fake_stt}",  # the fake's /admin/users (chat gate)
+                   MCP_TOKEN=MCP_TOKEN, MCP_LISTEN=f"127.0.0.1:{mcp_port}", STUDY_INDEX=study_index, LEGACY_THREADS_USER=CHAT_TEST_USER)
         procs.append(subprocess.Popen([binary], env=env, stdout=open(os.path.join(tmp, "server.log"), "w"), stderr=subprocess.STDOUT))
+        # Two more backends on the same agent: MCP off, and no study index.
+        extra = []
+        for index in (study_index, os.path.join(tmp, "absent.json")):
+            extra.append(free_port())
+            e = {k: v for k, v in env.items() if not k.startswith("MCP_")}
+            procs.append(subprocess.Popen([binary], env=dict(e, LISTEN=f"127.0.0.1:{extra[-1]}", STUDY_INDEX=index), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        NO_MCP, NO_INDEX = (f"http://127.0.0.1:{p}" for p in extra)
         procs.append(subprocess.Popen([sys.executable, "-m", "http.server", str(static_port), "--bind", "127.0.0.1", "--directory", ROOT],
                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
-        BASE, STATIC = f"http://127.0.0.1:{app_port}", f"http://127.0.0.1:{static_port}"
+        BASE, STATIC, MCP = f"http://127.0.0.1:{app_port}", f"http://127.0.0.1:{static_port}", f"http://127.0.0.1:{mcp_port}"
         wait_http(f"http://127.0.0.1:{FAKE_OC}/__test/prompts")
         wait_http(f"{STATIC}/index.html")
-        end = time.time() + 20
-        while time.time() < end:  # health says chat once the backend's event stream is up
-            try:
-                req = urllib.request.Request(f"{BASE}/api/health", headers={"Authorization": f"Bearer {user_token(CHAT_TEST_USER)}"})
-                with urllib.request.urlopen(req, timeout=1) as r:
-                    if json.loads(r.read()).get("chat"):
-                        break
-            except Exception:  # noqa: BLE001
-                pass
-            time.sleep(0.1)
-        else:
-            raise RuntimeError("backend never reported chat ready")
+        for base in (BASE, NO_MCP, NO_INDEX):
+            end = time.time() + 20
+            while time.time() < end:  # health says chat once the backend's event stream is up
+                try:
+                    req = urllib.request.Request(f"{base}/api/health", headers={"Authorization": f"Bearer {user_token(CHAT_TEST_USER)}"})
+                    with urllib.request.urlopen(req, timeout=1) as r:
+                        if json.loads(r.read()).get("chat"):
+                            break
+                except Exception:  # noqa: BLE001
+                    pass
+                time.sleep(0.1)
+            else:
+                raise RuntimeError("backend never reported chat ready")
 
         passed = failed = 0
         with sync_playwright() as pw:

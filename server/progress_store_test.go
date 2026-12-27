@@ -58,9 +58,15 @@ func TestProgressStoreMigratesOnceAndHasNoGrantOnAuth(t *testing.T) {
 		t.Fatalf("second start: %v", err)
 	}
 	again.Close()
+	// Each embedded migration recorded exactly once (the file count, not a literal: every new
+	// migration would otherwise have to edit this test).
+	files, err := migrationFS.ReadDir("migrations")
+	if err != nil || len(files) < 1 {
+		t.Fatalf("embedded migrations: %d (%v)", len(files), err)
+	}
 	var n int
-	if err := store.pool.QueryRow(ctx, `SELECT count(*) FROM rh.schema_migrations`).Scan(&n); err != nil || n != 1 {
-		t.Fatalf("schema_migrations rows = %d (%v), want 1", n, err)
+	if err := store.pool.QueryRow(ctx, `SELECT count(*) FROM rh.schema_migrations`).Scan(&n); err != nil || n != len(files) {
+		t.Fatalf("schema_migrations rows = %d (%v), want %d (one per migration file)", n, err, len(files))
 	}
 	conn, err := pgx.Connect(ctx, url)
 	if err != nil {

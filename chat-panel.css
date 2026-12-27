@@ -34,12 +34,24 @@ body.rh-chat-is-open .rh-chat-launcher { display: none; }
 }
 .rh-chat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 18px 10px; border-bottom: 1px solid var(--rh-line); }
 .rh-chat-titles h2 { margin: 4px 0 4px; font: 600 17px/1.25 var(--rh-font-heading); }
+/* A claim's chat (sections.js): the header carries the whole claim, so it is smaller and kept to three lines. */
+.rh-chat.is-claim #rh-chat-title { display: -webkit-box; overflow: hidden; font-size: 16px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .rh-chat-context { margin: 0; color: var(--rh-text-muted); font: 11px/1.4 var(--rh-font-mono); }
 .rh-chat-close { white-space: nowrap; }
 .rh-chat-status { padding: 0 18px; color: var(--rh-text-muted); font-size: 12px; line-height: 1.45; }
 .rh-chat-status:not(:empty) { padding: 10px 18px; border-bottom: 1px solid var(--rh-line); }
 .rh-chat-log { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px; display: grid; align-content: start; gap: 12px; }
 .rh-chat-empty { color: var(--rh-text-muted); font-size: 13px; line-height: 1.5; }
+
+/* The module studio (chat-panel.js studio mode): intro, progress line with spend, actions. */
+#rh-build-module[hidden], .rh-studio-bar[hidden], .rh-studio-actions [hidden] { display: none; }
+.rh-studio-bar { padding: 10px 18px; border-bottom: 1px solid var(--rh-line); display: grid; gap: 8px; }
+.rh-studio-progress { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--rh-text); }
+.rh-studio-progress[data-ended="true"] { color: var(--rh-text-muted); }
+.rh-studio-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rh-studio-actions:not(:has(button:not([hidden]))) { display: none; }
+.rh-studio-intro { color: var(--rh-text-muted); font-size: 13px; line-height: 1.5; border-left: 3px solid var(--rh-accent); padding-left: 10px; }
+.rh-studio-intro p { margin: 0 0 6px; }
 
 .rh-msg { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
 .rh-msg-user { background: var(--rh-surface-hover); border: 1px solid var(--rh-line-strong); }

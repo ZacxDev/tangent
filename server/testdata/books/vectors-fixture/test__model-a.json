@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "model": "test/model-a",
+ "dims": 3,
+ "count": 2,
+ "f32": "test__model-a.f32",
+ "f32_sha256": "9ad50287abfb01df841744f1a3446eddc0290f80438c95d63a9d6d652cad7c49",
+ "keys": [
+  "2a0cb7e011dbcd93013fbe9b85218662f209a5d48b7fb686e42242a8caa75939",
+  "c98e14eaa8b733cb2dce719aa4f6598739ee7e2be252199318ab3e7d8fc540d8"
+ ],
+ "runs": [
+  {
+   "at": "2026-12-26T00:00:00.000Z",
+   "calls": 1,
+   "texts": 2
+  }
+ ]
+}

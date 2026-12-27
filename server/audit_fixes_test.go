@@ -107,6 +107,9 @@ func TestAPIPathsProbeWithoutToken(t *testing.T) {
 		"/api", "/api/", "/api/x", "/api/x/y", "/api/health", "/api/health/", "/api/chat", "/api/stop", "/api/stt",
 		"/api/threads", "/api/threads?slug=game-theory", "/api/stream?slug=game-theory", "/api/progress",
 		"/api/model/default", "/api//health", "/api/./health", "/api/progress/../health", "/api/%2e%2e/health",
+		"/api/modules", "/api/modules/", "/api/modules/some-module", "/api/modules/some-module/report", "/api/modules/some-module/export", "/api/modules/../progress",
+		"/api/studio", "/api/studio/", "/api/studio/cancel",
+		"/api/books", "/api/books/", "/api/books/resolve", "/api/books/00000000-0000-4000-8000-000000000000", "/api/books/../progress",
 	}
 	for _, p := range paths {
 		for _, m := range []string{http.MethodGet, http.MethodPost, http.MethodPut, http.MethodDelete} {

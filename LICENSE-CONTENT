@@ -7,6 +7,7 @@ https://creativecommons.org/licenses/by/4.0/
 Covered paths (the "Licensed Material"):
 
   lessons/                 the lesson scripts (text, checks, glossaries, trails)
+  sections/                the side sections: their claims, lessons and reports
   reports/                 the cited research reports
   research_notes/          the research notes behind the reports
   infographic-data.js      infographic copy and alt text

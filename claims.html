@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grounded claims · Tangent</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="auth.css" />
+    <script src="theme-init.js"></script>
+  </head>
+  <body>
+    <main id="main" class="main-content claims-page" tabindex="-1">
+      <header class="claims-head">
+        <a class="text-button" href="./">← Tangent</a>
+        <h1>Grounded claims</h1>
+        <p class="claims-lede">Your claims, by domain, with their evidence. Mark one reviewed only after reading the version shown here: the mark is saved for that version, and refused if the claim changed since.</p>
+      </header>
+      <p class="claims-message" data-testid="claims-message" role="status" aria-live="polite"></p>
+      <div id="claims-root" data-testid="claims-root"></div>
+    </main>
+    <script src="auth.js" defer></script>
+    <script src="claims.js" defer></script>
+  </body>
+</html>

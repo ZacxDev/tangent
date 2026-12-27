@@ -9,6 +9,19 @@
  * asks to sign in. Served statically (start.sh) there is no /api, so the panel says the chat is
  * unavailable and nothing else changes.
  *
+ * The module studio: the "Build a module" button on the home screen (shown only when signed in and the
+ * chat is available) opens the panel on the reserved `studio` thread — no lesson context, a short
+ * intro, and every message is a module-build turn on the server (server/studio.go). Its `build`
+ * events drive a progress line with spend and a "Cancel build" button (POST /api/studio/cancel); a
+ * `module` event shows "Open module" (data-topic = the slug; modules.js reloads My modules on
+ * rh:module-built so the topic exists when clicked). Opening any topic leaves the studio.
+ *
+ * Claim chats: on a side section's page (sections.js) every claim has its own thread, `claim--<id>`.
+ * "Ask about this claim", a highlight inside a claim, or the address #<section>/<claim>/ask opens it.
+ * sections.js says which claim is being asked about (rhSections.claimChat()); leaving the section or
+ * opening a topic ends that, and the panel leaves the thread. No study context is sent: the server
+ * puts the claim in the prompt from its own index (server/claim_chat.go).
+ *
  * Context comes from window.studyContext() (study-context.js). Model output is rendered
  * by renderMarkdown below, which ESCAPES everything first and only then builds a fixed
  * set of tags; no model text is ever assigned as HTML unescaped.
@@ -17,6 +30,13 @@
   const STEP_MS = 400;
   const MAX_RECORD_MS = 5 * 60 * 1000;
   const POST_HEADERS = { 'Content-Type': 'application/json', 'X-RH-Chat': '1' };
+  const STUDIO = 'studio';
+  const STAGES = {
+    researching: 'Researching sources', drafting: 'Drafting the lesson', validating: 'Checking it against the rules',
+    checking_sources: 'Checking every source and quote', reviewing: 'Independent review', registering: 'Publishing',
+    done: 'Published', failed: 'Stopped', over_budget: 'Budget reached', cancelled: 'Cancelled', idle: 'Closed (idle)',
+  };
+  const ENDED = new Set(['done', 'failed', 'over_budget', 'cancelled', 'idle']);
 
   const state = {
     available: null,   // null = checking, false = unavailable, true = ready
@@ -31,6 +51,12 @@
     anchor: null,
     recorder: null,
     lastLabel: '',
+    studio: false,     // the panel is on the module studio thread
+    claim: null,       // the panel is on a claim's thread: { id, slug, title, label } (sections.js)
+    wantFocus: false,  // opened before the chat was ready: focus the question box once it is
+    capUSD: 5,         // a build's cap (GET api/studio)
+    build: null,       // { stage, spent, cap, running, mine, message } of the build shown
+    builtSlug: null,   // a module the studio published: "Open module" shows once My modules has it
   };
 
   /* ---------- safe markdown ---------- */
@@ -106,7 +132,7 @@
   const root = document.createElement('div');
   root.innerHTML = `
     <button type="button" id="rh-chat-launcher" class="rh-chat-launcher" aria-controls="rh-chat" aria-expanded="false" hidden>
-      <span aria-hidden="true">✦</span> Ask about this topic
+      <span aria-hidden="true">✦</span> <span id="rh-chat-launcher-text">Ask about this topic</span>
     </button>
     <button type="button" id="rh-ask-selection" class="rh-ask-selection" hidden>Ask about this</button>
     <aside id="rh-chat" class="rh-chat" aria-label="Tangent study chat" hidden>
@@ -119,6 +145,13 @@
         <button type="button" class="text-button rh-chat-close" id="rh-chat-close" aria-label="Collapse the study chat">Collapse ✕</button>
       </header>
       <div id="rh-chat-status" class="rh-chat-status" role="status"></div>
+      <div id="rh-studio-bar" class="rh-studio-bar" data-testid="studio-bar" hidden>
+        <p id="rh-studio-progress" class="rh-studio-progress" data-testid="studio-progress" role="status"></p>
+        <div class="rh-studio-actions">
+          <button type="button" id="rh-studio-open" class="button button-primary" data-testid="studio-open-module" hidden>Open module</button>
+          <button type="button" id="rh-studio-cancel" class="button button-quiet" data-testid="studio-cancel" hidden>Cancel build</button>
+        </div>
+      </div>
       <button type="button" id="rh-chat-signin" class="button button-primary rh-chat-signin" data-testid="chat-signin" hidden>Sign in to ask</button>
       <div id="rh-chat-log" class="rh-chat-log" role="log" aria-live="polite" aria-relevant="additions text" data-testid="chat-log"></div>
       <form id="rh-chat-form" class="rh-chat-form">
@@ -150,6 +183,13 @@
   const micStatus = $('rh-chat-mic-status');
   const statusEl = $('rh-chat-status');
   const quoteBox = $('rh-chat-quote');
+  const buildButton = document.getElementById('rh-build-module'); // index.html home hero; absent elsewhere
+  const studioBar = $('rh-studio-bar');
+  const studioProgress = $('rh-studio-progress');
+  const studioOpen = $('rh-studio-open');
+  const studioCancel = $('rh-studio-cancel');
+
+  const placeholder = input.placeholder;
 
   function setStatus(text) { statusEl.textContent = text || ''; }
 
@@ -173,19 +213,23 @@
     else if (state.available === false) setStatus('Chat unavailable — this copy of the app is running without its server, so the study agent can’t be reached. Everything else works as usual.');
     else if (state.available === null) setStatus('Connecting…');
     else if (!state.live) setStatus('');
+    if (buildButton) buildButton.hidden = !ok;
+    renderStudio();
     // Lesson UI that hands questions to the chat (lesson-engine.js "Ask more") shows itself only when ok.
     document.dispatchEvent(new CustomEvent('rh:chat-availability', { detail: { available: ok } }));
   }
 
   /* ---------- rendering turns ---------- */
 
-  function userBubble(question, highlight, stepLabel) {
+  // via === 'agent': the question was asked through the MCP server's ask_tutor tool, not typed here.
+  function userBubble(question, highlight, stepLabel, via) {
     const el = document.createElement('div');
     el.className = 'rh-msg rh-msg-user';
     el.dataset.testid = 'chat-user';
     el.innerHTML = `${highlight ? `<blockquote class="rh-msg-quote" data-testid="chat-user-quote">${esc(highlight)}</blockquote>` : ''}
       <div class="rh-msg-text">${esc(question).replace(/\n/g, '<br>')}</div>
-      ${stepLabel ? `<div class="rh-msg-meta" data-testid="chat-asked-at">Asked at: ${esc(stepLabel)}</div>` : ''}`;
+      ${stepLabel ? `<div class="rh-msg-meta" data-testid="chat-asked-at">Asked at: ${esc(stepLabel)}</div>` : ''}
+      ${via === 'agent' ? '<div class="rh-msg-meta" data-testid="chat-asked-by">Asked by an agent on your behalf</div>' : ''}`;
     log.appendChild(el);
     return el;
   }
@@ -227,7 +271,7 @@
   }
 
   function renderHistoryTurn(turn) {
-    userBubble(turn.question, turn.highlight, turn.stepLabel);
+    userBubble(turn.question, turn.highlight, turn.stepLabel, turn.via);
     const el = assistantBubble();
     el.querySelector('.rh-msg-answer').innerHTML = renderMarkdown(turn.answer || '');
     const tools = new Map((turn.tools || []).map((tool, i) => [String(i), { label: tool.label, status: tool.status }]));
@@ -239,7 +283,7 @@
   function startLive(id, el) {
     state.live = { id: id || null, el: el || assistantBubble(), answer: '', tools: new Map(), sources: [] };
     state.live.el.classList.add('is-live');
-    stopButton.hidden = false;
+    stopButton.hidden = state.studio; // the studio stops with "Cancel build"
     applyAvailability();
     setStatus('The agent is working…');
     return state.live;
@@ -266,6 +310,113 @@
     stopButton.hidden = true;
     applyAvailability();
     setStatus('');
+    if (state.studio) loadStudio();
+  }
+
+  /* ---------- the module studio ---------- */
+
+  const money = value => `$${Number(value || 0).toFixed(2)}`;
+
+  function renderStudio() {
+    studioBar.hidden = !state.studio;
+    if (!state.studio) return;
+    const build = state.build;
+    let text = '';
+    if (build && !build.mine) text = 'Another account’s module build is running on this server.';
+    else if (build) {
+      text = `${STAGES[build.stage] || 'Working'} · ${money(build.spent)} of ${money(build.cap)}`;
+      if (build.message) text += ` — ${build.message}`;
+      else if (build.running && !state.live) text += ' — the build is still open: reply to continue, or cancel it.';
+    }
+    studioProgress.textContent = text;
+    studioProgress.dataset.stage = build && build.stage ? build.stage : '';
+    studioProgress.dataset.ended = String(Boolean(build && !build.running));
+    studioCancel.hidden = !(build && build.mine && build.running);
+    const ready = state.builtSlug && typeof topics !== 'undefined' && topics.some(topic => topic.slug === state.builtSlug);
+    studioOpen.hidden = !ready;
+    if (ready) studioOpen.dataset.topic = state.builtSlug;
+    else delete studioOpen.dataset.topic;
+  }
+
+  function studioIntro() {
+    const el = document.createElement('div');
+    el.className = 'rh-studio-intro';
+    el.dataset.testid = 'studio-intro';
+    el.innerHTML = `<p><strong>Module studio.</strong> Ask for a module on anything (“build me a module about tide pools”). The builder researches it on the web, writes a lesson with sources, checks every quote against its source, has it independently reviewed and publishes it to <strong>My modules</strong>.</p>
+      <p>A build can spend up to <strong data-testid="studio-cap">${esc(money(state.capUSD))}</strong> on model calls and stops there. While it runs, the study chat on other topics is paused.</p>`;
+    return el;
+  }
+
+  async function loadStudio() {
+    if (!state.studio || state.available !== true) return;
+    try {
+      const response = await auth.fetch('api/studio');
+      if (!response.ok) return;
+      const body = await response.json();
+      if (!state.studio) return;
+      if (Number(body.cap_usd) > 0) state.capUSD = Number(body.cap_usd);
+      const cap = log.querySelector('[data-testid="studio-cap"]');
+      if (cap) cap.textContent = money(state.capUSD);
+      const b = body.build;
+      if (b && b.mine) state.build = { stage: b.stage, spent: b.spent_usd, cap: b.cap_usd, running: b.status === 'running', mine: true, message: '' };
+      else if (b) state.build = { running: true, mine: false };
+      else if (body.last && body.last.status === 'idle') {
+        // The server closed the learner's open build after sitting idle: say so (server/studio.go reapIdle).
+        state.build = { stage: 'idle', spent: body.last.spent_usd, cap: body.last.cap_usd, running: false, mine: true, message: body.last.message || '' };
+      } else if (state.build && state.build.running) state.build = null; // it ended unseen
+      renderStudio();
+    } catch (error) { /* the progress line keeps what it shows */ }
+  }
+
+  function onBuild(ev) {
+    const prior = state.build || {};
+    state.build = { stage: ev.stage, spent: ev.spent_usd ?? prior.spent, cap: ev.cap_usd ?? prior.cap ?? state.capUSD,
+      running: !ENDED.has(ev.stage), mine: true, message: ev.message || '' };
+    if (!ENDED.has(ev.stage) && !prior.running) state.builtSlug = null; // a new build: the last one's button goes
+    renderStudio();
+  }
+
+  function onModule(ev) {
+    if (!ev.slug) return;
+    state.builtSlug = ev.slug;
+    renderStudio();
+    document.dispatchEvent(new CustomEvent('rh:module-built', { detail: { slug: ev.slug, title: ev.title || '' } }));
+  }
+
+  async function cancelBuild() {
+    studioCancel.disabled = true;
+    try {
+      const response = await auth.fetch('api/studio/cancel', { method: 'POST', headers: POST_HEADERS, body: '{}' });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
+    } catch (error) {
+      studioProgress.textContent = `Could not cancel: ${error.message}`;
+    } finally {
+      studioCancel.disabled = false;
+    }
+  }
+
+  // A claim's thread, for sections.js: the panel opens on it, titled with the claim.
+  function openClaim(claim) {
+    state.studio = false;
+    state.claim = claim;
+    tick();
+    setOpen(true);
+  }
+
+  // The "Build a module" button: the panel on the studio thread.
+  function openStudio() {
+    if (state.available !== true) return false;
+    if (!state.studio) {
+      state.studio = true;
+      state.claim = null;
+      state.build = null;
+      state.builtSlug = null;
+      tick(); // onto the studio thread, with its title and context label
+    }
+    setOpen(true);
+    loadStudio();
+    return true;
   }
 
   function onEvent(ev) {
@@ -281,6 +432,8 @@
       }
       return;
     }
+    if (ev.type === 'build') { if (state.studio) onBuild(ev); return; }
+    if (ev.type === 'module') { if (state.studio) onModule(ev); return; }
     if (ev.type === 'status') {
       if (!state.live) startLive(ev.turn);
       else if (!state.live.id) state.live.id = ev.turn;
@@ -338,6 +491,8 @@
       if (state.available && state.open && state.slug) {
         connect(state.slug);
         if (log.dataset.loaded !== state.slug) loadThread(state.slug);
+        loadStudio();
+        focusWhenReady();
       }
     }
   }
@@ -351,10 +506,15 @@
       if (slug !== state.slug) return;
       const keepLive = state.live;
       log.innerHTML = '';
+      if (slug === STUDIO) log.appendChild(studioIntro());
       (thread.turns || []).forEach(renderHistoryTurn);
-      if (!thread.turns || !thread.turns.length) log.innerHTML = '<p class="rh-chat-empty" data-testid="chat-empty">No questions on this topic yet. Ask about anything you’re reading; the agent can search the web and run calculations.</p>';
+      if ((!thread.turns || !thread.turns.length) && slug !== STUDIO) {
+        log.innerHTML = `<p class="rh-chat-empty" data-testid="chat-empty">${state.claim
+          ? 'No questions about this claim yet. The agent gets the claim with its sources, checks it against Tangent’s own modules and looks for more evidence. Ask whether it holds, or what to do about it.'
+          : 'No questions on this topic yet. Ask about anything you’re reading; the agent can search the web and run calculations.'}</p>`;
+      }
       if (thread.pending) {
-        userBubble(thread.pending.question, thread.pending.highlight, thread.pending.stepLabel);
+        userBubble(thread.pending.question, thread.pending.highlight, thread.pending.stepLabel, thread.pending.via);
         if (keepLive) log.appendChild(keepLive.el);
         else startLive(thread.pending.id);
       } else if (keepLive) {
@@ -363,7 +523,7 @@
       log.dataset.loaded = slug;
       log.scrollTop = log.scrollHeight;
     } catch (error) {
-      setStatus('Could not load this topic’s history.');
+      setStatus(`Could not load this ${state.claim ? 'claim' : 'topic'}’s history.`);
     }
   }
 
@@ -396,7 +556,7 @@
   async function send(question) {
     const slug = state.slug;
     const anchor = state.anchor;
-    const ctx = context(anchor);
+    const ctx = state.studio || state.claim ? {} : context(anchor); // neither is a lesson: no study context
     if (!slug || !ctx) return;
     const highlight = state.quote;
     log.querySelector('.rh-chat-empty')?.remove();
@@ -444,8 +604,11 @@
     const range = selection.getRangeAt(0);
     const node = range.commonAncestorContainer;
     const el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el || panel.contains(el)) return null;
+    const claim = el.closest('#section-view:not([hidden]) .claim'); // a selection across two claims has none
+    if (claim) return { text, range, anchor: null, claim: claim.dataset.claim };
     const main = document.getElementById('topic-view');
-    if (!el || !main || main.hidden || !main.contains(el) || panel.contains(el)) return null;
+    if (!state.slug || !main || main.hidden || !main.contains(el)) return null;
     return { text, range, anchor: el };
   }
 
@@ -453,7 +616,7 @@
   function onSelectionChange() {
     clearTimeout(selectionTimer);
     selectionTimer = setTimeout(() => {
-      const info = state.slug ? selectionInfo() : null;
+      const info = selectionInfo();
       if (!info) { askButton.hidden = true; return; }
       const box = info.range.getBoundingClientRect();
       askButton.hidden = false;
@@ -487,32 +650,52 @@
         connect(state.slug);
         loadThread(state.slug);
       }
+      state.wantFocus = focus && input.disabled;
       if (focus) setTimeout(() => (input.disabled ? $('rh-chat-close') : input).focus(), 0);
     } else if (focus) {
       launcher.focus();
     }
   }
 
+  // The panel was opened while the chat was still connecting, or signed out: now that a question can be
+  // typed, go to the question box, unless the learner has moved on to something else.
+  function focusWhenReady() {
+    if (!state.wantFocus) return;
+    state.wantFocus = false;
+    setTimeout(() => {
+      const at = document.activeElement;
+      if (state.open && !input.disabled && (!at || at === document.body || at === $('rh-chat-close') || at === $('rh-chat-signin'))) input.focus();
+    }, 0);
+  }
+
+  // switchThread points the panel at another thread (a topic's, a claim's, or the studio's).
+  function switchThread(slug, ctx) {
+    state.slug = slug;
+    disconnect();
+    state.live = null;
+    stopButton.hidden = true;
+    setQuote('', null);
+    log.innerHTML = '';
+    delete log.dataset.loaded;
+    applyAvailability();
+    if (!slug) { setOpen(false, { focus: false }); return; }
+    $('rh-chat-title').textContent = slug === STUDIO ? 'Build a module' : (state.claim || { title: ctx?.topicTitle }).title;
+    panel.classList.toggle('is-claim', Boolean(state.claim));
+    $('rh-chat-launcher-text').textContent = state.claim ? 'Ask about this claim' : 'Ask about this topic';
+    input.placeholder = state.claim ? 'Ask about this claim — or highlight part of it and press “Ask about this”.' : placeholder;
+    if (state.open && state.available === true) { connect(slug); loadThread(slug); }
+  }
+
   function tick() {
     const ctx = context(state.anchor);
-    const slug = ctx ? ctx.slug : null;
-    launcher.hidden = !slug;
-    if (slug !== state.slug) {
-      state.slug = slug;
-      disconnect();
-      state.live = null;
-      stopButton.hidden = true;
-      setQuote('', null);
-      log.innerHTML = '';
-      delete log.dataset.loaded;
-      applyAvailability();
-      if (!slug) { setOpen(false, { focus: false }); }
-      else {
-        $('rh-chat-title').textContent = ctx.topicTitle;
-        if (state.open && state.available === true) { connect(slug); loadThread(slug); }
-      }
-    }
-    const label = ctx ? ctx.stepLabel : '';
+    // Opening a topic leaves the studio (its "Open module" button does exactly that).
+    if (state.studio && ctx && ctx.slug) { state.studio = false; renderStudio(); }
+    // Leaving the section, or opening a topic, leaves the claim's chat.
+    if (state.claim && window.rhSections?.claimChat() !== state.claim) state.claim = null;
+    const slug = state.studio ? STUDIO : state.claim ? state.claim.slug : (ctx ? ctx.slug : null);
+    launcher.hidden = !slug || state.studio;
+    if (slug !== state.slug) switchThread(slug, ctx);
+    const label = state.studio ? 'Module studio · no lesson context' : state.claim ? state.claim.label : (ctx ? ctx.stepLabel : '');
     if (label !== state.lastLabel) {
       state.lastLabel = label;
       $('rh-chat-context').textContent = label;
@@ -583,9 +766,16 @@
   });
   $('rh-chat-quote-remove').addEventListener('click', () => { setQuote('', null); input.focus(); });
   stopButton.addEventListener('click', stop);
+  studioCancel.addEventListener('click', cancelBuild);
+  if (buildButton) buildButton.addEventListener('click', openStudio);
+  // My modules (re)loaded: the module the studio just published may now be openable.
+  document.addEventListener('rh:modules', renderStudio);
   $('rh-chat-signin').addEventListener('click', () => auth && auth.openSignIn());
   // Signed in, out, or as someone else: this panel's thread is per account, so start over.
   document.addEventListener('rh:auth', () => {
+    state.studio = false;
+    state.build = null;
+    state.builtSlug = null;
     disconnect();
     state.live = null;
     stopButton.hidden = true;
@@ -614,6 +804,7 @@
     const info = askButton._selection || selectionInfo();
     askButton.hidden = true;
     if (!info) return;
+    if (info.claim && !window.rhSections.ask(info.claim, { scroll: false })) return;
     setQuote(info.text, info.anchor);
     setOpen(true);
   });
@@ -624,8 +815,9 @@
   window.addEventListener('hashchange', tick);
   setInterval(tick, STEP_MS * 5);
 
-  window.rhChat = { renderMarkdown, open: () => setOpen(true), ask, state };
+  window.rhChat = { renderMarkdown, open: () => setOpen(true), ask, openStudio, openClaim, state };
   tick();
   applyAvailability();
+  if (window.rhSections?.claimChat()) window.rhSections.ask(window.rhSections.claimChat().id); // asked for before this file ran
   checkHealth();
 }());

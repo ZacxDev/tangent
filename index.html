@@ -64,6 +64,8 @@
             <p class="hero-copy">Ideas and evidence for understanding your mind, choices, habits, and society. Pick a door. Keep the ones that open.</p>
             <div class="hero-actions">
               <button id="surprise-me" class="button button-primary" type="button">Take me somewhere <span aria-hidden="true">↗</span></button>
+              <!-- Shown by chat-panel.js only when signed in and the study chat is available: opens the module studio. -->
+              <button id="rh-build-module" class="button button-quiet" type="button" data-testid="build-module" hidden><span aria-hidden="true">✦</span> Build a module</button>
               <span class="reading-note">Built for curiosity, not cramming.</span>
             </div>
           </header>
@@ -99,8 +101,12 @@
             <div id="topic-grid" class="topic-grid"></div>
             <p id="empty-state" class="empty-state" hidden>No matches. Try another word.</p>
           </section>
-          <footer class="home-footer">Tangent · every idea has another tangent.</footer>
+          <!-- side sections (sections-data.js): one line each, outside the library -->
+          <nav id="side-sections" class="side-sections" aria-label="Side sections"></nav>
+          <footer class="home-footer">Tangent · every idea has another tangent. · <a href="claims.html">Grounded claims</a></footer>
         </section>
+
+        <section id="section-view" class="section-view" aria-labelledby="section-title" hidden></section>
 
         <!-- A topic opens straight into its lesson. The research report is one click away from the
              recap (#report-panel); Review mode (#tutor-panel, formerly "Tutor") from the recap and home. -->
@@ -114,7 +120,25 @@
             <span id="lesson-topbar-progress" class="lesson-topbar-progress" data-testid="lesson-topbar-progress" aria-live="polite"></span>
             <button id="lesson-start-over" class="text-button lesson-start-over" type="button" hidden>Start over</button>
           </header>
+          <!-- your own module's actions (modules.js): shown only for a signed-in learner's userModule topic -->
+          <div id="module-actions" class="module-actions" data-testid="module-actions" hidden>
+            <span class="eyebrow">YOUR MODULE</span>
+            <div class="module-actions-buttons">
+              <button id="module-export" class="text-button module-action" type="button" aria-describedby="module-export-help" title="Files + steps to add this module to Tangent's built-in topics (tools/import-module.mjs)">Download as base topic</button>
+              <button id="module-delete" class="text-button module-action module-action-danger" type="button">Delete module</button>
+            </div>
+            <p id="module-export-help" class="module-actions-help">Files + steps to add this module to Tangent's built-in topics (tools/import-module.mjs)</p>
+            <p id="module-actions-error" class="module-actions-error" role="alert" hidden></p>
+          </div>
           <section id="lesson" class="visual-lesson lesson" aria-label="Lesson"></section>
+          <!-- books linked to this topic and "Find books" (books.js): signed in only -->
+          <details id="book-panel" class="book-panel" data-testid="book-panel" hidden>
+            <summary>Books</summary>
+            <ul id="book-panel-shelf" class="book-list" data-testid="book-panel-shelf"></ul>
+            <button id="book-find" class="text-button book-find" type="button">Find books</button>
+            <p id="book-panel-status" class="book-panel-status" role="status" hidden></p>
+            <ul id="book-panel-found" class="book-list" data-testid="book-panel-found"></ul>
+          </details>
           <section id="tutor-panel" class="tutor-panel" aria-label="Review" hidden></section>
           <section id="report-panel" class="report-panel" aria-label="Source report" hidden></section>
         </section>
@@ -182,10 +206,18 @@
     <script src="lessons/retrieval-and-spacing.js" defer></script>
     <script src="lessons/evolution-of-tools.js" defer></script>
     <script src="lessons/history-of-metallurgy.js" defer></script>
+    <!-- side sections: their list and their lessons (not topics; tests/sections-unit.mjs) -->
+    <script src="sections-data.js" defer></script>
+    <script src="sections/amberstory/everything-but-the-metal.js" defer></script>
     <script src="lesson-kit.js" defer></script>
     <script src="lesson-engine.js" defer></script>
     <script src="narration-player.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="sections.js" defer></script>
+    <!-- after app.js: adds the signed-in learner's own modules to its topics / lessonData -->
+    <script src="modules.js" defer></script>
+    <!-- after app.js: the lesson's Books panel (openTopic calls rhBooks.renderPanel) -->
+    <script src="books.js" defer></script>
     <!-- after app.js: calls its applyStoredProgress() -->
     <script src="progress-sync.js" defer></script>
     <script src="theme.js" defer></script>

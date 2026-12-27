@@ -16,6 +16,10 @@ echo "== validator: tests/validate-lessons.mjs"
 node "$root/tests/validate-lessons.mjs"
 echo "== unit: tests/depth-validator-unit.mjs (glossary / term-marker / dig-deeper trail rules fire)"
 node "$root/tests/depth-validator-unit.mjs"
+echo "== unit: tests/module-validator-unit.mjs (user-module gate: closed schema, policy, CLI contract)"
+node "$root/tests/module-validator-unit.mjs"
+echo "== unit: tests/import-module-unit.mjs (module export zip -> base topic in a temp copy; validator passes; refusals)"
+node "$root/tests/import-module-unit.mjs"
 echo "== unit: tests/narration-unit.mjs"
 node "$root/tests/narration-unit.mjs"
 echo "== validator: tests/validate-narration.mjs"
@@ -28,6 +32,16 @@ echo "== unit: tests/progress-unit.mjs (browser progress merge vs the shared vec
 node "$root/tests/progress-unit.mjs"
 echo "== unit: tests/export-study-unit.mjs (the MCP server's study index: all topics, known concept, optional fields)"
 node "$root/tests/export-study-unit.mjs"
+echo "== unit: tests/topic-anchors-unit.mjs (book crosswalk: all 46 topics covered or none, ids verified offline)"
+node "$root/tests/topic-anchors-unit.mjs"
+echo "== unit: tests/check-anchors-unit.mjs (crosswalk drift check: offline answers, stubbed id.loc.gov, exit codes)"
+node "$root/tests/check-anchors-unit.mjs"
+echo "== unit: tests/crosscheck-books-unit.mjs (Muse Ember cross-check script: spend cap, key handling, diffs; stubbed fetch)"
+node "$root/tests/crosscheck-books-unit.mjs"
+echo "== unit: tests/record-gold-vectors-unit.mjs (gold vector recorder: hard cap, key handling, file format; stubbed fetch)"
+node "$root/tests/record-gold-vectors-unit.mjs"
+echo "== unit: tests/sections-unit.mjs (side sections stay out of the library; their claims and lessons are sound)"
+node "$root/tests/sections-unit.mjs"
 echo "== unit: tests/lesson-resume-unit.mjs (stable screen keys, removed-screen fallback, snapshot/restore)"
 node "$root/tests/lesson-resume-unit.mjs"
 echo "== unit: tests/sidebar-loop-unit.mjs (sidebar questions -> lesson proposals: session ids, classifier, proposals)"
@@ -44,7 +58,7 @@ if ! curl -fsS -o /dev/null "$RH_BASE_URL/index.html" 2>/dev/null; then
 fi
 
 rc=0
-for suite in e2e_lessons.py e2e_lessonfirst.py e2e_narration.py e2e_brand.py e2e_depth.py; do
+for suite in e2e_lessons.py e2e_lessonfirst.py e2e_narration.py e2e_brand.py e2e_depth.py e2e_modules.py e2e_books.py e2e_claims.py e2e_sections.py; do
   echo "== e2e: tests/$suite against $RH_BASE_URL"
   if python3 -c 'import playwright' 2>/dev/null; then
     python3 "$root/tests/$suite" "$@" || rc=1
@@ -63,9 +77,13 @@ if [[ -z "${RH_SKIP_CHAT:-}" ]]; then
     go -C "$root/server" test -count=1 ./...
     echo "== e2e: tests/e2e_chat.py (real backend, fake agent + STT)"
     python3 "$root/tests/e2e_chat.py"
+    echo "== e2e: tests/e2e_studio.py (module studio: real backend + throwaway Postgres + LLM proxy, fake agent + OpenRouter)"
+    python3 "$root/tests/e2e_studio.py"
+    echo "== e2e: tests/e2e_book_build.py (books P5: candidate -> seeded build -> book_seed -> publish; real backend + agent tools)"
+    python3 "$root/tests/e2e_book_build.py"
   else
-    nix-shell -p go "python3.withPackages(ps: [ps.playwright])" playwright-driver.browsers \
-      --run "echo '== chat backend: go test ./server' && go -C $(printf '%q' "$root/server") test -count=1 ./... && echo '== e2e: tests/e2e_chat.py (real backend, fake agent + STT)' && python3 $(printf '%q' "$root/tests/e2e_chat.py")"
+    nix-shell -p go postgresql "python3.withPackages(ps: [ps.playwright])" playwright-driver.browsers \
+      --run "echo '== chat backend: go test ./server' && go -C $(printf '%q' "$root/server") test -count=1 ./... && echo '== e2e: tests/e2e_chat.py (real backend, fake agent + STT)' && python3 $(printf '%q' "$root/tests/e2e_chat.py") && echo '== e2e: tests/e2e_studio.py (module studio)' && python3 $(printf '%q' "$root/tests/e2e_studio.py") && echo '== e2e: tests/e2e_book_build.py (books P5 seeded build)' && python3 $(printf '%q' "$root/tests/e2e_book_build.py")"
   fi
 fi
 

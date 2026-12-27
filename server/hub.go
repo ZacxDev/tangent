@@ -4,7 +4,8 @@ package main
 // small event vocabulary the browser renders, and fans it out per topic. It also owns
 // the turn deadline: opencode retries a provider 503 for ever (measured on
 // v2.0.32), so every turn this server starts — and every run it finds already going
-// after a restart — is interrupted once it outlives TURN_DEADLINE.
+// after a restart — is interrupted once it outlives TURN_DEADLINE (a studio build turn:
+// BUILD_DEADLINE, studio.go).
 
 import (
 	"context"
@@ -26,6 +27,8 @@ import (
 //	tool   {turn, id, name, phase:started|running|done|failed, label}
 //	source {turn, url}             a page the agent read
 //	done   {turn, outcome:succeeded|failed|interrupted|deadline|ended, message?}
+//	build  {turn?, stage, spent_usd, cap_usd, message?}   studio thread only (studio.go)
+//	module {turn?, slug, title}                           studio thread only: a module was published
 type browserEvent struct {
 	Type    string `json:"type"`
 	Turn    string `json:"turn,omitempty"`
@@ -38,6 +41,12 @@ type browserEvent struct {
 	Outcome string `json:"outcome,omitempty"`
 	Message string `json:"message,omitempty"`
 	Running bool   `json:"running,omitempty"`
+	// build / module events (studio.go)
+	Stage    string   `json:"stage,omitempty"`
+	SpentUSD *float64 `json:"spent_usd,omitempty"`
+	CapUSD   *float64 `json:"cap_usd,omitempty"`
+	Slug     string   `json:"slug,omitempty"`
+	Title    string   `json:"title,omitempty"`
 }
 
 type turn struct {
@@ -47,6 +56,27 @@ type turn struct {
 	events    []browserEvent
 	toolNames map[string]string
 	timer     *time.Timer
+	deadline  time.Duration
+	buildID   string // a studio build turn: the module build it works on (studio.go); "" otherwise
+}
+
+// turnPlan is what admission decides for one turn: a build turn names its build and brings its
+// own prompt (the studio prompt) and the events that open it.
+type turnPlan struct {
+	BuildID string
+	Prompt  string         // "" = BuildPrompt(req)
+	Events  []browserEvent // emitted right after the turn's status event
+}
+
+// buildHooks connect the hub to the module studio (studio.go). nil = no studio on this server.
+type buildHooks struct {
+	// admit runs for EVERY turn before it is registered, serialised with every other start
+	// (startMu), so a check it makes cannot race another turn's start. An error refuses the turn.
+	admit func(ctx context.Context, k topicKey, req ChatRequest) (turnPlan, error)
+	// tool sees each tool event of a build turn; ended runs once a build turn is over (after
+	// its done event went out).
+	tool  func(k topicKey, buildID, name, phase string, input json.RawMessage)
+	ended func(k topicKey, buildID, outcome string)
 }
 
 const reconcileEvery = 30 * time.Second
@@ -54,9 +84,13 @@ const reconcileEvery = 30 * time.Second
 var errBusy = errors.New("the agent is still working on this topic's previous question")
 
 type hub struct {
-	oc        *opencodeClient
-	deadline  time.Duration
-	workspace string
+	oc            *opencodeClient
+	deadline      time.Duration
+	buildDeadline time.Duration // studio build turns (BUILD_DEADLINE)
+	workspace     string
+	build         *buildHooks
+	claims        *claimBook // claim chats (claim_chat.go); nil = no study index: they are refused
+	startMu       sync.Mutex // serialises turn admission + registration (StartTurn)
 
 	// legacyOwner is the user who owns the threads created before accounts existed (one opencode
 	// session per TOPIC, sessionIDFor(slug)); every other user's thread is userSessionID(user, slug).
@@ -73,7 +107,7 @@ type hub struct {
 
 func newHub(oc *opencodeClient, deadline time.Duration, workspace, legacyOwner string) *hub {
 	return &hub{
-		oc: oc, deadline: deadline, workspace: workspace, legacyOwner: legacyOwner,
+		oc: oc, deadline: deadline, buildDeadline: deadline, workspace: workspace, legacyOwner: legacyOwner,
 		bySession: map[string]topicKey{},
 		turns:     map[topicKey]*turn{},
 		orphans:   map[string]*time.Timer{},
@@ -96,21 +130,61 @@ func (h *hub) trackLocked(k topicKey) string {
 }
 
 // StartTurn posts one question to the user's thread on the topic. The turn is registered before
-// the prompt is posted so no event of it can arrive unclaimed.
+// the prompt is posted so no event of it can arrive unclaimed. Admission (busy thread, then the
+// build hooks' admit) and registration run under startMu, so no two starts interleave.
+//
+// A claim's thread gets its prompt from the study index (claim_chat.go), whatever study context the
+// request carries; without the claim there is no turn.
 func (h *hub) StartTurn(ctx context.Context, user string, req ChatRequest) (string, error) {
+	prompt := ""
+	if isClaimThread(req.Slug) {
+		p, err := h.claims.claimPrompt(req)
+		if err != nil {
+			return "", err
+		}
+		prompt, req.Context = p, StudyContext{}
+	}
 	k := topicKey{User: user, Slug: req.Slug}
 	msgID := newMessageID()
+	h.startMu.Lock()
 	h.mu.Lock()
 	sid := h.trackLocked(k)
-	if h.turns[k] != nil || h.orphans[sid] != nil {
-		h.mu.Unlock()
+	busy := h.turns[k] != nil || h.orphans[sid] != nil
+	h.mu.Unlock()
+	if busy {
+		h.startMu.Unlock()
 		return "", errBusy
 	}
-	t := &turn{id: msgID, key: k, started: time.Now(), toolNames: map[string]string{}}
+	var plan turnPlan
+	if h.build != nil && h.build.admit != nil {
+		p, err := h.build.admit(ctx, k, req)
+		if err != nil {
+			h.mu.Lock()
+			h.forgetLocked(k)
+			h.mu.Unlock()
+			h.startMu.Unlock()
+			return "", err
+		}
+		plan = p
+	}
+	t := &turn{id: msgID, key: k, started: time.Now(), toolNames: map[string]string{}, deadline: h.deadline, buildID: plan.BuildID}
+	if plan.BuildID != "" {
+		t.deadline = h.buildDeadline
+	}
+	h.mu.Lock()
 	h.turns[k] = t
 	h.mu.Unlock()
+	h.startMu.Unlock()
 	// Announced before the prompt is posted, so it precedes every event of the run.
 	h.emit(k, browserEvent{Type: "status", Turn: msgID, Text: "running"})
+	for _, ev := range plan.Events {
+		h.emit(k, ev)
+	}
+	if plan.Prompt != "" {
+		prompt = plan.Prompt
+	} else if prompt == "" {
+		prompt = BuildPrompt(req)
+	}
 
 	fail := func(err error) (string, error) {
 		log.Printf("chat %s: the prompt was not accepted: %v", k, err)
@@ -123,9 +197,9 @@ func (h *hub) StartTurn(ctx context.Context, user string, req ChatRequest) (stri
 	// The deadline is armed BEFORE the prompt is posted: from here on opencode may
 	// hold the run, so it must never be left untimed.
 	h.mu.Lock()
-	t.timer = time.AfterFunc(h.deadline, func() { h.expire(k, msgID) })
+	t.timer = time.AfterFunc(t.deadline, func() { h.expire(k, msgID) })
 	h.mu.Unlock()
-	if err := h.oc.Prompt(ctx, sid, msgID, BuildPrompt(req), promptMetadata(req)); err != nil {
+	if err := h.oc.Prompt(ctx, sid, msgID, prompt, promptMetadata(req)); err != nil {
 		var se *statusError
 		if errors.As(err, &se) {
 			return fail(err) // opencode answered and refused: there is no run
@@ -147,6 +221,7 @@ func (h *hub) expire(k topicKey, turnID string) {
 		h.mu.Unlock()
 		return
 	}
+	limit := t.deadline
 	h.mu.Unlock()
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	err := h.oc.Interrupt(ctx, h.sid(k))
@@ -161,7 +236,7 @@ func (h *hub) expire(k topicKey, turnID string) {
 		h.mu.Unlock()
 		return
 	}
-	h.finish(k, turnID, browserEvent{Type: "done", Outcome: "deadline", Message: "Stopped: the agent hit the " + h.deadline.String() + " turn limit and was interrupted."})
+	h.finish(k, turnID, browserEvent{Type: "done", Outcome: "deadline", Message: "Stopped: the agent hit the " + limit.String() + " turn limit and was interrupted."})
 }
 
 // retryEvery is how soon a failed deadline interrupt is tried again.
@@ -204,7 +279,54 @@ func (h *hub) finish(k topicKey, turnID string, ev browserEvent) {
 	h.broadcastLocked(k, ev)
 	h.forgetLocked(k)
 	h.mu.Unlock()
+	if t.buildID != "" && h.build != nil && h.build.ended != nil {
+		h.build.ended(k, t.buildID, ev.Outcome)
+	}
 }
+
+// busyBesides reports whether any turn or adopted run other than k's is in progress.
+func (h *hub) busyBesides(k topicKey) bool {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	for other := range h.turns {
+		if other != k {
+			return true
+		}
+	}
+	sid := h.sid(k)
+	for o := range h.orphans {
+		if o != sid {
+			return true
+		}
+	}
+	return false
+}
+
+// keyForBuild finds the running turn that works on the build.
+func (h *hub) keyForBuild(buildID string) (topicKey, bool) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	for k, t := range h.turns {
+		if t.buildID == buildID {
+			return k, true
+		}
+	}
+	return topicKey{}, false
+}
+
+// buildOf is the build the running turn turnID on k works on ("" when that turn is not running or
+// is not a build turn).
+func (h *hub) buildOf(k topicKey, turnID string) string {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if t := h.turns[k]; t != nil && t.id == turnID {
+		return t.buildID
+	}
+	return ""
+}
+
+// emitTo sends an event on k's thread (stored with its running turn, if any, for replay).
+func (h *hub) emitTo(k topicKey, ev browserEvent) { h.emit(k, ev) }
 
 // Stop interrupts the user's run on the topic, whichever of their tabs started it.
 func (h *hub) Stop(ctx context.Context, k topicKey) error {
@@ -441,9 +563,11 @@ func (h *hub) handle(e ocEvent) {
 		}
 		h.mu.Unlock()
 		h.emit(k, browserEvent{Type: "tool", ID: d.ID, Name: d.Name, Phase: "started", Label: toolLabel(d.Name, nil)})
+		h.buildTool(k, t, d.Name, "started", nil)
 	case "session.tool.called":
 		name := h.toolName(t, d.ID, d.Name)
 		h.emit(k, browserEvent{Type: "tool", ID: d.ID, Name: name, Phase: "running", Label: toolLabel(name, d.Input)})
+		h.buildTool(k, t, name, "running", d.Input)
 		if u := fetchedURL(name, d.Input); u != "" {
 			h.mu.Lock()
 			if t != nil {
@@ -458,6 +582,7 @@ func (h *hub) handle(e ocEvent) {
 			phase = "failed"
 		}
 		h.emit(k, browserEvent{Type: "tool", ID: d.ID, Name: name, Phase: phase})
+		h.buildTool(k, t, name, phase, nil)
 		// A page is a source only once it was actually read.
 		if phase == "done" {
 			if u := h.toolName(t, "url:"+d.ID, ""); u != "" {
@@ -465,6 +590,14 @@ func (h *hub) handle(e ocEvent) {
 			}
 		}
 	}
+}
+
+// buildTool hands a build turn's tool event to the studio (studio.go).
+func (h *hub) buildTool(k topicKey, t *turn, name, phase string, input json.RawMessage) {
+	if t == nil || t.buildID == "" || h.build == nil || h.build.tool == nil {
+		return
+	}
+	h.build.tool(k, t.buildID, name, phase, input)
 }
 
 func (h *hub) toolName(t *turn, id, fallback string) string {
@@ -577,6 +710,30 @@ func toolLabel(name string, input json.RawMessage) string {
 		return "Delegating to a sub-agent…"
 	case "":
 		return "Working…"
+	}
+	if tool, ok := builderTool(name); ok {
+		switch tool {
+		case "fetch_source":
+			if u := inputField(input, "url"); u != "" {
+				return "Fetching a source: " + trimTo(u, 120)
+			}
+			return "Fetching a source…"
+		case "module_scaffold":
+			if s := inputField(input, "slug"); s != "" {
+				return "Starting the module: " + trimTo(s, 64)
+			}
+			return "Starting the module…"
+		case "module_validate":
+			return "Checking the module against the rules…"
+		case "module_check_sources":
+			return "Checking every source and quote…"
+		case "module_review":
+			return "Independent review of the module…"
+		case "module_register":
+			return "Publishing the module…"
+		case "module_export_base":
+			return "Exporting the module…"
+		}
 	}
 	return "Using " + name + "…"
 }

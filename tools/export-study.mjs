@@ -9,8 +9,10 @@
 //
 // Inputs: app.js (`const topics = [...]`: slug, title, category, collections, related),
 // lesson-data.js + lessons/<slug>.js (the lessons), infographic-data.js (the topic's `lede`), and
-// reports/<slug>.md (the cited report, embedded whole). Exits non-zero if a registered topic has no
-// lesson, so a broken index never reaches the image.
+// reports/<slug>.md (the cited report, embedded whole), and lib/topic-anchors.json (each topic's
+// LCSH anchors for the book mapper, lib/topic-anchors.mjs). Exits non-zero if a registered topic
+// has no lesson or the crosswalk does not cover exactly the registered topics, so a broken index
+// never reaches the image.
 //
 // Optional fields are passed through GENERICALLY when a lesson has them: topic `glossary` and
 // per-concept `trails`. Their exact shape is owned by the lesson schema (lesson-data.js); this
@@ -19,6 +21,7 @@ import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import vm from 'node:vm';
+import { loadAnchors, indexEntry } from '../lib/topic-anchors.mjs';
 
 export const SCHEMA = 1;
 
@@ -75,7 +78,30 @@ export function loadLessons(root) {
   for (const file of readdirSync(dir).filter(f => f.endsWith('.js')).sort()) {
     vm.runInContext(readFileSync(join(dir, file), 'utf8'), context, { filename: `lessons/${file}` });
   }
+  for (const section of loadSections(root)) {
+    for (const { slug } of section.lessons) {
+      const file = `sections/${section.slug}/${slug}.js`;
+      vm.runInContext(readFileSync(join(root, file), 'utf8'), context, { filename: file });
+    }
+  }
   return context.window.lessonData || {};
+}
+
+// Side sections (sections-data.js). Read here, not through lib/: the image's study stage copies only
+// what the exporter needs.
+export function loadSections(root) {
+  const file = join(root, 'sections-data.js');
+  if (!existsSync(file)) return [];
+  const sandbox = { window: {} };
+  vm.runInNewContext(readFileSync(file, 'utf8'), sandbox, { filename: 'sections-data.js' });
+  return plain(sandbox.window.sectionData || []);
+}
+
+function loadClaims(root, section) {
+  if (!section.claims) return [];
+  const data = JSON.parse(readFileSync(join(root, section.claims), 'utf8'));
+  if (data.schema !== 1 || !Array.isArray(data.claims)) throw new Error(`${section.claims}: not a schema 1 claims file`);
+  return data.claims;
 }
 
 // An MC question as what an agent needs: the right answer and why, and each wrong option's named
@@ -133,35 +159,48 @@ export function buildIndex(root) {
   const topics = loadTopics(root);
   const lessons = loadLessons(root);
   const infographics = loadInfographics(root);
-  const missing = topics.filter(t => !lessons[t.slug]).map(t => t.slug);
+  const sections = loadSections(root);
+  const missing = [...topics, ...sections.flatMap(section => section.lessons)].filter(t => !lessons[t.slug]).map(t => t.slug);
   if (missing.length) throw new Error(`topics with no lesson: ${missing.join(', ')}`);
+  const anchors = loadAnchors(root, topics.map(t => t.slug));
+  const topicRecord = t => {
+    const lesson = lessons[t.slug];
+    const report = join(root, t.report || `reports/${t.slug}.md`);
+    const out = {
+      slug: t.slug,
+      title: str(t.title),
+      lessonTitle: str(lesson.title),
+      category: str(t.category),
+      collections: t.collections || [],
+      related: t.related || [],
+      lede: str(infographics[t.slug]?.lede),
+      minutes: lesson.minutes,
+      scenario: lesson.scenario ? { name: str(lesson.scenario.name), setup: str(lesson.scenario.setup) } : undefined,
+      recap: str(lesson.recap),
+      concepts: (lesson.concepts || []).map(c => concept(c, lesson)),
+      transfer: lesson.transfer ? {
+        intro: str(lesson.transfer.intro),
+        checks: [mc(lesson.transfer.check), mc(lesson.transfer.retry)].filter(Boolean),
+      } : undefined,
+      report: existsSync(report) ? readFileSync(report, 'utf8') : '',
+    };
+    if (t.claims) out.claims = t.claims; // section lessons: the claims it teaches (server/claim_chat.go)
+    if (anchors[t.slug]) out.anchors = indexEntry(anchors[t.slug]); // built-in topics only (server/booklinks.go)
+    if ('glossary' in lesson) out.glossary = plain(lesson.glossary);
+    return plain(out);
+  };
   return {
     schema: SCHEMA,
     topicCount: topics.length,
-    topics: topics.map(t => {
-      const lesson = lessons[t.slug];
-      const report = join(root, 'reports', `${t.slug}.md`);
-      const out = {
-        slug: t.slug,
-        title: str(t.title),
-        lessonTitle: str(lesson.title),
-        category: str(t.category),
-        collections: t.collections || [],
-        related: t.related || [],
-        lede: str(infographics[t.slug]?.lede),
-        minutes: lesson.minutes,
-        scenario: lesson.scenario ? { name: str(lesson.scenario.name), setup: str(lesson.scenario.setup) } : undefined,
-        recap: str(lesson.recap),
-        concepts: (lesson.concepts || []).map(c => concept(c, lesson)),
-        transfer: lesson.transfer ? {
-          intro: str(lesson.transfer.intro),
-          checks: [mc(lesson.transfer.check), mc(lesson.transfer.retry)].filter(Boolean),
-        } : undefined,
-        report: existsSync(report) ? readFileSync(report, 'utf8') : '',
-      };
-      if ('glossary' in lesson) out.glossary = plain(lesson.glossary);
-      return plain(out);
-    }),
+    topics: topics.map(topicRecord),
+    // Beside the library, never in it: server/mcp.go keeps these out of list_topics and search.
+    ...(sections.length ? { sections: sections.map(section => ({
+      slug: section.slug,
+      title: section.title,
+      description: section.description,
+      lessons: section.lessons.map(topicRecord),
+      claims: loadClaims(root, section),
+    })) } : {}),
   };
 }
 
